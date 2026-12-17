@@ -76,3 +76,10 @@
     }
   }
 })();
+
+// days-nav scroll: keep today's pill visible on narrow screens
+(() => {
+  const nav = document.querySelector(".days-nav");
+  const cur = nav && nav.querySelector('[aria-current="page"]');
+  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+})();
