@@ -2,9 +2,8 @@
   const zoom = document.getElementById("zoom");
   const zimg = zoom.querySelector("img");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canHover = matchMedia("(hover: hover)").matches;
 
-  // Map: hover grows it and plays the animation; click/tap pins it open.
+  // Map: click/tap opens a bigger copy.
   const show = (btn, pinned) => {
     const still = btn.querySelector("img");
     zimg.alt = still.alt;
@@ -17,11 +16,17 @@
     zoom.classList.remove("on", "pinned");
     zoom.setAttribute("aria-hidden", "true");
   };
+  // Map plays by itself once it scrolls into view; no enlarging on hover.
+  const io = !reduce && "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const img = e.target.querySelector("img");
+      if (!img.dataset.still) img.dataset.still = img.getAttribute("src");
+      if (e.isIntersecting) { if (!img.dataset.playing) { img.dataset.playing = "1"; img.src = e.target.dataset.gif; } }
+      else if (img.dataset.playing) { delete img.dataset.playing; img.src = img.dataset.still; }
+    });
+  }, { threshold: 0.4 }) : null;
   document.querySelectorAll(".map-btn").forEach((btn) => {
-    if (canHover) {
-      btn.addEventListener("mouseenter", () => show(btn, false));
-      btn.addEventListener("mouseleave", () => { if (!zoom.classList.contains("pinned")) hide(); });
-    }
+    if (io) io.observe(btn);
     btn.addEventListener("click", () => show(btn, true));
   });
   zoom.addEventListener("click", hide);
