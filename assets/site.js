@@ -1,33 +1,47 @@
 (() => {
   const zoom = document.getElementById("zoom");
   const zimg = zoom.querySelector("img");
+  const zvid = document.createElement("video");
+  zvid.muted = true; zvid.playsInline = true; zvid.loop = true; zvid.setAttribute("playsinline", ""); zvid.hidden = true;
+  zoom.insertBefore(zvid, zimg);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Map: click/tap opens a bigger copy.
-  const show = (btn, pinned) => {
+  // Map: tap opens a bigger copy that plays the route.
+  const show = (btn) => {
     const still = btn.querySelector("img");
-    zimg.alt = still.alt;
-    zimg.src = reduce ? still.src : btn.dataset.gif + "?t=" + Date.now(); // restart the GIF each time
-    zoom.classList.add("on");
-    zoom.classList.toggle("pinned", pinned);
+    if (reduce || !btn.dataset.vid) { zimg.alt = still.alt; zimg.src = still.currentSrc || still.src; zimg.hidden = false; zvid.hidden = true; }
+    else { zvid.poster = still.currentSrc || still.src; zvid.src = btn.dataset.vid; zvid.hidden = false; zimg.hidden = true; zvid.currentTime = 0; zvid.play().catch(() => {}); }
+    zoom.classList.add("on", "pinned");
     zoom.setAttribute("aria-hidden", "false");
   };
   const hide = () => {
     zoom.classList.remove("on", "pinned");
     zoom.setAttribute("aria-hidden", "true");
+    zvid.pause(); zvid.removeAttribute("src"); zvid.load();
   };
-  // Map plays by itself once it scrolls into view; no enlarging on hover.
+  // Map plays by itself (as a small video) once it scrolls into view.
+  const attach = (btn) => {
+    let v = btn.querySelector("video");
+    if (!v) {
+      const img = btn.querySelector("img");
+      v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "none";
+      v.poster = img.currentSrc || img.src; v.src = btn.dataset.vid; v.setAttribute("aria-hidden", "true");
+      v.width = img.width; v.height = img.height;
+      img.hidden = true; btn.insertBefore(v, img);
+    }
+    return v;
+  };
   const io = !reduce && "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      const img = e.target.querySelector("img");
-      if (!img.dataset.still) img.dataset.still = img.getAttribute("src");
-      if (e.isIntersecting) { if (!img.dataset.playing) { img.dataset.playing = "1"; img.src = e.target.dataset.gif; } }
-      else if (img.dataset.playing) { delete img.dataset.playing; img.src = img.dataset.still; }
+      if (!e.target.dataset.vid) return;
+      if (e.isIntersecting) attach(e.target).play().catch(() => {});
+      else { const v = e.target.querySelector("video"); if (v) v.pause(); }
     });
   }, { threshold: 0.4 }) : null;
   document.querySelectorAll(".map-btn").forEach((btn) => {
     if (io) io.observe(btn);
-    btn.addEventListener("click", () => show(btn, true));
+    btn.addEventListener("click", () => show(btn));
   });
   zoom.addEventListener("click", hide);
   addEventListener("keydown", (ev) => { if (ev.key === "Escape") hide(); });
