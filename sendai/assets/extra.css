@@ -22,3 +22,6 @@
 .box .car { margin: 0; }
 @media (max-width: 640px) { .pin span { font-size: 12px; padding: 0 5px; } details table tr { box-shadow: none; border: 1px solid var(--line); } }
 @media (prefers-reduced-motion: reduce) { .rt.go { animation: none; stroke-dashoffset: 0; } }
+/* Photos fade in once loaded */
+img[data-ph]{opacity:0;background:#e6ebef;transition:opacity .3s}
+img[data-ph].in{opacity:1}

@@ -70,10 +70,28 @@
     car.dataset.n = n;
     car.dispatchEvent(new Event("recount"));
   };
-  document.querySelectorAll("img[data-ph]").forEach((img) => {
-    if (img.complete && img.currentSrc && !img.naturalWidth) gone(img);
-    else img.addEventListener("error", () => gone(img), { once: true });
-  });
+  // Load photos a few at a time as they come near the screen, and try again when the photo site says "too many".
+  const queue = [];
+  let busy = 0, blocked = false;
+  document.addEventListener("securitypolicyviolation", (e) => { if (/^img/.test(e.effectiveDirective)) blocked = true; });
+  const pump = () => {
+    while (busy < 3 && queue.length) {
+      const img = queue.shift(); busy++;
+      const done = () => { img.onload = img.onerror = null; busy--; setTimeout(pump, 150); };
+      img.onload = () => { img.classList.add("in"); done(); };
+      img.onerror = () => {
+        const t = img.t = (img.t || 0) + 1; done();
+        setTimeout(() => { if (blocked || t > 6) gone(img); else { queue.push(img); pump(); } }, blocked ? 0 : 1500 * t);
+      };
+      img.removeAttribute("src");
+      img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+    }
+  };
+  const near = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (!e.isIntersecting) return; near.unobserve(e.target); e.target.querySelectorAll("img[data-ph]").forEach((i, n) => (n ? queue.push(i) : queue.unshift(i))); });
+    pump();
+  }, { rootMargin: "700px 0px" });
+  new Set([...document.querySelectorAll("img[data-ph]")].map((i) => i.closest(".car") || i.parentElement)).forEach((n) => near.observe(n));
 
   // Photo carousel with arrows.
   document.querySelectorAll(".car").forEach((car) => {
