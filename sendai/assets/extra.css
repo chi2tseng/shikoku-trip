@@ -25,3 +25,5 @@
 /* Photos fade in once loaded */
 img[data-ph]{opacity:0;background:#e6ebef;transition:opacity .3s}
 img[data-ph].in{opacity:1}
+.map-btn,.lmap{isolation:isolate}
+.map-btn{position:relative;z-index:0}
