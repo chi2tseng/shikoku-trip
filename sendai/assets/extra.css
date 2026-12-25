@@ -1,0 +1,24 @@
+/* 東京・仙台：互動地圖和少量補充，其餘沿用四國網站的 site.css */
+.lmap { display: block; width: 100%; aspect-ratio: 1600 / 1020; background: #e6ecef; pointer-events: none; font: inherit; }
+.hero-map .lmap { aspect-ratio: 2000 / 1156; }
+.map figcaption a { color: inherit; }
+.map-hint { z-index: 900; }
+.zoom .big { width: min(94vw, 1400px); height: 84vh; border-radius: 12px; background: #e6ecef; box-shadow: 0 18px 60px rgba(0, 0, 0, .4); cursor: grab; }
+.zoom-close { z-index: 60; }
+.leaflet-container { font: inherit; }
+.rt { fill: none; }
+.rt.go { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 5s ease-in-out infinite; }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 55%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: .25; } }
+.pin { position: relative; }
+.pin i { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--indigo); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); font: 600 14px/22px var(--num); text-align: center; }
+.pin span { position: absolute; left: 0; bottom: 17px; transform: translateX(-50%); white-space: nowrap; background: #fff; color: var(--ink); border: 1px solid #aab4bd; border-radius: 4px; padding: 0 7px; font-size: 13px; line-height: 20px; font-weight: 600; }
+.pin.dn span { bottom: auto; top: 17px; }
+.pin.hide span { display: none; }
+.stop-media .car { align-self: start; }
+.stop .chips { margin-top: 16px !important; }
+.stop .chips + .nav { margin-top: 10px; }
+.gap { margin-top: 16px; }
+#booking td a, #stays td a, details td a { color: inherit; }
+.box .car { margin: 0; }
+@media (max-width: 640px) { .pin span { font-size: 12px; padding: 0 5px; } details table tr { box-shadow: none; border: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { .rt.go { animation: none; stroke-dashoffset: 0; } }
