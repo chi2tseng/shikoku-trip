@@ -217,3 +217,10 @@ footer ul { columns: 2; column-gap: 32px; padding-left: 1.1em; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .zoom, .cards a { transition: none; } }
 @media print { .bar, .btn, .nav, .map-hint, .car-prev, .car-next, .pager { display: none; } body { background: #fff; } .stop, .box, .cards a { box-shadow: none; } }
+
+/* v6 additions */
+.day-intro .btn, .hero .btn { margin-top: 14px; }
+.route { height: 460px; border-radius: 16px; overflow: hidden; background: #eef1f4; z-index: 0; }
+.route .pin { width: 26px; height: 26px; border-radius: 50%; background: var(--indigo); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: grid; place-items: center; font: 600 15px/1 var(--num); }
+.route .leaflet-tooltip { font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink); padding: 2px 7px; border: 0; border-radius: 6px; }
+@media (max-width: 640px) { .stop.nomedia { grid-template-columns: minmax(0, 1fr); } .stop.nomedia .stop-time:empty { display: none; } .route { height: 340px; } }
