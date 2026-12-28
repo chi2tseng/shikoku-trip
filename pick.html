@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>挑景點｜四國・北九州</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" href="assets/site.css?v=5" as="style">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=check,content_copy,directions_car,directions_walk,local_cafe,map,photo_camera,schedule,star,storefront&display=block">
+<style>
+.ms { font-family: "Material Symbols Rounded"; font-size: 18px; line-height: 1; font-weight: 400; font-style: normal; vertical-align: -4px; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.pick { padding-top: 28px; padding-bottom: 120px; }
+.pick h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); font-weight: 800; }
+.tools { position: sticky; top: var(--bar-h); z-index: 20; background: var(--bg); padding: 12px 0; margin-top: 8px; display: grid; gap: 8px; }
+.row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.row::-webkit-scrollbar { display: none; }
+.row button { flex: none; font: inherit; font-size: 15px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.row button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+.area { scroll-margin-top: calc(var(--bar-h) + 120px); }
+.area h2 { margin: 28px 0 12px; font-size: 22px; font-weight: 800; }
+.area h2 small { font-family: var(--num); font-size: 18px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.c { position: relative; background: var(--card); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.c label { cursor: pointer; display: block; flex: 1; }
+.c input { position: absolute; opacity: 0; }
+.c img, .c .no { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e8edf1; }
+.c .no { display: grid; place-items: center; color: #94a3b0; } .c .no .ms { font-size: 44px; }
+.tick { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.92); border: 2px solid #b8c4cd; display: grid; place-items: center; color: transparent; }
+.tick .ms { font-size: 24px; vertical-align: 0; }
+.c input:checked ~ .tick { background: var(--sea); border-color: var(--sea); color: #fff; }
+.c:has(input:checked) { outline: 3px solid var(--sea); }
+.c:has(input:focus-visible) { outline: 3px solid var(--citrus); }
+.t { padding: 12px 14px 6px; }
+.t b { display: block; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.t p { margin: 6px 0 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.t .ms { font-size: 16px; vertical-align: -3px; margin-right: 3px; }
+.c > a { padding: 6px 14px 14px; font-size: 14px; min-height: 40px; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--line); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+.dock .wrap { display: flex; align-items: center; gap: 12px; }
+.dock b { font-size: 18px; margin-right: auto; } .dock b span { font-family: var(--num); font-size: 26px; }
+.dock button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 0; background: var(--sea); color: #fff; cursor: pointer; }
+.dock button.clear { background: none; color: var(--muted); font-weight: 400; padding: 0 8px; }
+.dock button:disabled { opacity: .4; cursor: default; }
+#out { display: block; width: 100%; min-height: 160px; margin-top: 10px; font: inherit; font-size: 16px; padding: 10px; }
+@media (max-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .t { padding: 10px 10px 4px; } .t b { font-size: 15px; } .t p { font-size: 13px; } .c > a { padding: 4px 10px 12px; } }
+</style></head>
+<body><header class="bar"><div class="wrap"><a class="brand" href="index.html">四國・北九州</a><nav class="days-nav" aria-label="每天行程"><a href="d1.html"><b>1/10</b>日</a><a href="d2.html"><b>1/11</b>一</a><a href="d3.html"><b>1/12</b>二</a><a href="d4.html"><b>1/13</b>三</a><a href="d5.html"><b>1/14</b>四</a><a href="d6.html"><b>1/15</b>五</a><a href="index.html#todo">待辦</a></nav></div></header>
+<main class="wrap pick">
+  <h1>挑景點</h1>
+  <p class="sub">勾好按「複製」，貼回給我排。</p>
+  <div class="tools"><div class="row" id="cats"></div><div class="row" id="areas"></div></div>
+  <div id="list"></div>
+</main>
+<div class="dock"><div class="wrap"><b>已選 <span id="n">0</span> 個</b><button class="clear" id="clear" type="button">全部取消</button><button id="copy" type="button"><i class="ms" aria-hidden="true">content_copy</i> <span id="ct">複製</span></button></div><div class="wrap" id="fb" hidden><textarea id="out" readonly aria-label="選好的清單"></textarea></div></div>
+<script>
+{
+const D = [
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"琵琶の滝","h":"09:00–18:00","y":0,"m":6,"w":null,"r":4.2,"v":268,"u":"https://www.google.com/maps?cid=18275675760274700316","l":"https://miyoshi-tourism.jp/spot/88/","i":"b6f06f87af.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"妖怪屋敷","h":"09:00–17:00","y":600,"m":6,"w":null,"r":3.8,"v":296,"u":"https://www.google.com/maps?cid=6849034067099653274","l":"https://yamashiro-info.jp/?page_id=81","i":"e0eda693dd.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"祖谷渓の小便小僧","h":"00:00–23:59","y":0,"m":13,"w":null,"r":4.0,"v":2254,"u":"https://www.google.com/maps?cid=12241110780571422110","l":"https://miyoshi-tourism.jp/spot/65/","i":"486dd9b035.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"小歩危展望台","h":"00:00–23:59","y":0,"m":13,"w":null,"r":4.6,"v":286,"u":"https://www.google.com/maps?cid=13004315936348248683","l":"https://miyoshi-tourism.jp/spot/5438/","i":"6f9ba28cd0.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"ひの字渓谷展望所","h":"00:00–23:59","y":0,"m":18,"w":null,"r":4.5,"v":462,"u":"https://www.google.com/maps?cid=2908702172802416910","l":"https://miyoshi-tourism.jp/spot/65/","i":"91b18553d4.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"吾橋 雲海展望台","h":"00:00–23:59","y":0,"m":18,"w":null,"r":4.1,"v":112,"u":"https://www.google.com/maps?cid=6750161465401793564","l":"https://miyoshi-tourism.jp/spot/45/","i":"32bf8865c0.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"景點","n":"落合集落展望所","h":"00:00–23:59","y":0,"m":58,"w":null,"r":4.3,"v":361,"u":"https://www.google.com/maps?cid=2820824363235792269","l":"https://miyoshi-tourism.jp/spot/119/","i":"04fb69983f.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"點心下午茶","n":"マキシム","h":"07:30–17:00","y":null,"m":7,"w":null,"r":4.5,"v":51,"u":"https://www.google.com/maps?cid=14343792173843526639","l":"","i":"b3501e6a22.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"點心下午茶","n":"珈琲館おおぼけ","h":"10:00–20:00","y":null,"m":11,"w":null,"r":4.3,"v":96,"u":"https://www.google.com/maps?cid=12244330947554367586","l":"","i":"a65577f4bc.webp"},
+{"a":"大歩危・祖谷","d":"1/11","c":"逛街","n":"歩危マート","h":"09:00–17:30","y":null,"m":6,"w":null,"r":4.1,"v":238,"u":"https://www.google.com/maps?cid=16828135705295664798","l":"https://yousakana.jp/bokemart/","i":"598242e713.webp"},
+{"a":"大歩危・祖谷","d":"1/10","c":"逛街","n":"かずら橋夢舞台","h":"09:00–17:00","y":null,"m":6,"w":null,"r":3.8,"v":626,"u":"https://www.google.com/maps?cid=9560989489873825353","l":"https://miyoshi-tourism.jp/spot/43/","i":"080fd0ddb3.webp"},
+{"a":"仁淀川","d":"1/11","c":"景點","n":"椙本神社","h":"00:00–23:59","y":0,"m":9,"w":null,"r":4.4,"v":322,"u":"https://www.google.com/maps?cid=18141632423226069112","l":"http://inodaikokusama.web.fc2.com/","i":"a06e73645d.webp"},
+{"a":"仁淀川","d":"1/11","c":"景點","n":"小村神社","h":"00:00–23:59","y":0,"m":9,"w":null,"r":4.2,"v":118,"u":"https://www.google.com/maps?cid=306824356835805414","l":"https://www.vill.hidaka.kochi.jp/kankou/spot_26_watch.html","i":"9612ee038a.webp"},
+{"a":"仁淀川","d":"1/11","c":"景點","n":"土佐和紙工芸村くらうど","h":"09:00–21:00","y":null,"m":10,"w":null,"r":3.7,"v":1092,"u":"https://www.google.com/maps?cid=9718655558032970722","l":"https://www.qraud-kochi.jp/","i":"87dc016d29.webp"},
+{"a":"仁淀川","d":"1/11","c":"景點","n":"浅尾沈下橋","h":"00:00–23:59","y":0,"m":44,"w":null,"r":4.4,"v":320,"u":"https://www.google.com/maps?cid=16170505774335057375","l":"https://niyodoblue.jp/spot/detail.php?id=153","i":"db56f2d5c5.webp"},
+{"a":"仁淀川","d":"1/11","c":"景點","n":"にこ淵","h":"00:00–23:59","y":0,"m":66,"w":null,"r":4.5,"v":4220,"u":"https://www.google.com/maps?cid=15006104277950167331","l":"https://www.inofan.jp/spot/%E3%81%AB%E3%81%93%E6%B7%B5/","i":"7779fb20a8.webp"},
+{"a":"仁淀川","d":"1/11","c":"點心下午茶","n":"芋屋金次郎 日高本店","h":"10:00–19:00","y":null,"m":10,"w":null,"r":4.2,"v":735,"u":"https://www.google.com/maps?cid=12074069443718389594","l":"https://imokin.co.jp/shop/hidaka","i":"8523895c14.webp"},
+{"a":"仁淀川","d":"1/11","c":"點心下午茶","n":"手作りケーキの店 屋根の上のガチョウ","h":"10:00–18:00","y":null,"m":15,"w":null,"r":4.4,"v":117,"u":"https://www.google.com/maps?cid=4875731460231966935","l":"https://gendaikigyosha.co.jp/locations/gacho/","i":"b937238e29.webp"},
+{"a":"仁淀川","d":"1/11","c":"點心下午茶","n":"高知アイス売店 仁淀川カフェ","h":"11:00–16:00","y":null,"m":18,"w":null,"r":4.3,"v":562,"u":"https://www.google.com/maps?cid=5236799935305032138","l":"https://tabiiro.jp/gourmet/s/306177-agawa-kochi-ice/","i":"cabd5d1119.webp"},
+{"a":"仁淀川","d":"1/11","c":"逛街","n":"村の駅 ひだか","h":"08:00–17:00","y":null,"m":12,"w":null,"r":3.9,"v":1019,"u":"https://www.google.com/maps?cid=15646073829863367191","l":"https://www.muranoekihidaka.com/","i":"5f5f9ee2f5.webp"},
+{"a":"高知","d":"1/12","c":"景點","n":"高知県立高知城歴史博物館","h":"09:00–18:00","y":800,"m":11,"w":null,"r":4.0,"v":1499,"u":"https://www.google.com/maps?cid=36958182043996360","l":"https://www.kochi-johaku.jp/guide/","i":"be4264bfdb.webp"},
+{"a":"高知","d":"1/12","c":"景點","n":"第31番札所 五台山 金色院 竹林寺","h":"08:00–17:00","y":null,"m":23,"w":null,"r":4.4,"v":1865,"u":"https://www.google.com/maps?cid=796295377448613039","l":"http://www.chikurinji.com/guidance/","i":"52c69c4c79.webp"},
+{"a":"高知","d":"1/12","c":"景點","n":"高知県立牧野植物園","h":"09:00–17:00","y":850,"m":25,"w":null,"r":4.5,"v":4124,"u":"https://www.google.com/maps?cid=1752249076689406918","l":"https://www.makino.or.jp/guide/","i":"52bfa4031c.webp"},
+{"a":"高知","d":"1/12","c":"景點","n":"桂浜公園","h":"00:00–23:59","y":0,"m":35,"w":null,"r":4.3,"v":3475,"u":"https://www.google.com/maps?cid=7038418704373936486","l":"https://katsurahama-park.com/access/","i":"f39a2bb35d.webp"},
+{"a":"高知","d":"1/12","c":"景點","n":"桂浜水族館","h":"09:00–17:00","y":1600,"m":35,"w":null,"r":4.1,"v":2513,"u":"https://www.google.com/maps?cid=6684484094596513429","l":"https://katurahama-aq.jp/info.html","i":"1fc4b95a98.webp"},
+{"a":"高知","d":"1/12","c":"景點","n":"高知県立坂本龍馬記念館","h":"09:00–17:00","y":900,"m":35,"w":null,"r":4.2,"v":3211,"u":"https://www.google.com/maps?cid=11192235101908557085","l":"https://ryoma-kinenkan.jp/visit/","i":"7ea337cb2a.webp"},
+{"a":"高知","d":"1/11","c":"景點","n":"香美市立やなせたかし記念館アンパンマンミュージアム","h":"09:30–17:00","y":1200,"m":35,"w":null,"r":4.3,"v":2318,"u":"https://www.google.com/maps?cid=12780446733199191529","l":"https://anpanman-museum.net/","i":"097c284f2a.webp"},
+{"a":"高知","d":"1/11","c":"景點","n":"伊尾木洞","h":"00:00–23:59","y":0,"m":63,"w":null,"r":4.3,"v":1221,"u":"https://www.google.com/maps?cid=14339029521842858742","l":"https://www.akikanko.or.jp/kanko/iokidou.html","i":"a4e833c56d.webp"},
+{"a":"高知","d":"1/12","c":"點心下午茶","n":"甘味処 鎌倉 高知帯屋町店","h":"10:00–17:00","y":null,"m":8,"w":null,"r":4.4,"v":32,"u":"https://www.google.com/maps?cid=468484973985201345","l":"https://www.instagram.com/kamakura_kochiobiyamachi/","i":"d4a8c9b1ec.webp"},
+{"a":"高知","d":"1/12","c":"點心下午茶","n":"ひだまり小路 土佐茶カフェ","h":"11:00–17:00","y":null,"m":9,"w":null,"r":4.0,"v":289,"u":"https://www.google.com/maps?cid=14037908620259628188","l":"https://worksmirai.jp/office/tosachacafe/","i":"d00579c0ac.webp"},
+{"a":"高知","d":"1/11","c":"點心下午茶","n":"甘味処 ほてい茶屋","h":"10:00–22:00","y":null,"m":13,"w":null,"r":4.4,"v":42,"u":"https://www.google.com/maps?cid=6558228584342342064","l":"https://hirome.co.jp/shop-details.php?id=20","i":"3c53b3987c.webp"},
+{"a":"高知","d":"1/12","c":"逛街","n":"ほにや本店","h":"11:00–19:00","y":null,"m":null,"w":null,"r":3.8,"v":96,"u":"https://www.google.com/maps?cid=2835245307075936589","l":"https://honiya.co.jp/","i":"7a2baa1f62.webp"},
+{"a":"高知","d":"1/12","c":"逛街","n":"土佐せれくとしょっぷ てんこす","h":"10:00–19:00","y":null,"m":12,"w":null,"r":3.9,"v":476,"u":"https://www.google.com/maps?cid=1070084405698565371","l":"http://tencosu.com/","i":"24c7287e2c.webp"},
+{"a":"高知","d":"1/12","c":"逛街","n":"高知 蔦屋書店","h":"09:00–22:00","y":null,"m":12,"w":null,"r":4.1,"v":2619,"u":"https://www.google.com/maps?cid=4176770882386045859","l":"https://store.tsite.jp/kochi/access/","i":"6f739e70d2.webp"},
+{"a":"高知","d":"1/12","c":"逛街","n":"桂浜 海のテラス","h":"08:45–17:30","y":null,"m":39,"w":null,"r":4.1,"v":408,"u":"https://www.google.com/maps?cid=2704467185580113558","l":"https://katsurahama-park.com/terrace","i":"f7622c2f3d.webp"},
+{"a":"琴平","d":"1/12","c":"景點","n":"高灯篭","h":"00:00–23:59","y":0,"m":7,"w":null,"r":4.0,"v":186,"u":"https://www.google.com/maps?cid=16122444004204107906","l":"https://www.kotohirakankou.jp/spot/see/entry-115.html","i":"8ab90bc54c.webp"},
+{"a":"琴平","d":"1/12","c":"景點","n":"鞘橋","h":"","y":0,"m":8,"w":null,"r":4.1,"v":72,"u":"https://www.google.com/maps?cid=2108951017735343265","l":"https://www.kotohirakankou.jp/spot/see/entry-109.html","i":"b34c6f275c.webp"},
+{"a":"琴平","d":"1/12","c":"景點","n":"旧金毘羅大芝居","h":"09:00–17:00","y":500,"m":12,"w":null,"r":4.5,"v":995,"u":"https://www.google.com/maps?cid=13941758349921887735","l":"https://www.town.kotohira.kagawa.jp/soshiki/27/1270.html","i":"73d0f88022.webp"},
+{"a":"琴平","d":"1/12","c":"景點","n":"第75番札所 善通寺","h":"08:00–17:00","y":0,"m":18,"w":null,"r":4.4,"v":3187,"u":"https://www.google.com/maps?cid=5450325491522255976","l":"https://zentsuji.com/%e6%8b%9d%e8%a6%b3%e6%99%82%e9%96%93%e3%83%bb%e6%96%99%e9%87%91/","i":"d8475df10b.webp"},
+{"a":"琴平","d":"1/12","c":"景點","n":"満濃池","h":"00:00–23:59","y":0,"m":24,"w":null,"r":4.1,"v":147,"u":"https://www.google.com/maps?cid=7061097059644514167","l":"https://ja.wikipedia.org/wiki/%E6%BA%80%E6%BF%83%E6%B1%A0","i":"2b170d4cd9.webp"},
+{"a":"琴平","d":"1/12","c":"點心下午茶","n":"こんぴらプリン","h":"09:30–17:30","y":null,"m":10,"w":null,"r":3.9,"v":182,"u":"https://www.google.com/maps?cid=16217480761083992280","l":"http://www.konpirapurin.com/","i":"b9780e760b.webp"},
+{"a":"琴平","d":"1/12","c":"點心下午茶","n":"灸まん本舗 石段や 本店","h":"08:30–17:00","y":null,"m":11,"w":null,"r":4.1,"v":154,"u":"https://www.google.com/maps?cid=2635317485662616715","l":"https://kyuman.co.jp/","i":"7954168fa9.webp"},
+{"a":"琴平","d":"1/12","c":"點心下午茶","n":"ヤオ","h":"12:00–17:00","y":null,"m":13,"w":null,"r":4.0,"v":100,"u":"https://www.google.com/maps?cid=12767684244251569874","l":"https://www.kotohirakankou.jp/spot/eat/entry-234.html","i":"1be765d48e.webp"},
+{"a":"琴平","d":"1/12","c":"逛街","n":"五人百姓 池商店","h":"09:30–18:00","y":null,"m":13,"w":null,"r":4.4,"v":72,"u":"https://www.google.com/maps?cid=9700784419294633654","l":"https://www.kotohirakankou.jp/spot/buy/entry-85.html","i":"ae5c1a7f89.webp"},
+{"a":"丸亀","d":"1/12","c":"景點","n":"飯野山","h":"00:00–23:59","y":0,"m":15,"w":null,"r":3.9,"v":67,"u":"https://www.google.com/maps?cid=10344917098564798751","l":"","i":"e78c748fa0.webp"},
+{"a":"丸亀","d":"1/12","c":"景點","n":"うちわ工房竹","h":"10:00–16:30","y":0,"m":22,"w":null,"r":4.1,"v":9,"u":"https://www.google.com/maps?cid=9229178256638651423","l":"https://marugameuchiwa.jp/take","i":"edd81451ec.webp"},
+{"a":"丸亀","d":"1/12","c":"景點","n":"中津万象園・丸亀美術館","h":"09:30–16:30","y":800,"m":24,"w":null,"r":4.1,"v":805,"u":"https://www.google.com/maps?cid=12012984823062850060","l":"http://www.bansyouen.com/about/","i":"90aa4b9f00.webp"},
+{"a":"丸亀","d":"1/12","c":"景點","n":"丸亀うちわミュージアム","h":"09:30–17:00","y":0,"m":25,"w":null,"r":3.8,"v":558,"u":"https://www.google.com/maps?cid=16435163674473410787","l":"https://marugameuchiwa.jp/museum","i":"f22da72fa8.webp"},
+{"a":"丸亀","d":"1/12","c":"景點","n":"丸亀城","h":"09:00–16:30","y":400,"m":26,"w":null,"r":4.2,"v":7690,"u":"https://www.google.com/maps?cid=2907170927338417707","l":"https://www.city.marugame.lg.jp/site/castle/7454.html","i":"44916d4495.webp"},
+{"a":"丸亀","d":"1/12","c":"景點","n":"みなと公園","h":"00:00–23:59","y":0,"m":28,"w":null,"r":3.8,"v":77,"u":"https://www.google.com/maps?cid=17012593471367119563","l":"https://www.city.marugame.lg.jp/page/3166.html","i":"954bf5cf1f.webp"},
+{"a":"丸亀","d":"1/12","c":"點心下午茶","n":"あんこのお花iori(庵)","h":"09:00–16:00","y":null,"m":14,"w":null,"r":4.7,"v":26,"u":"https://www.google.com/maps?cid=5566782972774296814","l":"https://ankonoohana-iori.com/","i":"4b5e640bdc.webp"},
+{"a":"丸亀","d":"1/12","c":"點心下午茶","n":"菓匠将満 香川丸亀店","h":"09:00–18:00","y":null,"m":19,"w":null,"r":4.2,"v":559,"u":"https://www.google.com/maps?cid=709957359947567274","l":"https://www.instagram.com/masamitsu_kagawa_marugame","i":"dbb22f8a7f.webp"},
+{"a":"丸亀","d":"1/12","c":"點心下午茶","n":"お芋スイーツ専門店いもまる","h":"10:00–17:00","y":null,"m":22,"w":null,"r":4.1,"v":178,"u":"https://www.google.com/maps?cid=4650468146438549701","l":"http://imomaru.com/","i":"54298797f0.webp"},
+{"a":"丸亀","d":"1/12","c":"逛街","n":"丸亀城内おみやげショップ","h":"09:00–16:30","y":null,"m":22,"w":null,"r":4.0,"v":8,"u":"https://www.google.com/maps?cid=2683678932948888693","l":"https://www.love-marugame.jp/souvenir","i":"7f0785af4d.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"休暇村讃岐五色台展望台","h":"","y":0,"m":6,"w":null,"r":4.7,"v":12,"u":"https://www.google.com/maps?cid=7646800754788271014","l":"https://tabi-mag.jp/ka0230/","i":"143971e0c5.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"瀬戸大橋記念公園","h":"00:00–23:59","y":0,"m":19,"w":null,"r":4.1,"v":3567,"u":"https://www.google.com/maps?cid=14203884721251743915","l":"http://www.setoohhashi.com/","i":"c9326c433b.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"四国水族館","h":"09:00–18:00","y":2600,"m":23,"w":null,"r":4.0,"v":7546,"u":"https://www.google.com/maps?cid=16877960698220153545","l":"https://shikoku-aquarium.jp/access/","i":"4b98945466.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"銭形砂絵","h":"00:00–23:59","y":0,"m":30,"w":null,"r":4.1,"v":2375,"u":"https://www.google.com/maps?cid=7422123868070550652","l":"https://www.city.kanonji.kagawa.jp/soshiki/21/333.html","i":"a162fb0a31.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"父母ヶ浜","h":"00:00–23:59","y":0,"m":35,"w":null,"r":4.3,"v":8694,"u":"https://www.google.com/maps?cid=10370245911524443297","l":"https://www.mitoyo-kanko.com/chichibugahama/","i":"ec5922eafc.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"高屋神社 本宮鳥居","h":"","y":0,"m":36,"w":null,"r":4.5,"v":1362,"u":"https://www.google.com/maps?cid=7979202317745084346","l":"https://www.city.kanonji.kagawa.jp/soshiki/21/13387.html","i":"8bf26abb6a.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"雲辺寺ロープウェイ","h":"08:00–17:20","y":2200,"m":40,"w":null,"r":4.2,"v":1347,"u":"https://www.google.com/maps?cid=309869681616677160","l":"https://www.shikoku-cable.co.jp/unpenji/price/","i":"180b9f7eba.webp"},
+{"a":"瀬戸内海西側","d":"1/12","c":"點心下午茶","n":"cafe de flots","h":"11:30–18:00","y":null,"m":34,"w":null,"r":4.2,"v":163,"u":"https://www.google.com/maps?cid=16788445135632876360","l":"https://www.instagram.com/cafedeflots","i":"80c93342b5.webp"},
+{"a":"高松","d":"1/13","c":"景點","n":"八栗ケーブル","h":"07:30–17:15","y":1000,"m":12,"w":null,"r":null,"v":null,"u":"https://www.google.com/maps?cid=14059013611344616383","l":"https://www.shikoku-cable.co.jp/yakuri/","i":"ab9106ff4d.webp"},
+{"a":"高松","d":"1/13","c":"景點","n":"史跡高松城跡 玉藻公園","h":"07:00–17:00","y":300,"m":14,"w":null,"r":4.0,"v":4256,"u":"https://www.google.com/maps?cid=2177612574103133750","l":"https://www.my-kagawa.jp/point/285/","i":"5be9633466.webp"},
+{"a":"高松","d":"1/13","c":"景點","n":"香川県庁 東館","h":"08:30–17:15","y":0,"m":15,"w":null,"r":4.7,"v":23,"u":"https://www.google.com/maps?cid=13436344403762615802","l":"https://www.pref.kagawa.lg.jp/zaisankeiei/higashikan/kfvn.html","i":"313f07bae2.webp"},
+{"a":"高松","d":"1/13","c":"景點","n":"屋島山上交流拠点施設｢やしまーる｣","h":"09:00–17:00","y":0,"m":24,"w":null,"r":4.3,"v":567,"u":"https://www.google.com/maps?cid=9929217820708700304","l":"https://www.my-kagawa.jp/point/4144/","i":"c7958e4b08.webp"},
+{"a":"高松","d":"1/13","c":"景點","n":"第84番札所 屋島寺","h":"08:00–17:00","y":null,"m":24,"w":null,"r":4.2,"v":2033,"u":"https://www.google.com/maps?cid=16780195736299760289","l":"https://88shikokuhenro.jp/84yashimaji/","i":"094250fd69.webp"},
+{"a":"高松","d":"1/13","c":"點心下午茶","n":"Fuji Cafe","h":"12:30–16:30","y":null,"m":13,"w":null,"r":4.9,"v":36,"u":"https://www.google.com/maps?cid=7530269865649936632","l":"https://korelax.jp/fujicafe/","i":"fa81cc30e4.webp"},
+{"a":"高松","d":"1/13","c":"點心下午茶","n":"三友堂","h":"09:00–18:30","y":null,"m":15,"w":null,"r":4.3,"v":71,"u":"https://www.google.com/maps?cid=5914535792400723752","l":"https://www.sanyu-do.com/","i":"a2b8a77860.webp"},
+{"a":"高松","d":"1/13","c":"點心下午茶","n":"HIYORI WASANBON shop & gallery","h":"11:00–16:00","y":null,"m":17,"w":null,"r":5.0,"v":1,"u":"https://www.google.com/maps?cid=1988583178415114159","l":"https://hiyori-wasanbon.jp/pages/workshop","i":"9e9171a172.webp"},
+{"a":"高松","d":"1/13","c":"點心下午茶","n":"Zazu Plantes","h":"11:00–17:00","y":null,"m":19,"w":null,"r":4.4,"v":248,"u":"https://www.google.com/maps?cid=10140561228582132680","l":"http://zazubonsai.blogspot.com/","i":"f4300f4071.webp"},
+{"a":"高松","d":"1/13","c":"逛街","n":"まちのシューレ963","h":"11:00–19:00","y":null,"m":17,"w":null,"r":4.2,"v":414,"u":"https://www.google.com/maps?cid=7195216677767994988","l":"https://www.schule.jp/","i":"a4a2560ef8.webp"},
+{"a":"高松","d":"1/13","c":"逛街","n":"ふじかね","h":"11:00–18:00","y":null,"m":17,"w":null,"r":4.7,"v":20,"u":"https://www.google.com/maps?cid=3393926679930174187","l":"","i":"1a7757db4e.webp"},
+{"a":"鳴門","d":"1/13","c":"景點","n":"千畳敷","h":"08:30–17:15","y":0,"m":6,"w":null,"r":4.2,"v":560,"u":"https://www.google.com/maps?cid=1768311362787428581","l":"https://www.awanavi.jp/archives/spot/3367","i":"8b46265be3.webp"},
+{"a":"鳴門","d":"1/13","c":"景點","n":"鳴門山展望台","h":"08:30–17:00","y":null,"m":6,"w":null,"r":4.3,"v":306,"u":"https://www.google.com/maps?cid=4968947687992483390","l":"https://www.naruto-mon.jp/corp/narutoyama/","i":"59cf29732f.webp"},
+{"a":"鳴門","d":"1/13","c":"景點","n":"エスカヒル・鳴門","h":"09:00–17:00","y":400,"m":10,"w":null,"r":3.8,"v":422,"u":"https://www.google.com/maps?cid=4032459580268763739","l":"https://www.awanavi.jp/archives/spot/2286","i":"2b0e6e56d7.webp"},
+{"a":"鳴門","d":"1/13","c":"景點","n":"大鳴門橋架橋記念館エディ","h":"09:00–17:00","y":620,"m":12,"w":null,"r":3.8,"v":1096,"u":"https://www.google.com/maps?cid=4883740370842942885","l":"https://www.uzunomichi.jp/eddy/usage-guide-eddy/","i":"f7b7076f7b.webp"},
+{"a":"鳴門","d":"1/13","c":"景點","n":"四国八十八ヶ所第一番札所 霊山寺","h":"08:00–17:00","y":null,"m":22,"w":null,"r":4.3,"v":2128,"u":"https://www.google.com/maps?cid=12956892397881746209","l":"https://88shikokuhenro.jp/01ryozenji/","i":"a234c78b4e.webp"},
+{"a":"鳴門","d":"1/13","c":"點心下午茶","n":"Caputto","h":"09:30–17:00","y":null,"m":22,"w":null,"r":4.2,"v":163,"u":"https://www.google.com/maps?cid=6239020971435852402","l":"https://matcha-jp.com/ko/place-master/17827","i":"74fdbc3d01.webp"},
+{"a":"鳴門","d":"1/13","c":"點心下午茶","n":"ウチノ海 guriguru","h":"11:00–15:00","y":null,"m":22,"w":null,"r":4.7,"v":77,"u":"https://www.google.com/maps?cid=16487907036073611917","l":"https://www.instagram.com/uchinoumiguriguru/","i":"a3a0152849.webp"},
+{"a":"鳴門","d":"1/13","c":"點心下午茶","n":"ito.小さなケーキ屋","h":"11:00–17:00","y":null,"m":22,"w":null,"r":4.2,"v":42,"u":"https://www.google.com/maps?cid=8204749702757233379","l":"https://sites.google.com/view/itocakeshop/","i":"4738dfaad4.webp"},
+{"a":"鳴門","d":"1/13","c":"逛街","n":"道の駅 くるくるなると","h":"09:00–17:00","y":null,"m":14,"w":null,"r":4.1,"v":4316,"u":"https://www.google.com/maps?cid=14253431613645163907","l":"https://www.kurukurunaruto.com/","i":"803cfe477d.webp"},
+{"a":"鳴門","d":"1/13","c":"逛街","n":"大谷焼窯元 陶業会館 梅里窯","h":"09:00–17:00","y":null,"m":19,"w":null,"r":4.7,"v":56,"u":"https://www.google.com/maps?cid=11572776507099466725","l":"https://umezatogama.com/","i":"20aabe7c7e.webp"},
+{"a":"鳴門","d":"1/13","c":"逛街","n":"にちにち雑貨店","h":"11:00–18:00","y":null,"m":23,"w":null,"r":4.4,"v":27,"u":"https://www.google.com/maps?cid=617941541267176888","l":"http://diary.nichinichizakkaten.com/","i":"677b4df7bc.webp"},
+{"a":"徳島","d":"1/14","c":"景點","n":"徳島市立徳島城博物館","h":"09:30–17:00","y":300,"m":7,"w":null,"r":3.9,"v":418,"u":"https://www.google.com/maps?cid=11448499184261685841","l":"https://www.city.tokushima.tokushima.jp/johaku/","i":"5d9ae7f241.webp"},
+{"a":"徳島","d":"1/14","c":"景點","n":"ひょうたん島クルーズ/River Cruise Tokushima","h":"11:00–20:00","y":800,"m":8,"w":null,"r":4.4,"v":596,"u":"https://www.google.com/maps?cid=7383768773629032787","l":"https://npo-shinmachiriver.jp/cruise/","i":"abb37d3c32.webp"},
+{"a":"徳島","d":"1/14","c":"景點","n":"阿波おどり会館","h":"09:00–17:00","y":500,"m":11,"w":null,"r":4.2,"v":5119,"u":"https://www.google.com/maps?cid=1662877717558108717","l":"https://awaodori-kaikan.jp/","i":"c61172d0d9.webp"},
+{"a":"徳島","d":"1/14","c":"景點","n":"藍の館","h":"09:00–17:00","y":300,"m":20,"w":null,"r":4.2,"v":579,"u":"https://www.google.com/maps?cid=17256852002166211880","l":"https://ainoyakata.jp/access/","i":"d786728c06.webp"},
+{"a":"徳島","d":"1/14","c":"點心下午茶","n":"ハレルヤ スイーツキッチン 松茂本店","h":"09:30–17:30","y":null,"m":9,"w":null,"r":3.8,"v":289,"u":"https://www.google.com/maps?cid=10098771179356783107","l":"https://www.hallelujah-sweets.com/","i":"36c36a507d.webp"},
+{"a":"徳島","d":"1/14","c":"點心下午茶","n":"和田の屋 あるでよ徳島店","h":"10:00–17:00","y":null,"m":11,"w":null,"r":4.6,"v":20,"u":"https://www.google.com/maps?cid=14427218538379437760","l":"https://wadanoya.com/","i":"2af69a85e7.webp"},
+{"a":"徳島","d":"1/14","c":"點心下午茶","n":"株式会社 日の出楼","h":"09:00–18:00","y":null,"m":11,"w":null,"r":4.1,"v":36,"u":"https://www.google.com/maps?cid=4455682191515151234","l":"https://hinodero.com/help/about","i":"69cc4a0a65.webp"},
+{"a":"徳島","d":"1/14","c":"逛街","n":"お土産一番館 [徳島ｸﾚﾒﾝﾄﾌﾟﾗｻﾞ店]","h":"09:00–20:00","y":null,"m":12,"w":null,"r":4.0,"v":76,"u":"https://www.google.com/maps?cid=6537548264616913170","l":"https://clementplaza.com/","i":"10f29c60ce.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"三宜楼","h":"10:00–17:00","y":0,"m":null,"w":8,"r":4.4,"v":164,"u":"https://www.google.com/maps?cid=14657185233323546738","l":"https://www.crossroadfukuoka.jp/spot/11485","i":"3b4316d416.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"門司税関１号上屋（旧大連航路上屋）","h":"09:00–17:00","y":0,"m":null,"w":9,"r":3.9,"v":471,"u":"https://www.google.com/maps?cid=15750697674754694144","l":"https://mojiko-retoro9.jp/spot/former_dalian_route_terminal/","i":"e129d608c8.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"関門海峡ミュージアム","h":"09:00–17:00","y":500,"m":null,"w":9,"r":4.1,"v":3123,"u":"https://www.google.com/maps?cid=18212556726394048423","l":"https://mojiko-retoro9.jp/spot/kanmon_kaikyo_museum/","i":"2ade247ec1.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"旧 門司税関","h":"09:00–17:00","y":0,"m":null,"w":11,"r":4.1,"v":1009,"u":"https://www.google.com/maps?cid=14171112523094842438","l":"https://mojiko-retoro9.jp/spot/former_moji_customs_bldg/","i":"caf48f340e.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"門司港レトロ展望室","h":"10:00–22:00","y":600,"m":null,"w":13,"r":4.2,"v":3993,"u":"https://www.google.com/maps?cid=8019726019918909892","l":"https://mojiko-retoro9.jp/spot/mojiko_retro_observation_room/","i":"e7426b0aca.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"門司電気通信レトロ館","h":"09:00–17:00","y":null,"m":null,"w":13,"r":4.4,"v":480,"u":"https://www.google.com/maps?cid=4855029493723548872","l":"https://www.ntt-west.co.jp/kyushu/moji/","i":"d09477ff0d.webp"},
+{"a":"門司港","d":"1/15","c":"景點","n":"和布刈神社","h":"00:00–23:59","y":null,"m":null,"w":31,"r":null,"v":null,"u":"https://www.google.com/maps?cid=4832876295503559433","l":"https://www.crossroadfukuoka.jp/spot/13062","i":"be2340d89a.webp"},
+{"a":"門司港","d":"1/15","c":"點心下午茶","n":"門司港エムズカフェ","h":"11:00–20:00","y":null,"m":null,"w":2,"r":4.2,"v":156,"u":"https://www.google.com/maps?cid=1642069309144552951","l":"","i":"fdf2a0a7cb.webp"},
+{"a":"門司港","d":"1/15","c":"點心下午茶","n":"プリンセスピピ門司港","h":"11:00–20:30","y":null,"m":null,"w":3,"r":4.5,"v":4587,"u":"https://www.google.com/maps?cid=7132858004680003075","l":"https://phiphilalala-mojiko.jp/","i":"6f2753235d.webp"},
+{"a":"門司港","d":"1/15","c":"點心下午茶","n":"craft blue cafe","h":"10:00–19:00","y":null,"m":null,"w":5,"r":4.3,"v":25,"u":"https://www.google.com/maps?cid=17627571440791762669","l":"https://instagram.com/craftblue_mojiko","i":"d9b6839ad3.webp"},
+{"a":"門司港","d":"1/15","c":"逛街","n":"海峡プラザ","h":"10:00–20:00","y":null,"m":null,"w":4,"r":4.0,"v":2395,"u":"https://www.google.com/maps?cid=6022037409447489823","l":"https://www.kaikyo-plaza.com/","i":"513b3d9856.webp"},
+{"a":"門司港","d":"1/15","c":"逛街","n":"門司港お土産本舗 にたはら","h":"10:00–20:00","y":null,"m":null,"w":4,"r":5.0,"v":268,"u":"https://www.google.com/maps?cid=1086118404428685529","l":"https://moji-nitahara.com/","i":"39f47ac5bc.webp"},
+{"a":"下関","d":"1/15","c":"景點","n":"亀山八幡宮","h":"06:00–18:00","y":null,"m":null,"w":3,"r":4.3,"v":900,"u":"https://www.google.com/maps?cid=5555735647224786164","l":"http://www.kameyamagu.com/","i":"9c447ea697.webp"},
+{"a":"下関","d":"1/15","c":"景點","n":"旧下関英国領事館","h":"09:00–17:00","y":0,"m":null,"w":4,"r":4.2,"v":623,"u":"https://www.google.com/maps?cid=4510165994637442878","l":"https://yamaguchi-tourism.jp/spot/detail_10612.html","i":"31f35b9f5f.webp"},
+{"a":"下関","d":"1/15","c":"景點","n":"日清講和記念館","h":"09:00–17:00","y":0,"m":null,"w":5,"r":4.3,"v":879,"u":"https://www.google.com/maps?cid=12651487336542817579","l":"https://www.shimohaku.jp/page0106.html","i":"7e017308e7.webp"},
+{"a":"下関","d":"1/15","c":"景點","n":"市立しものせき水族館 海響館","h":"09:30–17:30","y":2500,"m":null,"w":6,"r":4.3,"v":7397,"u":"https://www.google.com/maps?cid=15854596902869932538","l":"https://www.kaikyokan.com/access.php","i":"113c10d7e3.webp"},
+{"a":"下関","d":"1/15","c":"景點","n":"壇之浦古戦場跡","h":"00:00–23:59","y":null,"m":null,"w":19,"r":4.1,"v":2213,"u":"https://www.google.com/maps?cid=15842287746771271782","l":"https://yamaguchi-tourism.jp/spot/detail_15266.html","i":"6a09e6383a.webp"},
+{"a":"下関","d":"1/15","c":"點心下午茶","n":"TAGLINE","h":"07:30–18:00","y":null,"m":null,"w":8,"r":4.2,"v":206,"u":"https://www.google.com/maps?cid=4143849384120249327","l":"https://mtke.jp/lunch/1111213508/","i":"3d7ffc8ef7.webp"},
+{"a":"下関","d":"1/15","c":"點心下午茶","n":"有限会社松琴堂","h":"09:00–18:00","y":null,"m":null,"w":11,"r":4.5,"v":76,"u":"https://www.google.com/maps?cid=8160827839874762316","l":"http://shokindo.co.jp/","i":"65dc7ca0f0.webp"},
+{"a":"下関","d":"1/15","c":"逛街","n":"カモンワーフ","h":"09:00–18:00","y":null,"m":null,"w":1,"r":3.8,"v":2449,"u":"https://www.google.com/maps?cid=181533041546704616","l":"https://yamaguchi-tourism.jp/spot/detail_11033.html","i":"9b752e2bd4.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"景點","n":"北九州市漫画ミュージアム","h":"11:00–19:00","y":480,"m":null,"w":2,"r":4.2,"v":1184,"u":"https://www.google.com/maps?cid=571585277731778557","l":"https://www.ktqmm.jp/about/outline","i":"8e20540e27.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"景點","n":"ゼンリンミュージアム","h":"10:00–17:00","y":1500,"m":null,"w":10,"r":4.5,"v":559,"u":"https://www.google.com/maps?cid=11219566934468482956","l":"https://www.zenrin.co.jp/museum/access/","i":"1aae0c16c5.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"景點","n":"旦過市場","h":"10:00–17:00","y":null,"m":null,"w":11,"r":4.0,"v":5935,"u":"https://www.google.com/maps?cid=18374036434297552873","l":"http://tangaichiba.jp/","i":"345cc6f4c4.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"景點","n":"北九州市立 小倉城庭園","h":"09:00–19:00","y":500,"m":null,"w":14,"r":4.1,"v":1082,"u":"https://www.google.com/maps?cid=11370099681086412577","l":"https://kokura-castle.jp/garden/","i":"ddb6684976.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"景點","n":"小倉城","h":"09:00–19:00","y":500,"m":null,"w":15,"r":4.3,"v":13429,"u":"https://www.google.com/maps?cid=1371327252959948136","l":"https://kokura-castle.jp/information/","i":"77b39cc530.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"景點","n":"北九州市立 松本清張記念館","h":"09:30–18:00","y":600,"m":null,"w":18,"r":4.2,"v":613,"u":"https://www.google.com/maps?cid=9650044104444677806","l":"https://www.seicho-mm.jp/guide/","i":"ddacf876f6.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"點心下午茶","n":"シロヤベーカリー 小倉店","h":"10:00–18:00","y":null,"m":null,"w":3,"r":4.2,"v":1490,"u":"https://www.google.com/maps?cid=16418094062102866958","l":"https://shiroya-pan.com/","i":"222bf1bf17.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"點心下午茶","n":"湖月堂 本店","h":"09:00–19:00","y":null,"m":null,"w":4,"r":4.2,"v":741,"u":"https://www.google.com/maps?cid=17388313666954878335","l":"https://www.kogetsudo.com/shop/","i":"af1ecd1905.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"逛街","n":"セレクトショップ 畑の子の部屋","h":"11:00–18:00","y":null,"m":null,"w":10,"r":4.0,"v":10,"u":"https://www.google.com/maps?cid=15146902230756322030","l":"https://hatanokonoheya.com/","i":"e766514009.webp"},
+{"a":"小倉・八幡","d":"1/15","c":"逛街","n":"しろテラス","h":"09:00–19:00","y":0,"m":null,"w":15,"r":4.1,"v":310,"u":"https://www.google.com/maps?cid=1880947873013259833","l":"https://kokura-castle.jp/terrace/","i":"f44f14e191.webp"}
+];
+const AREAS = ["大歩危・祖谷", "仁淀川", "高知", "琴平", "丸亀", "瀬戸内海西側", "高松", "鳴門", "徳島", "門司港", "下関", "小倉・八幡"], CATS = ['全部', '景點', '點心下午茶', '逛街'], KEY = 'shikoku-pick';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const ic = (n) => `<i class="ms" aria-hidden="true">${n}</i>`;
+let sel = new Set(), cat = '全部';
+try { sel = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter((n) => D.some((x) => x.n === n))); } catch (e) {}
+const card = (x) => {
+  const i = D.indexOf(x), way = x.w != null ? ic('directions_walk') + '走路 ' + x.w + ' 分' : x.m != null ? ic('directions_car') + '多開 ' + x.m + ' 分' : '';
+  const price = x.y == null ? '' : x.y === 0 ? '免費' : '¥' + x.y.toLocaleString('en-US');
+  return `<article class="c"><label><input type="checkbox" id="p${i}" data-i="${i}" ${sel.has(x.n) ? 'checked' : ''}>` +
+    (x.i ? `<img src="assets/pick/${x.i}" alt="" width="640" height="427" loading="lazy">` : `<div class="no">${ic({ 景點: 'photo_camera', 點心下午茶: 'local_cafe', 逛街: 'storefront' }[x.c])}</div>`) +
+    `<span class="tick">${ic('check')}</span><div class="t"><b lang="ja">${esc(x.n)}</b><p>${[way && `<span>${way}</span>`, x.h && `<span>${ic('schedule')}${esc(x.h)}</span>`, price && `<span>${price}</span>`, x.r && `<span>${ic('star')}${x.r}</span>`].filter(Boolean).join('')}</p></div></label>` +
+    `<a href="${esc(x.u)}" target="_blank" rel="noopener">${ic('map')} 地圖</a></article>`;
+};
+const draw = () => {
+  $('list').innerHTML = AREAS.map((a, k) => {
+    const L = D.filter((x) => x.a === a && (cat === '全部' || x.c === cat));
+    return L.length ? `<section class="area" id="a${k}"><h2>${esc(a)}<small>${[...new Set(D.filter((x) => x.a === a).map((x) => x.d))].sort().join('、')}</small></h2><div class="grid">${L.map(card).join('')}</div></section>` : '';
+  }).join('');
+  $('cats').innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === cat}">${c}</button>`).join('');
+};
+const text = () => '我選的地方\n' + AREAS.map((a) => { const L = D.filter((x) => x.a === a && sel.has(x.n)); return L.length ? `\n${a}\n` + L.map((x) => `- ${x.n}（${x.c}）${x.u}`).join('\n') : ''; }).filter(Boolean).join('\n');
+const count = () => { $('n').textContent = sel.size; $('copy').disabled = $('clear').disabled = !sel.size; $('ct').textContent = '複製'; $('fb').hidden = true; try { localStorage.setItem(KEY, JSON.stringify([...sel])); } catch (e) {} };
+$('areas').innerHTML = AREAS.map((a, k) => `<button type="button" data-k="${k}">${esc(a)}</button>`).join('');
+$('areas').onclick = (e) => { const s = e.target.dataset.k && $('a' + e.target.dataset.k); if (s) s.scrollIntoView({ behavior: 'instant' }); };
+$('cats').onclick = (e) => { if (e.target.tagName === 'BUTTON') { cat = e.target.textContent; draw(); } };
+$('list').onchange = (e) => { const x = D[e.target.dataset.i]; e.target.checked ? sel.add(x.n) : sel.delete(x.n); count(); };
+$('clear').onclick = () => { sel.clear(); draw(); count(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(text()); $('ct').textContent = '已複製'; } catch (e) { $('fb').hidden = false; $('out').value = text(); $('out').select(); } };
+draw(); count();
+}
+</script></body></html>
