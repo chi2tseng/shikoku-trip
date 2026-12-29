@@ -40,12 +40,12 @@ else{
 const gp=pins.map(p=>p[1]+','+p[2]),gm=`https://www.google.com/maps/dir/?api=1&travelmode=${Y.tr?'transit':'driving'}&origin=${gp[0]}&destination=${gp[gp.length-1]}`+(gp.length>2&&!Y.tr?'&waypoints='+encodeURIComponent(gp.slice(1,-1).slice(0,9).join('|')):'');
 const bad=six?[]:[...S.bad.map(b=>b.m),...S.soft],pg=k=>DAY[k]?`<a href="day.html?d=${k+1}"${k<i?' class="prev"':' class="next"'}>`:'';
 $('#main').dataset.iso='2027-01-'+(10+i);
-$('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(curName())}</b><a href="index.html">換方案</a><a href="mix.html?d=${i+1}">改行程</a><a href="pick.html">挑景點</a></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
+$('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(curName())}</b><a href="index.html?d=${i+1}">改行程</a><a href="pick.html">挑景點</a></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
 <p class="stay">${i===0?'08:30':i===5?'05:35':hm(D.o)} ${i===5?'下船':'出門'}　${S.drive?`開車 ${du(S.drive)}　`:''}住 ${STAY[i]}</p>${bad.length?`<p class="how no">${bad.map(esc).join('<br>')}</p>`:''}
 <a class="btn" href="${esc(gm)}" target="_blank" rel="noopener">在 Google 地圖開啟整天路線</a><ol class="toc">${toc.join('')}</ol></div><div class="route" id="route" role="img" aria-label="${Y.h} 路線圖"></div></div></section>
 <div class="wrap stops">${out.join('\n')}</div><div class="wrap"><nav class="pager" aria-label="其他天">${i?`${pg(i-1)}<span>前一天</span><b>${DAY[i-1].d} ${DAY[i-1].h}</b></a>`:'<span></span>'}${i<5?`${pg(i+1)}<span>後一天</span><b>${DAY[i+1].d} ${DAY[i+1].h}</b></a>`:''}</nav></div>`;
 const s=document.createElement('script');s.src='assets/site.js?v=14';document.body.append(s);
 if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
 onView($('#route'),async()=>dayMap($('#route'),await legs));
-onTrip(()=>location.reload());
+onTrip(c=>c&&location.reload());
 })();

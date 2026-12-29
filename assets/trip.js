@@ -70,13 +70,20 @@ function dec1(t){try{const s=t.split('.').map(d=>{const[o,...l]=d.split('-');if(
 const saves=()=>{try{const v=JSON.parse(localStorage[SK]||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.n==='string'&&typeof x.c==='string'&&dec1(x.c)):[]}catch(e){return[]}},keepS=l=>{try{localStorage[SK]=JSON.stringify(l);return true}catch(e){toast('這個瀏覽器不能存檔，請改用連結',0);return false}};
 const free=n=>{const h=new Set(saves().map(x=>x.n));if(!h.has(n))return n;let i=2;while(h.has(n+' '+i))i++;return n+' '+i},when=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${hm(d.getHours()*60+d.getMinutes())} 存`};
 let cur=null;try{cur=localStorage.mixCur||null}catch(e){}const setCur=n=>{cur=n;try{n?localStorage.mixCur=n:localStorage.removeItem('mixCur')}catch(e){}};
-const blank=()=>PRE[0].s.map(D=>({o:D.o,l:D.l.filter(x=>x.f).map(x=>({f:x.f}))}));
-// 換整份之前,沒取名又改過的先留一份
-function stash(){const c=enc(st),L=saves();if(cur||L.some(x=>x.c===c)||PRE.some(p=>enc(p.s)===c)||enc(blank())===c)return;L.unshift({n:free(curName()),t:Date.now(),c,b:base});keepS(L)}
-const autoS=()=>{if(!cur)return;const L=saves(),x=L.find(v=>v.n===cur);if(!x)return setCur(null);const c=enc(st);if(x.c===c)return;x.c=c;x.b=base;x.t=Date.now();keepS(L)};
+let born=null;
+// 改到內建的方案,就自動開一份新的「我的行程」;改自己的就直接存
+const autoS=()=>{const c=enc(st),L=saves(),x=cur&&L.find(v=>v.n===cur);if(!x){if(PRE.some(p=>enc(p.s)===c)){if(cur)setCur(null);return}const n=free('我的行程');L.unshift({n,t:Date.now(),c,b:base});if(keepS(L)){setCur(n);born=n}return}if(x.c===c)return;x.c=c;x.b=base;x.t=Date.now();keepS(L)};
+// 復原到還沒改的內建方案時,剛剛自動開的那份一起收掉
+function backTo(s,c,b){if(!c&&born&&cur===born)keepS(saves().filter(x=>x.n!==born));if(!c)born=null;setCur(c&&saves().some(x=>x.n===c)?c:null);st=s;if(b!=null)base=b}
 // ---- 全站共用:現在是哪個方案、換方案、別的分頁改了要跟著變
 const planJ=()=>{const c=enc(st);return PRE.findIndex(p=>enc(p.s)===c)};
-function curName(){if(cur)return cur;const j=planJ();return j>=0?PRE[j].t:(PRE[base]?PRE[base].t:'我的行程')+'（改過）'}
-function usePlan(o){stash();if(o.c){const s=dec1(o.c);if(!s)return false;setCur(o.n);st=s;if(o.b!=null)base=o.b}else{setCur(null);base=o.j;st=clone(PRE[o.j].s)}save();return true}
-function onTrip(f){let t=0;const go=()=>{loadTrip();try{cur=localStorage.mixCur||null}catch(e){}f()};addEventListener('storage',e=>{if(['mix1','mixCur',SK].includes(e.key)){clearTimeout(t);t=setTimeout(go,60)}});addEventListener('pageshow',e=>{if(e.persisted)go()})}
+const curName=()=>cur||(PRE[planJ()]||{t:'我的行程'}).t;
+function usePlan(o){if(o.c){const s=dec1(o.c);if(!s)return false;setCur(o.n);st=s;if(o.b!=null)base=o.b}else{setCur(null);base=o.j;st=clone(PRE[o.j].s)}save();return true}
+// 已選擇景點:挑景點頁打勾的,全站共用
+const PK='mixPick',SEL0=["うだつの町並み","妖怪屋敷","マキシム","歩危マート","かずら橋夢舞台","マンマ亭","萩の茶屋","司牡丹・酒ギャラリーほてい","高知アイス売店 仁淀川カフェ","村の駅 ひだか","ヌオー電車","喫茶オレンジ","コックドール","ハングリーベア","高知県立牧野植物園","桂浜公園","香美市立やなせたかし記念館アンパンマンミュージアム","土佐せれくとしょっぷ てんこす","高知 蔦屋書店","桂浜 海のテラス","宮川製麺所","平岡精肉店","旧金毘羅大芝居","ヤオ","骨付鳥 一鶴 丸亀本店","飯野山","丸亀城","丸亀城内おみやげショップ","瀬戸大橋記念公園","手打うどん はりや","八栗ケーブル","鳴門山展望台","鳴門市ドイツ館","大麻比古神社","道の駅 くるくるなると","大谷焼窯元 陶業会館 梅里窯","にちにち雑貨店","お松大権現","スガッチィー","お土産一番館 [徳島ｸﾚﾒﾝﾄﾌﾟﾗｻﾞ店]","伽哩本舗 門司港レトロ店","ブルーウィングもじ","門司税関１号上屋（旧大連航路上屋）","関門海峡ミュージアム","旧 門司税関","海峡プラザ","市場食堂 よし","旧下関英国領事館","日清講和記念館","北九州市立いのちのたび博物館","TOTOミュージアム","シロヤベーカリー 小倉店","湖月堂 本店","ポケモンセンターカガワ","ヤドン公園"],NOP={"喫茶オレンジ":{"x":"1/11、1/12 公休","p":"assets/pick/e7a538dc7d.webp"},"風流茶房 淳":{"x":"09:00–18:00","p":"assets/pick/38f2cb9e3f.webp"},"丸亀城内おみやげショップ":{"x":"09:00–16:30","p":"assets/pick/1589e4093d.webp"},"骨付鳥 一鶴 丸亀本店":{"x":"11:00–14:00、17:00–22:00","p":"assets/pick/6ccea9c52a.webp"},"Zazu Plantes":{"x":"11:00–17:00","p":"assets/pick/529ff7b946.webp"},"ざいごうどん 本家 わら家":{"x":"09:30–17:30","p":"assets/pick/a5a776894f.webp"},"とくぎんトモニアリーナ":{"x":"17:00–22:00","p":"assets/pick/46e6aea1e4.webp"},"唐戸市場 活きいき馬関街":{"x":"10:00–15:00","p":"assets/pick/de516601fe.webp"}},ALI={'骨付鳥 一鶴 丸亀本店':'一鶴 中府店','丸亀城内おみやげショップ':'丸亀城'};let picked;
+function loadPick(){let v=null;try{v=JSON.parse(localStorage[PK]||'null')}catch(e){}picked=new Set(Array.isArray(v)?v:SEL0)}loadPick();
+const savePick=()=>{try{localStorage[PK]=JSON.stringify([...picked])}catch(e){}};
+// f(true)=行程換了,f(false)=只有名單、名字變了
+function onTrip(f){let t=0;const go=()=>{const c=enc(st),n=cur;loadTrip();try{cur=localStorage.mixCur||null}catch(e){}loadPick();f(enc(st)!==c||cur!==n)};addEventListener('storage',e=>{if(['mix1','mixCur',SK,PK].includes(e.key)){clearTimeout(t);t=setTimeout(go,60)}});addEventListener('pageshow',e=>{if(e.persisted)go()})}
 const eatN=n=>P[n].k==='餐廳'||P[n].k==='點心'||P[n].k==='買東西',sees=D=>D.l.filter(x=>x.n&&!eatN(x.n)).map(x=>x.n);
+autoS();

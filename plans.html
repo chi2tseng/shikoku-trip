@@ -2,13 +2,13 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>比較方案｜四國・北九州</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Chiron+GoRound+TC:wght@400..700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=14"></head>
 <body><header class="bar"><div class="wrap"><a class="brand on" href="index.html">四國・北九州</a></div></header><main class="wrap choose"><h1>比較方案</h1><p class="lg"><b>藍色</b>是只有部分方案會去的地方</p><div class="cmpw"><table id="cmp"></table></div></main>
-<script src="assets/trip.js?v=afed7071"></script><script>
+<script src="assets/trip.js?v=266a8b7f"></script><script>
 function toast(m){alert(m)}
-function draw(){const L=saves(),j=planJ(),C=[];if(!cur&&j<0)C.push({t:curName(),s:st,k:'cur',on:1});L.forEach((x,i)=>C.push({t:x.n,s:dec1(x.c),k:'s'+i,on:x.n===cur}));PRE.forEach((p,i)=>C.push({t:p.t,s:p.s,k:'p'+i,on:!cur&&i===j}));
+function draw(){const L=saves(),j=planJ(),C=[];L.forEach((x,i)=>C.push({t:x.n,s:dec1(x.c),k:'s'+i,on:x.n===cur}));PRE.forEach((p,i)=>C.push({t:p.t,s:p.s,k:'p'+i,on:!cur&&i===j}));
   const cell=(ns,all)=>ns.map(n=>`<li${all.has(n)?'':' class="df"'}><img src="${th(n)}" alt="" width="40" height="40" loading="lazy"><span lang="ja">${esc(n)}</span></li>`).join('');
-  $('#cmp').innerHTML=`<thead><tr><th></th>${C.map(c=>`<th scope="col"${c.on?' class="on"':''}><b>${esc(c.t)}</b><button type="button" data-k="${c.k}">${c.on?'看行程':'選這個'}</button></th>`).join('')}</tr></thead><tbody>${DAY.map((d,i)=>{
+  $('#cmp').innerHTML=`<thead><tr><th></th>${C.map(c=>`<th scope="col"${c.on?' class="on"':''}><b>${esc(c.t)}</b><button type="button" data-k="${c.k}">${c.on?'現在這份':'選這個'}</button></th>`).join('')}</tr></thead><tbody>${DAY.map((d,i)=>{
     const V=C.map(c=>sees(c.s[i])),all=new Set(V[0].filter(n=>V.every(v=>v.includes(n)))),same=V.every(v=>v.length===all.size),dr=C.map(c=>sim(i,c.s[i]).drive);
     return`<tr><th scope="row"><b>${d.d}</b>${d.w}</th>${same&&new Set(dr).size===1?`<td colspan="${C.length}" class="sm"><p>每個方案都一樣</p><ul>${cell(V[0],all)}</ul></td>`:V.map((v,k)=>`<td${C[k].on?' class="on"':''}><ul>${cell(v,all)}</ul>${dr[k]?`<p>開車 ${du(dr[k])}</p>`:''}</td>`).join('')}</tr>`}).join('')}</tbody>`}
-$('main').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k!=='cur'){const o=k[0]==='s'?saves()[+k.slice(1)]:{j:+k.slice(1)};if(!(o.n?o.n===cur:!cur&&o.j===planJ())&&!usePlan(o))return}location.href='day.html?d=1'});
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;{const o=k[0]==='s'?saves()[+k.slice(1)]:{j:+k.slice(1)};if(!(o.n?o.n===cur:!cur&&o.j===planJ())&&!usePlan(o))return}location.href='index.html'});
 draw();onTrip(draw);
 </script></body></html>
