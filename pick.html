@@ -2,70 +2,40 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>挑景點｜四國・北九州</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" href="assets/site.css?v=9" as="style">
+<link rel="preload" href="assets/site.css?v=12" as="style">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Chiron+GoRound+TC:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=ac_unit,check,chevron_left,chevron_right,content_copy,directions_car,directions_walk,local_cafe,map,palette,photo_camera,restaurant,schedule,star,storefront&display=block">
 <style>
+/* PICKCSS */
 .ms { font-family: "Material Symbols Rounded"; font-size: 18px; line-height: 1; font-weight: 400; font-style: normal; vertical-align: -4px; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
-.pick { padding-top: 28px; padding-bottom: 120px; }
-.pick h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); font-weight: 800; }
-.tools { position: sticky; top: var(--bar-h); z-index: 20; background: var(--bg); padding: 12px 0; margin-top: 8px; display: grid; gap: 8px; }
-.row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.row::-webkit-scrollbar { display: none; }
-.row button { flex: none; font: inherit; font-size: 15px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.row button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
-.area { scroll-margin-top: calc(var(--bar-h) + 120px); }
-.area h2 { margin: 28px 0 12px; font-size: 22px; font-weight: 800; }
-.area h2 small { font-family: var(--num); font-size: 18px; font-weight: 500; color: var(--muted); margin-left: 8px; }
-.area h3 { margin: 22px 0 10px; font-size: 18px; font-weight: 700; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
-.c { position: relative; background: var(--card); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-.c .tx { cursor: pointer; display: block; }
-.c .tx { flex: 1; }
-.c input { position: absolute; opacity: 0; }
-.g { position: relative; }
-.g ul { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #e8edf1; }
-.g ul::-webkit-scrollbar { display: none; }
-.g li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.g img, .c .no { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e8edf1; }
-.g button { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
-.g button .ms { font-size: 26px; vertical-align: 0; } .g .pv { left: 8px; } .g .nx { right: 8px; } .g button[hidden] { display: none; }
-.g .ct { position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(20,30,40,.7); color: #fff; font-family: var(--num); font-size: 15px; }
-.c .no { display: grid; place-items: center; color: #94a3b0; } .c .no .ms { font-size: 44px; }
-.tick { cursor: pointer; z-index: 2; position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.92); border: 2px solid #b8c4cd; display: grid; place-items: center; color: transparent; }
-.tick .ms { font-size: 24px; vertical-align: 0; }
-.c input:checked ~ .tick { background: var(--sea); border-color: var(--sea); color: #fff; }
-.c:has(input:checked) { outline: 3px solid var(--sea); }
-.c:has(input:focus-visible) { outline: 3px solid var(--citrus); }
-.t { padding: 12px 14px 6px; }
-.t b { display: block; font-size: 17px; font-weight: 700; line-height: 1.35; }
-.t .in { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink); display: block; }
-.t .mu { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: var(--sea); display: block; }
-.t .cl { color: #b3261e; font-weight: 700; }
-.t p { margin: 6px 0 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 12px; }
-.t .ms { font-size: 16px; vertical-align: -3px; margin-right: 3px; }
-.lk { display: flex; gap: 20px; padding: 0 14px 6px; } .lk a { display: inline-flex; align-items: center; font-size: 15px; min-height: 44px; }
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--line); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
-.dock .wrap { display: flex; align-items: center; gap: 12px; }
-.dock b { font-size: 18px; margin-right: auto; } .dock b span { font-family: var(--num); font-size: 26px; }
-.dock button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 0; background: var(--sea); color: #fff; cursor: pointer; }
-.dock button.clear { background: none; color: var(--muted); font-weight: 400; padding: 0 8px; }
-.dock button:disabled { opacity: .4; cursor: default; }
-#out { display: block; width: 100%; min-height: 160px; margin-top: 10px; font: inherit; font-size: 16px; padding: 10px; }
-.t .tb { font-size: 16px; color: var(--ink); align-items: center; } .t .tb strong { font-size: 19px; font-family: var(--num); font-weight: 700; } .t .tb em { font-style: normal; font-size: 13px; font-weight: 700; color: #fff; background: #a8481a; border-radius: 4px; padding: 1px 7px; }
-.t .bk.rec { background: #111; color: #fff; padding: 1px 8px; border-radius: 4px; }
-.t .rs { color: #a8481a; font-weight: 700; font-size: 15px; }
-.t .bk { font-weight: 700; color: var(--ink); } .t .now { color: var(--sea); }
-.lk { flex-wrap: wrap; column-gap: 20px; row-gap: 0; }
-.st { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin: 0 0 12px; }
-.st > b { font-size: 15px; }
-.st ol { list-style: none; margin: 8px 0 0; padding: 0 0 4px; display: flex; align-items: center; gap: 12px; overflow-x: auto; }
-.st li { flex: none; font-size: 15px; line-height: 1.4; } .st li small { display: block; font-size: 13px; color: var(--muted); font-family: var(--num); }
-.st li.f small { font-size: 17px; font-weight: 700; color: var(--indigo); } .st li.mv { color: var(--muted); font-size: 14px; }
-.st li:not(.mv) + li:not(.mv) { border-left: 1px solid var(--line); padding-left: 12px; }
-@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.pick { padding-top: 32px; padding-bottom: 120px; } .pick h1 { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.3; }
+.tools { position: sticky; top: var(--bar-h); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.row { display: flex; overflow-x: auto; scrollbar-width: none; } .row::-webkit-scrollbar { display: none; }
+.row button { flex: none; font: inherit; font-size: 16px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 6px; } .row button i { width: 14px; height: 14px; border: 4px solid var(--k); border-radius: 50%; } .row button:hover { color: var(--rail); } .row button:first-child { padding-left: 0; }
+.row button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -4px 0 var(--k, var(--rail)); }
+.area { scroll-margin-top: calc(var(--bar-h) + 100px); } .area h2 { margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-size: 26px; font-weight: 700; } .area h2 small { font: 600 19px/1 var(--num); color: var(--sub); margin-left: 12px; } .area h3 { margin: 32px 0 12px; font-size: 19px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 40px 24px; }
+.c { position: relative; display: flex; flex-direction: column; } .c .tx { cursor: pointer; display: block; flex: 1; } .c input { position: absolute; opacity: 0; }
+.g { position: relative; border-bottom: 6px solid var(--k); } .g ul { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #e8ecee; } .g ul::-webkit-scrollbar { display: none; } .g li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.g img, .c .no { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e8ecee; }
+.g button { position: absolute; bottom: 0; width: 44px; height: 44px; border: 0; background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; } .g button .ms { font-size: 26px; vertical-align: 0; } .g .pv { right: 45px; } .g .nx { right: 0; } .g button[hidden] { display: none; }
+.g .ct { position: absolute; right: 89px; bottom: 0; height: 44px; padding: 0 12px; background: #fff; font: 600 16px/44px var(--num); }
+.g .pv[hidden] ~ .ct { right: 45px; } .c .no { display: grid; place-items: center; color: var(--sub); border-bottom: 6px solid var(--k); } .c .no .ms { font-size: 44px; }
+.tick { cursor: pointer; z-index: 2; position: absolute; top: 0; left: 0; width: 44px; height: 44px; background: #fff; display: grid; place-items: center; color: transparent; } .tick::before { content: ""; position: absolute; inset: 10px; border: 2px solid var(--ink); } .tick .ms { font-size: 24px; vertical-align: 0; } .c input:checked ~ .tick { background: var(--ink); color: #fff; } .c input:checked ~ .tick::before { display: none; }
+.c:has(input:checked) { outline: 3px solid var(--ink); outline-offset: 6px; } .c:has(input:focus-visible) { outline: 3px solid var(--rail); outline-offset: 6px; }
+.t { padding: 12px 0 4px; } .t b { display: block; font-size: 19px; font-weight: 700; line-height: 1.35; } .t .in { margin: 8px 0 0; font-size: 16px; line-height: 1.6; display: block; } .t .mu { margin: 8px 0 0; font-size: 15px; font-weight: 700; display: block; } .t .cl { color: var(--alert); font-weight: 700; }
+.t p { margin: 4px 0 0; font-size: 15px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 2px 12px; } .t .ms { font-size: 16px; vertical-align: -3px; margin-right: 3px; }
+.t .tb { font-size: 16px; color: var(--ink); align-items: baseline; } .t .tb strong { font: 600 21px/1.2 var(--num); } .t .tb em { font-style: normal; font-weight: 700; padding: 0 8px; background: color-mix(in srgb, var(--k) 25%, #fff); }
+.t .bk { font-weight: 700; color: var(--ink); } .t .bk.rec { background: var(--ink); color: #fff; padding: 0 8px; } .t .now { color: var(--rail); } .t .rs { color: var(--ink); font-weight: 700; }
+.lk { display: flex; flex-wrap: wrap; column-gap: 20px; } .lk a { display: inline-flex; align-items: center; min-height: 44px; }
+.st { margin: 0 0 24px; } .st > b { font-size: 16px; } .st ol { scrollbar-width: thin; scrollbar-color: var(--line) transparent; list-style: none; margin: 8px 0 0; padding: 0 0 8px; display: flex; overflow-x: auto; } .st li { flex: none; position: relative; min-width: 96px; max-width: 160px; padding: 32px 12px 0 0; line-height: 1.4; } .st li::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 6px; background: var(--rail); } .st li:not(.mv)::after { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border: 4px solid var(--rail); border-radius: 50%; background: #fff; } .st li:last-child::before { right: auto; width: 12px; }
+.st li small { display: block; font: 600 15px/1.3 var(--num); color: var(--sub); } .st li.f small:first-child { font-size: 19px; color: var(--ink); } .st li.mv { min-width: 72px; color: var(--sub); font-size: 15px; }
+.dock { position: fixed; inset: auto 0 0; z-index: 40; background: var(--paper); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); } .dock .wrap { display: flex; align-items: center; gap: 12px; } .dock b { font-size: 17px; margin-right: auto; } .dock b span { font: 600 26px/1 var(--num); }
+.dock button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 20px; border: 0; background: var(--ink); color: #fff; cursor: pointer; } .dock button.clear { background: none; color: var(--sub); font-weight: 400; padding: 0 8px; } .dock button:disabled { opacity: .4; cursor: default; }
+#out { display: block; width: 100%; min-height: 160px; margin-top: 10px; font: inherit; padding: 10px; }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } .pick h1 { font-size: 28px; } }
 </style></head>
 <body><header class="bar"><div class="wrap"><a class="brand" href="index.html">四國・北九州</a><nav class="days-nav" aria-label="每天行程"><a href="d1.html"><b>1/10</b>日</a><a href="d2.html"><b>1/11</b>一</a><a href="d3.html"><b>1/12</b>二</a><a href="d4.html"><b>1/13</b>三</a><a href="d5.html"><b>1/14</b>四</a><a href="d6.html"><b>1/15</b>五</a><a href="index.html#todo">待辦</a></nav></div></header>
 <main class="wrap pick">
@@ -347,6 +317,7 @@ const D = [
 const AREAS = ["大歩危・祖谷", "仁淀川", "高知", "琴平", "丸亀", "瀬戸内海西側", "高松", "鳴門", "徳島", "門司港", "下関", "小倉・八幡", "博多"], CATS = ['全部', '推薦', '你給的', '餐廳', '手作', '景點', '點心下午茶', '逛街'], KEY = 'shikoku-pick', STRIPS = {"大歩危・祖谷":[["1/10",[["f","11:33","徳島駅前 到"],["o","10:30–17:00","いのたに 本店"],["f","13:00","取車"],["d",50,0],["n","","うだつの町並み","40分"],["d",35,0],["o","09:00–20:00","サンシャイン 池田店"],["d",30,0],["o","09:00–16:30","大歩危峡観光遊覧船","30分"],["d",20,0],["f","18:00","祖谷の宿 かずらや 晚餐"]]],["1/11",[["f","10:00 前","かずらや 退房"],["d",5,0],["o","08:00–17:00","祖谷のかずら橋","40分"],["d",20,0],["o","09:00–17:00","妖怪屋敷と石の博物館","40分"],["d",5,0],["o","09:00–17:30","歩危マート","15分"],["d",30,0],["o","11:30–15:00","ひばり食堂","45分"],["d",40,0],["o","08:30–16:30","龍河洞","1小時30分"],["d",40,0],["o","09:00–17:00","高知城","1小時"],["o","10:00–23:00","ひろめ市場","30分"],["o","10:00–19:00","土佐せれくとしょっぷ てんこす","20分"],["o","17:30–20:00","コックドール"],["n","","ドーミーイン高知"]]]],"仁淀川":[["1/12",[["f","06:30–09:30","飯店早餐"],["d",35,0],["n","","名越屋沈下橋","30分"],["d",5,0],["f","11:30–12:20","屋形船仁淀川"],["d",15,0],["o","08:00–17:00","村の駅 ひだか","15分"],["d",5,0],["o","08:00–15:30","マンマ亭","50分"],["d",95,0],["o","09:00–17:00","旧金毘羅大芝居","40分"],["o","07:00–17:00","金刀比羅宮","1小時15分"],["o","09:00–18:00","平岡精肉店"],["d",60,0],["f","17:30","休暇村讃岐五色台 晚餐"]]]],"高知":[["1/11",[["f","10:00 前","かずらや 退房"],["d",5,0],["o","08:00–17:00","祖谷のかずら橋","40分"],["d",20,0],["o","09:00–17:00","妖怪屋敷と石の博物館","40分"],["d",5,0],["o","09:00–17:30","歩危マート","15分"],["d",30,0],["o","11:30–15:00","ひばり食堂","45分"],["d",40,0],["o","08:30–16:30","龍河洞","1小時30分"],["d",40,0],["o","09:00–17:00","高知城","1小時"],["o","10:00–23:00","ひろめ市場","30分"],["o","10:00–19:00","土佐せれくとしょっぷ てんこす","20分"],["o","17:30–20:00","コックドール"],["n","","ドーミーイン高知"]]]],"琴平":[["1/12",[["f","06:30–09:30","飯店早餐"],["d",35,0],["n","","名越屋沈下橋","30分"],["d",5,0],["f","11:30–12:20","屋形船仁淀川"],["d",15,0],["o","08:00–17:00","村の駅 ひだか","15分"],["d",5,0],["o","08:00–15:30","マンマ亭","50分"],["d",95,0],["o","09:00–17:00","旧金毘羅大芝居","40分"],["o","07:00–17:00","金刀比羅宮","1小時15分"],["o","09:00–18:00","平岡精肉店"],["d",60,0],["f","17:30","休暇村讃岐五色台 晚餐"]]]],"丸亀":[["1/12",[["f","06:30–09:30","飯店早餐"],["d",35,0],["n","","名越屋沈下橋","30分"],["d",5,0],["f","11:30–12:20","屋形船仁淀川"],["d",15,0],["o","08:00–17:00","村の駅 ひだか","15分"],["d",5,0],["o","08:00–15:30","マンマ亭","50分"],["d",95,0],["o","09:00–17:00","旧金毘羅大芝居","40分"],["o","07:00–17:00","金刀比羅宮","1小時15分"],["o","09:00–18:00","平岡精肉店"],["d",60,0],["f","17:30","休暇村讃岐五色台 晚餐"]]]],"瀬戸内海西側":[["1/12",[["f","06:30–09:30","飯店早餐"],["d",35,0],["n","","名越屋沈下橋","30分"],["d",5,0],["f","11:30–12:20","屋形船仁淀川"],["d",15,0],["o","08:00–17:00","村の駅 ひだか","15分"],["d",5,0],["o","08:00–15:30","マンマ亭","50分"],["d",95,0],["o","09:00–17:00","旧金毘羅大芝居","40分"],["o","07:00–17:00","金刀比羅宮","1小時15分"],["o","09:00–18:00","平岡精肉店"],["d",60,0],["f","17:30","休暇村讃岐五色台 晚餐"]]]],"高松":[["1/13",[["f","10:00 前","休暇村 退房"],["d",40,0],["o","07:00–17:00","栗林公園","1小時"],["d",10,0],["o","09:30–17:30","北浜Alley 北浜アリー","30分"],["d",15,0],["o","09:30–17:00","四国村ミウゼアム","1小時30分"],["o","09:30–17:30","わら家","45分"],["d",60,0],["f","15:40–16:10","うずしお観潮船"],["d",5,0],["o","09:00–17:00","渦の道","40分"],["n","","鳴門山展望台","15分"],["d",35,0],["o","08:00–23:59","天然温泉えびすの湯","1小時"],["d",15,0],["o","18:00–23:59","石川商店"]]]],"鳴門":[["1/13",[["f","10:00 前","休暇村 退房"],["d",40,0],["o","07:00–17:00","栗林公園","1小時"],["d",10,0],["o","09:30–17:30","北浜Alley 北浜アリー","30分"],["d",15,0],["o","09:30–17:00","四国村ミウゼアム","1小時30分"],["o","09:30–17:30","わら家","45分"],["d",60,0],["f","15:40–16:10","うずしお観潮船"],["d",5,0],["o","09:00–17:00","渦の道","40分"],["n","","鳴門山展望台","15分"],["d",35,0],["o","08:00–23:59","天然温泉えびすの湯","1小時"],["d",15,0],["o","18:00–23:59","石川商店"]]],["1/14",[["o","09:00–17:00","森珈琲店"],["d",30,0],["o","09:30–17:00","鳴門市ドイツ館","40分"],["d",5,0],["n","","大麻比古神社","20分"],["d",20,0],["o","09:00–17:00","道の駅 くるくるなると","40分"],["d",20,0],["f","13:00 前","還車"],["d",15,1],["o","10:00–20:00","徳島駅クレメントプラザ"],["o","09:00–20:00","お土産一番館"],["f","13:20","巴士往渡輪碼頭"]]]],"徳島":[["1/10",[["f","11:33","徳島駅前 到"],["o","10:30–17:00","いのたに 本店"],["f","13:00","取車"],["d",50,0],["n","","うだつの町並み","40分"],["d",35,0],["o","09:00–20:00","サンシャイン 池田店"],["d",30,0],["o","09:00–16:30","大歩危峡観光遊覧船","30分"],["d",20,0],["f","18:00","祖谷の宿 かずらや 晚餐"]]],["1/13",[["f","10:00 前","休暇村 退房"],["d",40,0],["o","07:00–17:00","栗林公園","1小時"],["d",10,0],["o","09:30–17:30","北浜Alley 北浜アリー","30分"],["d",15,0],["o","09:30–17:00","四国村ミウゼアム","1小時30分"],["o","09:30–17:30","わら家","45分"],["d",60,0],["f","15:40–16:10","うずしお観潮船"],["d",5,0],["o","09:00–17:00","渦の道","40分"],["n","","鳴門山展望台","15分"],["d",35,0],["o","08:00–23:59","天然温泉えびすの湯","1小時"],["d",15,0],["o","18:00–23:59","石川商店"]]],["1/14",[["o","09:00–17:00","森珈琲店"],["d",30,0],["o","09:30–17:00","鳴門市ドイツ館","40分"],["d",5,0],["n","","大麻比古神社","20分"],["d",20,0],["o","09:00–17:00","道の駅 くるくるなると","40分"],["d",20,0],["f","13:00 前","還車"],["d",15,1],["o","10:00–20:00","徳島駅クレメントプラザ"],["o","09:00–20:00","お土産一番館"],["f","13:20","巴士往渡輪碼頭"]]]],"下関":[["1/15",[["f","07:18","関門トンネル人道口 到"],["o","06:00–22:00","関門トンネル人道","20分"],["o","08:00–15:00","唐戸市場","1小時"],["o","09:00–16:30","赤間神宮","20分"],["o","09:00–17:00","日清講和記念館","10分"],["o","09:00–17:00","旧下関英国領事館","10分"],["o","06:00–14:00","市場食堂 よし","25分"],["f","10:20","船回門司港"]]]],"門司港":[["1/15",[["f","06:25","門司港 到"],["f","07:05","巴士往下關"],["f","10:25","船回門司港"],["o","10:00–20:00","海峡プラザ","15分"],["o","09:00–17:00","旧 門司税関","10分"],["o","11:00–11:20","ブルーウィングもじ","20分"],["o","09:00–17:00","九州鉄道記念館","40分"],["o","11:00–19:30","伽哩本舗 門司港レトロ店","30分"],["o","09:00–17:00","旧 門司三井倶楽部","10分"],["o","09:00–17:00","旧大連航路上屋","5分"],["f","13:23","電車往小倉"]]]],"小倉・八幡":[["1/15",[["f","13:37","小倉 到"],["f","13:54","電車往南小倉"],["d",10,1],["o","10:00–17:00","TOTOミュージアム","50分"],["f","15:15","電車回小倉"],["o","10:00–18:00","シロヤベーカリー 小倉店"],["f","16:12","電車往八幡"],["f","16:45","接駁車往皿倉山"],["f","17:11–17:53","皿倉山 展望台"],["f","18:15","接駁車下山"],["f","18:45","電車往博多"]]]],"博多":[["1/15",[["f","19:58","博多 到"],["o","11:00–23:59","博多一双 博多駅東本店"]]]]};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const KC = { 景點: '#1e9e6a', 手作: '#8a5cd1', 逛街: '#4a86e8', 餐廳: '#f08c00', 點心下午茶: '#e3b505', 泡湯: '#e0567a' };
 const ic = (n) => `<i class="ms" aria-hidden="true">${n}</i>`;
 let sel = new Set(), cat = '全部';
 try { sel = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter((n) => D.some((x) => x.n === n))); } catch (e) {}
@@ -354,7 +325,7 @@ const card = (x) => {
   const i = D.indexOf(x), way = x.in ? '' : x.w != null ? ic('directions_walk') + '走路 ' + x.w + ' 分' : x.m != null ? ic('directions_car') + '多開 ' + x.m + ' 分' : '';
   const price = x.y == null ? '' : x.y === 0 ? '免費' : '¥' + x.y.toLocaleString('en-US');
   const gal = x.p.length ? `<div class="g"><ul>${x.p.map((f, q) => `<li><img src="assets/pick/${f}" alt="${esc(x.n)} ${q + 1}" width="640" height="427" loading="lazy"></li>`).join('')}</ul>` + (x.p.length > 1 ? `<button type="button" class="pv" aria-label="上一張" hidden>${ic('chevron_left')}</button><button type="button" class="nx" aria-label="下一張">${ic('chevron_right')}</button><span class="ct">1 / ${x.p.length}</span>` : '') + '</div>' : `<div class="no">${ic({ 手作: 'palette', 餐廳: 'restaurant', 景點: 'photo_camera', 點心下午茶: 'local_cafe', 逛街: 'storefront' }[x.c])}</div>`;
-  return `<article class="c"><input type="checkbox" id="p${i}" data-i="${i}" aria-label="${esc(x.n)}" ${sel.has(x.n) ? 'checked' : ''}><label class="tick" for="p${i}">${ic('check')}</label>${gal}` +
+  return `<article class="c" style="--k:${KC[x.c]}"><input type="checkbox" id="p${i}" data-i="${i}" aria-label="${esc(x.n)}" ${sel.has(x.n) ? 'checked' : ''}><label class="tick" for="p${i}">${ic('check')}</label>${gal}` +
     `<label class="tx" for="p${i}"><div class="t"><b lang="ja">${esc(x.n)}</b>${x.q ? `<p class="tb"><span>Tabelog <strong>${x.q[0]}</strong>（${x.q[1].toLocaleString('en-US')} 則）</span>${x.q[3] ? '<em>百名店</em>' : ''}</p>` : ''}<p>${[x.s && '<span class="bk rec">推薦</span>', x.b && !x.in && `<span class="bk">${esc(x.b)}</span>`, x.in && `<span class="bk now">已排進 ${x.in}</span>`, x.x && `<span class="cl">${esc(x.x)}</span>`, way && `<span>${way}</span>`, x.h && `<span>${ic('schedule')}${esc(x.h)}</span>`, x.st && `<span>停留 ${x.st}</span>`, x.mi && `<span>體驗 ${x.mi} 分鐘</span>`, (x.yy || price) && `<span>${x.yy ? esc(x.yy) : price}</span>`, x.r && `<span>${x.q ? 'Google ' : ic('star')}${x.r}${x.v ? '（' + x.v.toLocaleString('en-US') + '）' : ''}</span>`, x.z && `<span>${ic('ac_unit')}${esc(x.z)}</span>`].filter(Boolean).join('')}</p>${x.rs ? `<p class="rs">${esc(x.rs)}</p>` : ''}${x.t ? `<p class="in">${esc(x.t)}</p>` : ''}${x.k ? `<p class="mu">${esc(x.k)}</p>` : ''}</div></label>` +
     `<div class="lk"><a href="${esc(x.u)}" target="_blank" rel="noopener">${ic('map')} 地圖</a>${x.g ? `<a href="${esc(x.g)}" target="_blank" rel="noopener">Instagram</a>` : ''}${x.l && !x.l.includes('instagram') ? `<a href="${esc(x.l)}" target="_blank" rel="noopener">網站</a>` : ''}${x.bk && x.bk !== x.l ? `<a href="${esc(x.bk)}" target="_blank" rel="noopener">預約</a>` : ''}${x.q ? `<a href="${esc(x.q[2])}" target="_blank" rel="noopener">Tabelog</a>` : ''}</div></article>`;
 };
@@ -364,7 +335,7 @@ const draw = () => {
     const L = D.filter((x) => x.a === a && (cat === '全部' || (cat === '推薦' ? x.s : cat === '你給的' ? x.e : x.c === cat)));
     return L.length ? `<section class="area" id="a${k}"><h2>${esc(a)}<small>${[...new Set(D.filter((x) => x.a === a).map((x) => x.d))].sort().join('、')}</small></h2>${(STRIPS[a] || []).map(strip).join('')}${[...new Set(L.map((x) => x.sa || ''))].map((s) => `${s ? `<h3>${esc(s)}</h3>` : ''}<div class="grid">${L.filter((x) => (x.sa || '') === s).map(card).join('')}</div>`).join('')}</section>` : '';
   }).join('');
-  $('cats').innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === cat}">${c}</button>`).join('');
+  $('cats').innerHTML = CATS.map((c) => `<button type="button" style="--k:${KC[c] || 'var(--ink)'}" aria-pressed="${c === cat}">${KC[c] ? '<i></i>' : ''}${c}</button>`).join('');
 };
 const text = () => '我選的地方\n' + AREAS.map((a) => { const L = D.filter((x) => x.a === a && sel.has(x.n)); return L.length ? `\n${a}\n` + L.map((x) => `- ${x.sa ? x.sa + '｜' : ''}${x.n}（${x.c}）${x.u}`).join('\n') : ''; }).filter(Boolean).join('\n');
 const count = () => { $('n').textContent = sel.size; $('copy').disabled = $('clear').disabled = !sel.size; $('ct').textContent = '複製'; $('fb').hidden = true; try { localStorage.setItem(KEY, JSON.stringify([...sel])); } catch (e) {} };

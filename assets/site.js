@@ -103,15 +103,10 @@
   if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
 })();
 
-// Day route map (GSI tiles, numbered stops in visiting order)
+// Day route map
 (() => {
   const el = document.querySelector(".route");
-  if (!el || !window.L) return;
+  if (!el || !window.dayMap) return;
   const d = JSON.parse(el.querySelector("script").textContent);
-  const touch = matchMedia("(pointer: coarse)").matches;
-  const map = L.map(el, { scrollWheelZoom: false, dragging: !touch });
-  L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a> · 路線 © OpenStreetMap' }).addTo(map);
-  L.polyline(d.line, { color: "#e06a1b", weight: 4, opacity: 0.9, dashArray: d.dash ? "2 8" : null }).addTo(map);
-  d.pins.forEach(([n, a, b], i) => L.marker([a, b], { icon: L.divIcon({ className: "", html: `<div class="pin">${i + 1}</div>`, iconSize: [26, 26] }), title: n }).addTo(map).bindTooltip(n, { direction: "top", offset: [0, -12] }));
-  map.fitBounds(L.latLngBounds(d.pins.map((p) => [p[1], p[2]])), { padding: [34, 34] });
+  onView(el, () => { el.textContent = ""; dayMap(el, d); });
 })();
