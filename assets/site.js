@@ -106,7 +106,7 @@
 // Day route map
 (() => {
   const el = document.querySelector(".route");
-  if (!el || !window.dayMap) return;
+  if (!el || !window.dayMap || !el.querySelector("script")) return;
   const d = JSON.parse(el.querySelector("script").textContent);
   onView(el, () => { el.textContent = ""; dayMap(el, d); });
 })();

@@ -1,0 +1,51 @@
+(async()=>{
+const q=new URLSearchParams(location.search),i=Math.min(5,Math.max(0,(+q.get('d')||1)-1)),pp=+q.get('p');
+if(pp>=1&&pp<=4){usePlan({j:pp});history.replaceState(null,'','day.html?d='+(i+1))}
+const Y=DAY[i],D=st[i],S=sim(i,D),HN5=['徳島駅','祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','門司港駅'],STAY=['祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','オーシャン東九フェリー','子騏家'];
+document.title=`${Y.d}（${Y.w}）${Y.h}・${curName()}｜四國・北九州`;
+$('#nav').innerHTML=DAY.map((x,k)=>`<a href="day.html?d=${k+1}"${k===i?' aria-current="page"':''}><b>${x.d}</b>${x.w}</a>`).join('')+'<a href="todo.html">待辦</a>';
+const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=6eab2439').then(r=>r.json()),fetch('assets/routes.json?v=2').then(r=>r.json()).then(r=>r.R).catch(()=>({}))]);
+try{Object.assign(RT,JSON.parse(localStorage.rt1||'{}'))}catch(e){}
+const X=LB.x,out=[],toc=[];let id=0;
+const time=(a,b)=>`<div class="stop-time">${a==null?'':`<b>${hm(a)}</b>`}${b==null?'':`<span>到 ${hm(b)}</span>`}</div>`;
+const add=(h,t,label)=>{id++;h=h.replace(/ id="s\d+"/,` id="s${id}"`);if(t!=null){h=h.replace(/ data-t="[^"]*"/,'').replace(/ id="s\d+"/,`$& data-t="${hm(t)}"`);toc.push(`<li><a href="#s${id}"><b>${hm(t)}</b>${esc(label)}</a></li>`)}out.push(h)};
+const setT=(h,a,b)=>h.replace(/<div class="stop-time">[\s\S]*?<\/div>/,time(a,b));
+const way=(r,to='')=>!r||!r.g?'':`<p class="how">${{car:'開車',walk:'走路',train:'電車'}[r.by]} ${du(r.g)}${to}</p>`;
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+const pics=(n,L)=>!L.length?'':`<div class="stop-media"><div class="car" data-n="${L.length}"><ul class="car-track">${L.map((s,k)=>`<li><img src="${s}" width="640" height="427" alt="${esc(n)} 照片 ${k+1}" loading="lazy"></li>`).join('')}</ul>${L.length>1?`<button type="button" class="car-prev" aria-label="上一張">‹</button><button type="button" class="car-next" aria-label="下一張">›</button><span class="car-count" aria-live="polite">1 / ${L.length}</span>`:''}</div></div>`;
+const place=(n,r,noway)=>{const p=P[n],l=LB.a[n]||{},k=p.k==='買東西'&&i===0?'買早餐':kind(n,r.s),o=op(p.d[Y.d]);
+  return`<article style="--k:${kc(n)}" class="stop ${p.k==='景點'||p.k==='手作'?'sight':'errand'}" id="s0">${time(r.s,r.l)}<div class="stop-main"><header><h3><a href="${esc(l.href||p.u)}" target="_blank" rel="noopener" lang="ja">${esc(l.name||n)}</a></h3>${k!=='景點'||l.fee?`<p class="meta">${k!=='景點'?`<span class="tag">${k}</span>`:''}${l.fee||''}</p>`:''}${noway?'':way(r,l.park&&r.by==='car'?` ➔ ${l.park}`:'')}${o?`<p class="how">${o.startsWith('場次')?o:'營業 '+o}</p>`:''}${eatN(n)&&p.r?`<p class="how">${esc(p.r)}</p>`:''}${l.rs?`<p class="how"><b>${esc(l.rs)}</b></p>`:''}${r.w?`<p class="how no">${esc(r.w)}</p>`:''}</header><a class="nav" href="${esc(p.u)}" target="_blank" rel="noopener">${PIN}地圖</a></div>${pics(n,l.imgs||p.p)}</article>`};
+// 1/15 沒改過就用查好電車班次的那一份
+const six=i===5&&['A','B','C'].find(k=>{const a=clone(PRE[1].s[5]);if(k!=='A')a.l[a.l.length-1]={n:k==='B'?'津田屋食堂':'博多一双 博多駅東本店'};return enc([a])===enc([D])});
+let pins=[],legs=null;
+if(six){const s=LB.six[six];out.push(s.stops);toc.push(s.toc);pins=s.map.pins;legs=s.map}
+else{
+  ({0:[X.t1,X.t2,X.t3],1:[X.bfprev],2:[X.bf3],3:[X.bf4],4:D.l.some((x,j)=>x.n&&kind(x.n,S.r[j].s)==='早餐')?[]:[X.bfprev],5:[X.m1,X.m2,X.m3]})[i].forEach(h=>add(h));
+  let bag=false;const plot=[],from0=i===5?MJ:NX[Y.a];let prev={xy:from0};pins.push([HN5[i],...from0,'#8a8a8a']);
+  D.l.forEach((x,j)=>{const r=S.r[j];if(!r)return;const f=x.f&&FIX[x.f],xy=f?NX[f.at]:P[x.n].xy;
+    if(!f){const pk=x.n==='高知城'&&r.by==='car';if(pk)add(X.park.replace(/<p class="how">開車[^<]*<\/p>/,way(r)));add(place(x.n,r,pk),r.s,x.n)}
+    else if(x.f==='car')add(setT(X.car,r.s,r.l),r.s,'取車');
+    else if(x.f==='ret'){add(setT(X.ret,r.s,r.l),r.s,'還車');if(D.l.slice(j+1).some(y=>y.n)){bag=true;add(X.bagin)}}
+    else if(x.f==='buy'){if(bag)add(X.bagout);add(setT(X.buy,r.s,r.l),r.s,'買船上的晚餐和早餐');add(X.gift)}
+    else add(setT(X['stay'+(i+1)].replace('>住宿<','>放行李<').replace(/<p class="how">[\s\S]*?<\/p>/g,'').replace('</header>',way(r)+'</header>'),r.s,r.l),r.s,'放行李');
+    const nm=f?(x.f==='buy'?'徳島駅':f.n):x.n;if(Math.hypot(xy[0]-prev.xy[0],xy[1]-prev.xy[1])>.0003)plot.push([r.by,prev.xo||prev.xy,xy]);if(!pins.some(p=>p[0]===nm))pins.push([nm,...xy,f?'#6aa84f':kc(x.n)]);prev=f?{xy}:P[x.n]});
+  if(i===4){add(X.bus);add(X.port);add(X.ferry)}
+  else if(i===5)add(X.home);
+  else{let h=X['stay'+(i+1)].replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
+  if(Y.z&&S.end){const z=i===5?HK:NX[Y.z];pins.push([i===5?'博多駅':STAY[i],...z,'#8a8a8a']);plot.push([S.end.by,prev.xo||prev.xy,z])}
+  const M1={car:'c',walk:'f',train:'t'},kk=(m,a,b)=>m+a.map(v=>v.toFixed(4))+';'+b.map(v=>v.toFixed(4));
+  legs=(async()=>({pins,legs:await Promise.all(plot.map(async([by,a,b])=>{const m=M1[by],k=kk(m,a,b),s=[[a[1],a[0]],[b[1],b[0]]];if(m==='t')return[m,s];if(RT[k])return[m,RT[k]];
+    try{const c=new AbortController;setTimeout(()=>c.abort(),6000);const j=await(await fetch(`${m==='c'?'https://router.project-osrm.org/route/v1/driving/':'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=polyline`,{signal:c.signal})).json();return[m,j.routes[0].geometry]}catch(e){return[m,s]}}))}))();
+}
+const gp=pins.map(p=>p[1]+','+p[2]),gm=`https://www.google.com/maps/dir/?api=1&travelmode=${Y.tr?'transit':'driving'}&origin=${gp[0]}&destination=${gp[gp.length-1]}`+(gp.length>2&&!Y.tr?'&waypoints='+encodeURIComponent(gp.slice(1,-1).slice(0,9).join('|')):'');
+const bad=six?[]:[...S.bad.map(b=>b.m),...S.soft],pg=k=>DAY[k]?`<a href="day.html?d=${k+1}"${k<i?' class="prev"':' class="next"'}>`:'';
+$('#main').dataset.iso='2027-01-'+(10+i);
+$('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(curName())}</b><a href="index.html">換方案</a><a href="mix.html?d=${i+1}">改行程</a><a href="pick.html">挑景點</a></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
+<p class="stay">${i===0?'08:30':i===5?'05:35':hm(D.o)} ${i===5?'下船':'出門'}　${S.drive?`開車 ${du(S.drive)}　`:''}住 ${STAY[i]}</p>${bad.length?`<p class="how no">${bad.map(esc).join('<br>')}</p>`:''}
+<a class="btn" href="${esc(gm)}" target="_blank" rel="noopener">在 Google 地圖開啟整天路線</a><ol class="toc">${toc.join('')}</ol></div><div class="route" id="route" role="img" aria-label="${Y.h} 路線圖"></div></div></section>
+<div class="wrap stops">${out.join('\n')}</div><div class="wrap"><nav class="pager" aria-label="其他天">${i?`${pg(i-1)}<span>前一天</span><b>${DAY[i-1].d} ${DAY[i-1].h}</b></a>`:'<span></span>'}${i<5?`${pg(i+1)}<span>後一天</span><b>${DAY[i+1].d} ${DAY[i+1].h}</b></a>`:''}</nav></div>`;
+const s=document.createElement('script');s.src='assets/site.js?v=14';document.body.append(s);
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+onView($('#route'),async()=>dayMap($('#route'),await legs));
+onTrip(()=>location.reload());
+})();

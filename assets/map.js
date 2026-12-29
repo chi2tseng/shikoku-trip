@@ -22,8 +22,8 @@
       N.forEach((n) => n.m.remove()); const d = cur, b = new maplibregl.LngLatBounds();
       N = d.pins.map((p, i) => { const e = document.createElement("div"); e.className = "sta"; if (p[3]) e.style.setProperty("--k", p[3]); e.innerHTML = `<i>${i + 1}</i><span></span>`; e.lastChild.textContent = p[0]; b.extend(LL(p)); return { n: p[0], ll: LL(p), e, m: new maplibregl.Marker({ element: e }).setLngLat(LL(p)).addTo(map) }; });
       const r = await routes(); if (d !== cur) return;
-      const L = r[d.pins.map((p) => p[1].toFixed(4) + "," + p[2].toFixed(4)).join(";")];
-      const f = L && L.length ? L.map(([m, s]) => line(dec(s), m)) : d.line && d.line.length ? [line(d.line.map((p) => [p[1], p[0]]), "c")] : [];
+      const L = d.legs || r[d.pins.map((p) => p[1].toFixed(4) + "," + p[2].toFixed(4)).join(";")];
+      const f = L && L.length ? L.map(([m, s]) => line(typeof s === "string" ? dec(s) : s, m)) : d.line && d.line.length ? [line(d.line.map((p) => [p[1], p[0]]), "c")] : [];
       map.getSource("r").setData({ type: "FeatureCollection", features: f });
       map.fitBounds(b, { padding: { top: 40, left: 56, right: 64, bottom: 56 }, maxZoom: 15, duration: 0 }); place();
     };
