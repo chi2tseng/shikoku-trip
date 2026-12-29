@@ -3,7 +3,7 @@ const q=new URLSearchParams(location.search),i=Math.min(5,Math.max(0,(+q.get('d'
 if(pp>=1&&pp<=4){usePlan({j:pp});history.replaceState(null,'','day.html?d='+(i+1))}
 const Y=DAY[i],D=st[i],S=sim(i,D),HN5=['徳島駅','祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','門司港駅'],STAY=['祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','オーシャン東九フェリー','子騏家'];
 document.title=`${Y.d}（${Y.w}）${Y.h}・${curName()}｜四國・北九州`;
-$('#nav').innerHTML=DAY.map((x,k)=>`<a href="day.html?d=${k+1}"${k===i?' aria-current="page"':''}><b>${x.d}</b>${x.w}</a>`).join('')+'<a href="todo.html">待辦</a>';
+$('#nav').innerHTML=DAY.map((x,k)=>`<a href="day.html?d=${k+1}"${k===i?' aria-current="page"':''}><b>${x.d}</b>${x.w}</a>`).join('');$('#edit').href='index.html?d='+(i+1);
 const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=6eab2439').then(r=>r.json()),fetch('assets/routes.json?v=2').then(r=>r.json()).then(r=>r.R).catch(()=>({}))]);
 try{Object.assign(RT,JSON.parse(localStorage.rt1||'{}'))}catch(e){}
 const X=LB.x,out=[],toc=[];let id=0;
@@ -40,11 +40,11 @@ else{
 const gp=pins.map(p=>p[1]+','+p[2]),gm=`https://www.google.com/maps/dir/?api=1&travelmode=${Y.tr?'transit':'driving'}&origin=${gp[0]}&destination=${gp[gp.length-1]}`+(gp.length>2&&!Y.tr?'&waypoints='+encodeURIComponent(gp.slice(1,-1).slice(0,9).join('|')):'');
 const bad=six?[]:[...S.bad.map(b=>b.m),...S.soft],pg=k=>DAY[k]?`<a href="day.html?d=${k+1}"${k<i?' class="prev"':' class="next"'}>`:'';
 $('#main').dataset.iso='2027-01-'+(10+i);
-$('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(curName())}</b><a href="index.html?d=${i+1}">改行程</a><a href="pick.html">挑景點</a></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
+$('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(curName())}</b></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
 <p class="stay">${i===0?'08:30':i===5?'05:35':hm(D.o)} ${i===5?'下船':'出門'}　${S.drive?`開車 ${du(S.drive)}　`:''}住 ${STAY[i]}</p>${bad.length?`<p class="how no">${bad.map(esc).join('<br>')}</p>`:''}
 <a class="btn" href="${esc(gm)}" target="_blank" rel="noopener">在 Google 地圖開啟整天路線</a><ol class="toc">${toc.join('')}</ol></div><div class="route" id="route" role="img" aria-label="${Y.h} 路線圖"></div></div></section>
 <div class="wrap stops">${out.join('\n')}</div><div class="wrap"><nav class="pager" aria-label="其他天">${i?`${pg(i-1)}<span>前一天</span><b>${DAY[i-1].d} ${DAY[i-1].h}</b></a>`:'<span></span>'}${i<5?`${pg(i+1)}<span>後一天</span><b>${DAY[i+1].d} ${DAY[i+1].h}</b></a>`:''}</nav></div>`;
-const s=document.createElement('script');s.src='assets/site.js?v=14';document.body.append(s);
+const s=document.createElement('script');s.src='assets/site.js?v=15';document.body.append(s);
 if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
 onView($('#route'),async()=>dayMap($('#route'),await legs));
 onTrip(c=>c&&location.reload());
