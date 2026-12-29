@@ -73,6 +73,8 @@ let cur=null;try{cur=localStorage.mixCur||null}catch(e){}const setCur=n=>{cur=n;
 let born=null;
 // 改到內建的方案,就自動開一份新的「我的行程」;改自己的就直接存
 const autoS=()=>{const c=enc(st),L=saves(),x=cur&&L.find(v=>v.n===cur);if(!x){if(PRE.some(p=>enc(p.s)===c)){if(cur)setCur(null);return}const n=free('我的行程');L.unshift({n,t:Date.now(),c,b:base});if(keepS(L)){setCur(n);born=n}return}if(x.c===c)return;x.c=c;x.b=base;x.t=Date.now();keepS(L)};
+// 第一次打開:直接就是「我的行程」
+try{if(localStorage[SK]==null&&!cur&&enc(st)===enc(PRE[0].s)&&keepS([{n:'我的行程',t:Date.now(),c:enc(st),b:0}]))setCur('我的行程')}catch(e){}
 // 復原到還沒改的內建方案時,剛剛自動開的那份一起收掉
 function backTo(s,c,b){if(!c&&born&&cur===born)keepS(saves().filter(x=>x.n!==born));if(!c)born=null;setCur(c&&saves().some(x=>x.n===c)?c:null);st=s;if(b!=null)base=b}
 // ---- 全站共用:現在是哪個方案、換方案、別的分頁改了要跟著變
