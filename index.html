@@ -95,6 +95,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @media (max-width: 860px) {
 .sh.dm .ls, .sh:not(.dm) .dt { display: none; } #lcl { display: none; } .hd .bn { display: none; } .hd > #view { width: auto; padding: 0 14px; height: 36px; min-height: 0; margin: 0 0 0 2px; border-radius: 18px; background: var(--rail); color: #fff; font-size: 15px; } .hd > #view svg { display: none; } .hd > #view span { position: static; width: auto; height: auto; clip-path: none; } .lh { padding-top: 4px; } .tabs button { font-size: 16px; } .hd #save { width: 36px; }
 }
+
+.mw2.bus { pointer-events: none; }
 </style></head><body>
 <header class="hd"><b class="bn">四國・北九州</b><div class="tabs" id="tabs" role="tablist" aria-label="每天"></div><button type="button" class="k" id="undo" disabled>復原</button><button type="button" class="k" id="save"><span>傳連結</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button><button type="button" class="k" id="copy"><span>複製行程</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button><a id="view" href="day.html?d=1"><span>檢視</span></a></header>
 <main class="ed"><h1 class="sr">自己排</h1>
@@ -105,7 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <aside class="pn ls" id="ls"><div class="lsi" id="lsi"></div><button type="button" class="rail" id="rail" aria-label="打開方案清單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg><span id="rn"></span></button></aside><aside class="pn dt" id="pn"></aside></div><div class="rz" id="rz1" data-z="a" role="separator" aria-orientation="vertical" tabindex="0" aria-label="清單寬度"></div><div class="rz" id="rz2" data-z="b" role="separator" aria-orientation="vertical" tabindex="0" aria-label="詳細資訊寬度"></div><div class="rz" id="rz3" data-z="h" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="時間軸高度"></div><div class="ts" id="ts" role="status"></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.min.js"></script>
-<script src="assets/trip.js?v=36f464d4"></script>
+<script src="assets/trip.js?v=204a73c9"></script>
 <script>
 const ext=o=>DAY[day].tr?(o.dt>0?`多 ${o.dt} 分`:o.dt<0&&!o.ins?`少 ${-o.dt} 分`:'順路'):o.dv>0?`多開 ${o.dv} 分`:o.dv<0&&!o.ins?`少開 ${-o.dv} 分`:o.dt>5?`多走 ${o.dt} 分`:'順路';
 function put(j,ins,n,q){const w0=whr(n);push();const D=st[day];ins?D.l.splice(j,0,{n}):D.l[j]={n};own(day);sel=MB.matches?null:{t:'n',j};pk=null;if(MB.matches||w0>=0)toast(w0<0?`加到 ${DAY[day].d}`:`從 ${DAY[w0].d} 移到 ${DAY[day].d}`);if(q){O=null;drawChain();requestAnimationFrame(()=>requestAnimationFrame(draw))}else draw();if(MB.matches){const c=cn.querySelector(`.c[data-j="${j}"]`);if(c&&!q)slide(c.offsetLeft-innerWidth/2+52)}}
@@ -127,7 +129,7 @@ const HUB={門司港:'門司港S',和布刈:'門司港S',下關:'下關P',小倉
 function hubs(x,y){const g={};Object.keys(ED).concat('八幡S|山麓').forEach(k=>{const[a,b]=k.split('|');(g[a]=g[a]||[]).push(b);(g[b]=g[b]||[]).push(a)});const q=[[x]],s=new Set([x]);while(q.length){const p=q.shift(),l=p[p.length-1];if(l===y)return p;(g[l]||[]).forEach(n=>{if(!s.has(n)){s.add(n);q.push([...p,n])}})}return[x,y]}
 // 一段路 → [{方式,座標,估}]
 function parts(a,b){const q=b.q,out=[],one=(m,p,r)=>{const z=Math.hypot(p[0]-r[0],p[1]-r[1]);if(z<.0002)return;if(z<.0009)return out.push({m,c:[LL(p),LL(r)]});const k=$k(m,p,r);if(RT[k])out.push({m,c:dec(RT[k])});else{ask(k);out.push({m,c:[LL(p),LL(r)],w:1})}};
-  if(q.by==='walk')one('f',a.xo||a.xy,b.xy);else if(q.by==='car')one('c',a.xy,b.xy);
+  if(q.by==='walk')one('f',a.xo||a.xy,b.xy);else if(q.by==='car')one('c',a.xy,b.xy);else if(q.by==='bus'){one('c',a.xy,b.xy);out.forEach(x=>x.m='b')}
   else{const p=a.xo||a.xy,x=zone(a.n,p),y=zone(b.n,b.xy);if([x,y].includes('和布刈')&&(['門司港','下關'].includes(x)||['門司港','下關'].includes(y)))one('f',p,b.xy);
     else{const h=hubs(HUB[x],HUB[y]);one('f',p,HP[h[0]]);for(let i=0;i<h.length-1;i++){const k=h[i]+'|'+h[i+1],v=h[i+1]+'|'+h[i];if(ED[k])out.push({m:'t',c:dec(ED[k])});else if(ED[v])out.push({m:'t',c:dec(ED[v]).reverse()});else one('c',HP[h[i]],HP[h[i+1]])}one('f',HP[h.at(-1)],b.xy)}}
   return out}
@@ -135,7 +137,7 @@ const midOf=c=>{const d=[0];for(let i=1;i<c.length;i++)d.push(d[i-1]+Math.hypot(
 let cand=[],N=[],MK=[],MD=[],busy=false,hot=null,SM=false,lastDrag=0;
 function nodes(){const d=DAY[day],R=sim(day,st[day]),o=[{n:d.s0,g:'起點',xy:d.tr?MJ:NX[d.a],t:'s',j:-1}];let k=0;
   st[day].l.forEach((x,j)=>o.push(x.f?{n:FIX[x.f].n,g:GL[x.f],xy:NX[FIX[x.f].at],t:'n',j,q:R.r[j]}:{n:x.n,p:1,no:++k,xy:P[x.n].xy,xo:P[x.n].xo,t:'n',j,q:R.r[j]}));
-  if(d.z)o.push({n:d.zn,g:d.tr?'終點':'住宿',xy:d.tr?HK:NX[d.z],t:'e',j:-2,q:R.end});return o}
+  if(d.z)o.push({n:d.zn,g:d.tr?'終點':'住宿',xy:d.tr?HK:NX[d.z],t:'e',j:-2,q:R.end});if(day===4)o.push({n:'オーシャン東九フェリー',g:'渡輪',xy:NX.渡輪,t:'e',j:-2,bus:1,q:{by:'bus',g:30}});return o}
 const isSel=n=>sel&&sel.t===n.t&&(n.t!=='n'||sel.j===n.j);
 const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3],P2=(x,y)=>({x,y}),far=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 // 太近的節點推開,才點得到
@@ -207,8 +209,8 @@ function drawLegs(){const f=[];N.forEach((n,k)=>{if(!k)return;const p=parts(N[k-
 function drawRoute(){if(!ready)return;MK.forEach(m=>m.remove());MK=[];MD=[];N=nodes();
   N.forEach(n=>{const lock=!n.p,el=document.createElement('div');el.className='nl'+(lock?' lk':'')+(isSel(n)?' on':'');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',n.n);el.style.zIndex=isSel(n)?5:3;el.style.setProperty('--k',n.p?kc(n.n):gk(n.g));el.innerHTML=`<span class="nd0${lock?' fx':SQ(n.n)?' q':''}${n.q&&n.q.w?' bad':''}"${lock?'':` style="background-image:url(${th(n.n)})"`}>${lock?n.g:`<b>${n.no}</b>`}</span>${lock?'':`<span class="nm">${esc(n.n)}</span>`}`;
     n.m=new maplibregl.Marker({element:el,draggable:!lock}).setLngLat(LL(n.xy)).addTo(map);MK.push(n.m);tap(el,()=>{if(n.t!=='e')pick({t:n.t,j:n.j})})});
-  for(let k=0;k<N.length-1;k++){const j=legJ(k),el=document.createElement('div');el.className='mw2'+(sel&&sel.t==='g'&&sel.j===j?' on':'');el.style.zIndex=2;el.innerHTML=`<span class="md"><b>＋</b>${N[k+1].q.g} 分</span>`;el.title='拉到想去的點，或點一下';
-    const mk=new maplibregl.Marker({element:el,draggable:true}).setLngLat(LL(N[k].xy)).addTo(map);MK.push(mk);MD.push({k,mk,el,c:LL(N[k].xy)});tap(el,()=>pick({t:'g',j}));dragify(mk,{t:'g',j},()=>[LL(N[k].xy),LL(N[k+1].xy)],()=>[0,0])}
+  for(let k=0;k<N.length-1;k++){const j=legJ(k),el=document.createElement('div');el.className='mw2'+(sel&&sel.t==='g'&&sel.j===j?' on':'');el.style.zIndex=2;const bus=N[k+1].bus;el.innerHTML=`<span class="md">${bus?'巴士':'<b>＋</b>'}${bus?' ':''}${N[k+1].q.g} 分</span>`;if(bus)el.classList.add('bus');else el.title='拉到想去的點，或點一下';
+    const mk=new maplibregl.Marker({element:el,draggable:true}).setLngLat(LL(N[k].xy)).addTo(map);MK.push(mk);MD.push({k,mk,el,c:LL(N[k].xy)});if(bus){mk.setDraggable(false);continue}tap(el,()=>pick({t:'g',j}));dragify(mk,{t:'g',j},()=>[LL(N[k].xy),LL(N[k+1].xy)],()=>[0,0])}
   N.forEach((n,k)=>{if(n.p)dragify(n.m,{t:'n',j:n.j},()=>[k?LL(N[k-1].xy):null,N[k+1]?LL(N[k+1].xy):null],()=>[n.px.x-n.p0.x,n.px.y-n.p0.y])});drawLegs()}
 function tap(el,f){el.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-lastDrag>150)f()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})}
 function dragify(m,s,ends,off){let o,E;m.on('dragstart',()=>{busy=true;dragOn=true;if(solo){drawCand();cand.forEach(c=>c.s=1);stepC(16)}o=off();E=ends();m.getElement().classList.add('on');if(!sel||sel.t!==s.t||sel.j!==s.j||pk){sel=s;pk=null;O=null;drawCand()}cand.forEach(c=>c.px=P2(c.x,c.y))});
@@ -230,6 +232,7 @@ map.on('load',async()=>{try{const j=await(await fetch('assets/routes.json?v=2'))
   ['legs','drag','blk'].forEach(n=>map.addSource(n,{type:'geojson',data:FC([]),...(n==='legs'?{tolerance:.2}:{})}));[['blankf',72,40]].forEach(([n,w,h])=>map.addImage(n,{width:w,height:h,data:new Uint8Array(w*h*4)},{pixelRatio:2}));
   const W=(a,b)=>['interpolate',['linear'],['zoom'],8,a,14,b],J={'line-join':'round','line-cap':'round'},col=['case',['==',['get','s'],1],'#1b2329','#0079a8'];
   map.addLayer({id:'lb',type:'line',source:'legs',layout:J,paint:{'line-color':'#fff','line-width':W(7,11)}});
+  map.addLayer({id:'lx',type:'line',source:'legs',filter:['==',['get','m'],'b'],layout:J,paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],8,['case',['==',['get','s'],1],6,4],14,['case',['==',['get','s'],1],9,6]]}});
   map.addLayer({id:'lc',type:'line',source:'legs',filter:['==',['get','m'],'c'],layout:J,paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],8,['case',['==',['get','s'],1],6,4],14,['case',['==',['get','s'],1],9,6]]}});
   map.addLayer({id:'lf',type:'line',source:'legs',filter:['==',['get','m'],'f'],layout:J,paint:{'line-color':col,'line-width':W(3,5),'line-dasharray':[.1,1.8]}});
   map.addLayer({id:'lt',type:'line',source:'legs',filter:['==',['get','m'],'t'],layout:{'line-join':'round'},paint:{'line-color':col,'line-width':W(4,6),'line-dasharray':[2.4,1]}});
@@ -348,7 +351,7 @@ const info=n=>{const e=P[n];return`<p>${esc(e.t)}</p><p class="m">${[op(e.d[DAY[
 const eki=(t,hb,k)=>{const M=nodes(),a=M[k-1],b=M[k+1],B=(n,s)=>n?n.t==='e'?`<span>${s<0?'':esc(n.n)}</span>`:`<button type="button" data-a="nv" data-k="${k+s}">${esc(n.n)}</button>`:'<span></span>';return`<div class="eki">${t}<p class="hb">${hb}</p><div class="band"></div><div class="pv0">${B(a,-1)}${B(b,1)}</div></div>`};
 const head=n=>`<h2>${picked.has(n)?'<span class="star" title="你選過">★</span> ':''}<a href="${esc(P[n].u)}" target="_blank" rel="noopener">${esc(n)}</a></h2>`;
 const row=(o,w)=>`<li data-n="${esc(o.n)}" style="--k:${kc(o.n)}"><button type="button" class="s" data-a="show" data-n="${esc(o.n)}"><img src="${th(o.n)}" alt="" loading="lazy" width="92" height="68"><span>${picked.has(o.n)?'<span class="star">★</span> ':''}${esc(o.n)}<small>${tagW(o.n)?`<b>${tagW(o.n)}</b>・`:''}${o.no?esc(o.no):`${ext(o)}・待 ${du(o.e.s)}`}</small></span></button><button type="button" class="u" data-a="use" data-n="${esc(o.n)}">${whr(o.n)<0?w:'移來'}</button></li>`;
-let more=false;const lst=(w)=>{const l=(O||[]).filter(o=>!off.has(o.e.k)),y=l.filter(o=>!o.no),n=l.filter(o=>o.no);return`<ul class="op">${(more?y:y.slice(0,12)).map(o=>row(o,w)).join('')||'<li><p class="m" style="padding:12px 0">這裡排不下別的了</p></li>'}</ul>${!more&&y.length>12?`<button type="button" class="mr" data-a="more">再看 ${y.length-12} 個</button>`:''}${n.length?`<details><summary>排不進去的 ${n.length} 個</summary><ul class="op">${n.map(o=>row(o,w)).join('')}</ul></details>`:''}`};
+let more=false;const lst=(w)=>{const l=(O||[]).filter(o=>!off.has(o.e.k)),y=l.filter(o=>!o.no);return`<ul class="op">${(more?y:y.slice(0,12)).map(o=>row(o,w)).join('')||'<li><p class="m" style="padding:12px 0">這裡排不下別的了</p></li>'}</ul>${!more&&y.length>12?`<button type="button" class="mr" data-a="more">再看 ${y.length-12} 個</button>`:''}`};
 function drawPanel(){drawPanel0();drawList();paneSync();sheetSync()}
 function drawPanel0(){const D=st[day],R=sim(day,D),x=sel&&sel.t==='n'&&D.l[sel.j],NN=nodes(),ki=NN.findIndex(isSel);let h='';
   if(pk){const sw=x&&x.n,o=sel&&sel.t==='g'?tryPut(day,sel.j,1,pk,R):null,b=o||best(day,pk),p=b.j?D.l[b.j-1]:null,af=p?(p.f?FIX[p.f].t:p.n):'出發',s=sw&&tryPut(day,sel.j,0,pk,R);
@@ -360,7 +363,7 @@ function drawPanel0(){const D=st[day],R=sim(day,D),x=sel&&sel.t==='n'&&D.l[sel.j
   else return;
   $('#pn').innerHTML=(MB.matches?'':'<button type="button" class="cx" data-a="close" aria-label="關閉詳細資訊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>')+h}
 const gleg=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${(a.xo||a.xy).join(',')}&destination=${b.xy.join(',')}&travelmode=${b.q.by==='car'?'driving':b.q.by==='walk'?'walking':'transit'}`;
-function gmap(){const t=DAY[day].tr,p=nodes().map(n=>n.xy.join(','));return'https://www.google.com/maps/dir/?api=1&travelmode='+(t?'transit':'driving')+`&origin=${p[0]}&destination=${p.at(-1)}`+(p.length>2&&!t?'&waypoints='+encodeURIComponent(p.slice(1,-1).slice(0,9).join('|')):'')}
+function gmap(){const t=DAY[day].tr,p=nodes().filter(n=>!n.bus).map(n=>n.xy.join(','));return'https://www.google.com/maps/dir/?api=1&travelmode='+(t?'transit':'driving')+`&origin=${p[0]}&destination=${p.at(-1)}`+(p.length>2&&!t?'&waypoints='+encodeURIComponent(p.slice(1,-1).slice(0,9).join('|')):'')}
 function drawTabs(){$('#tabs').innerHTML=DAY.map((d,i)=>{const w=sim(i,st[i]).bad.length;return`<button type="button" role="tab" aria-selected="${i===day}" class="${w?'w':''}" data-d="${i}">${d.d}<small>${d.w}</small>${w?'<span class="sr">有趕不上的</span>':''}</button>`}).join('');$('#view').href='day.html?d='+(day+1);$('#undo').disabled=$('#undom').disabled=!hist.length}
 function drawCF(){const d=DAY[day].d,ks=CC.filter(k=>Object.values(P).some(e=>e.k===k&&e.d[d]));$('#cf').classList.toggle('one',!!only);$('#cf').innerHTML=ks.map(k=>`<button type="button" class="${k==='餐廳'||k==='點心'?'q':''}" data-k="${k}" style="--k:${KC[k]}" aria-pressed="${only===k}"><i></i>${k}</button>`).join('')+'<button type="button" id="solo" aria-pressed="'+solo+'">只看行程</button><button type="button" id="fit">看整天</button>'}
 function draw(){O=null;drawTabs();drawRoute();drawCand();drawSum();drawChain();reveal();drawPanel();$('#pn').scrollTop=0;save()}

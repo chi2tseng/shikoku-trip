@@ -33,11 +33,12 @@ else{
   else if(i===5)add(X.home);
   else{let h=X['stay'+(i+1)].replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
   if(Y.z&&S.end){const z=i===5?HK:NX[Y.z];pins.push([i===5?'博多駅':STAY[i],...z,'#8a8a8a']);plot.push([S.end.by,prev.xo||prev.xy,z])}
+  if(i===4){pins.push([STAY[4],...NX.渡輪,'#8a8a8a']);plot.push(['car',prev.xo||prev.xy,NX.渡輪])}
   const M1={car:'c',walk:'f',train:'t'},kk=(m,a,b)=>m+a.map(v=>v.toFixed(4))+';'+b.map(v=>v.toFixed(4));
   legs=(async()=>({pins,legs:await Promise.all(plot.map(async([by,a,b])=>{const m=M1[by],k=kk(m,a,b),s=[[a[1],a[0]],[b[1],b[0]]];if(m==='t')return[m,s];if(RT[k])return[m,RT[k]];
     try{const c=new AbortController;setTimeout(()=>c.abort(),6000);const j=await(await fetch(`${m==='c'?'https://router.project-osrm.org/route/v1/driving/':'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=polyline`,{signal:c.signal})).json();return[m,j.routes[0].geometry]}catch(e){return[m,s]}}))}))();
 }
-const gp=pins.map(p=>p[1]+','+p[2]),gm=`https://www.google.com/maps/dir/?api=1&travelmode=${Y.tr?'transit':'driving'}&origin=${gp[0]}&destination=${gp[gp.length-1]}`+(gp.length>2&&!Y.tr?'&waypoints='+encodeURIComponent(gp.slice(1,-1).slice(0,9).join('|')):'');
+const gp=(i===4?pins.slice(0,-1):pins).map(p=>p[1]+','+p[2]),gm=`https://www.google.com/maps/dir/?api=1&travelmode=${Y.tr?'transit':'driving'}&origin=${gp[0]}&destination=${gp[gp.length-1]}`+(gp.length>2&&!Y.tr?'&waypoints='+encodeURIComponent(gp.slice(1,-1).slice(0,9).join('|')):'');
 const bad=six?[]:[...S.bad.map(b=>b.m),...S.soft],pg=k=>DAY[k]?`<a href="day.html?d=${k+1}"${k<i?' class="prev"':' class="next"'}>`:'';
 $('#main').dataset.iso='2027-01-'+(10+i);
 $('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(curName())}</b></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
