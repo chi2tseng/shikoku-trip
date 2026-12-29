@@ -224,3 +224,10 @@ footer ul { columns: 2; column-gap: 32px; padding-left: 1.1em; }
 .route .pin { width: 26px; height: 26px; border-radius: 50%; background: var(--indigo); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: grid; place-items: center; font: 600 15px/1 var(--num); }
 .route .leaflet-tooltip { font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink); padding: 2px 7px; border: 0; border-radius: 6px; }
 @media (max-width: 640px) { .stop.nomedia { grid-template-columns: minmax(0, 1fr); } .stop.nomedia .stop-time:empty { display: none; } .route { height: 340px; } }
+
+/* map as the first slide of a carousel */
+.has-map .map-btn { border-radius: 0; box-shadow: none; }
+.has-map .map-btn img, .has-map .map-btn video { aspect-ratio: 3 / 2; }
+.has-map .map-hint { right: auto; left: 10px; }
+.has-map .map { position: relative; }
+.has-map .map figcaption { position: absolute; top: 6px; right: 8px; margin: 0; padding: 0 6px; font-size: 11px; background: rgba(255, 255, 255, .8); border-radius: 4px; pointer-events: none; }
