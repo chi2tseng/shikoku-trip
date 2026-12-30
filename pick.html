@@ -42,7 +42,7 @@
   <div class="tools"><div class="row" id="cats"></div><div class="row" id="areas"></div></div>
   <div id="list"></div>
 </main>
-<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=919859e8"></script>
+<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=85055689"></script>
 <script>
 {
 const D = [
@@ -390,10 +390,10 @@ const D = [
 {"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"五色台展望台","h":"","u":"https://www.google.com/maps?cid=10354299475070426820","l":"","p":["assets/stops/add-gosh-2.webp","assets/stops/add-gosh-1.webp","assets/stops/add-gosh-4.webp","assets/stops/add-gosh-3.webp"],"t":"看瀨戶內海小島和夕陽的展望台。","sa":"五色台","s":1,"o":0,"r":3.7,"v":471},
 {"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"大崎の鼻","h":"","u":"https://www.google.com/maps?cid=3525139181552304936","l":"","p":["assets/stops/add-osak-3.webp","assets/stops/add-osak-4.webp","assets/stops/add-osak-0.webp","assets/stops/add-osak-7.webp"],"t":"五色台最北端的海岬，看得到瀨戶大橋。","sa":"五色台","s":1,"o":0,"r":4.1,"v":105}
 ];
-const AREAS = ["大歩危・祖谷", "仁淀川", "高知", "琴平", "丸亀", "瀬戸内海西側", "高松", "鳴門", "徳島", "門司港", "下関", "小倉・八幡", "博多"], CATS = ['全部', '已選', '推薦', '你給的', '餐廳', '手作', '景點', '點心下午茶', '逛街', '泡湯'], KEY = 'shikoku-pick', STRIPS = {"大歩危・祖谷": ["1/10", "1/11"], "仁淀川": ["1/12"], "高知": ["1/11"], "琴平": ["1/12"], "丸亀": ["1/12"], "瀬戸内海西側": ["1/12"], "高松": ["1/13"], "鳴門": ["1/13", "1/14"], "徳島": ["1/10", "1/13", "1/14"], "下関": ["1/15"], "門司港": ["1/15"], "小倉・八幡": ["1/15"], "博多": ["1/15"]};
+const AREAS = ["大歩危・祖谷", "仁淀川", "高知", "琴平", "丸亀", "瀬戸内海西側", "高松", "鳴門", "徳島", "門司港", "下関", "小倉・八幡", "博多"], CATS = ['全部', '已選', '推薦', '你給的', '餐廳', '午餐', '晚餐', '手作', '景點', '點心下午茶', '逛街', '泡湯'], KEY = 'shikoku-pick', STRIPS = {"大歩危・祖谷": ["1/10", "1/11"], "仁淀川": ["1/12"], "高知": ["1/11"], "琴平": ["1/12"], "丸亀": ["1/12"], "瀬戸内海西側": ["1/12"], "高松": ["1/13"], "鳴門": ["1/13", "1/14"], "徳島": ["1/10", "1/13", "1/14"], "下関": ["1/15"], "門司港": ["1/15"], "小倉・八幡": ["1/15"], "博多": ["1/15"]};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const KC = { 景點: '#1e9e6a', 手作: '#8a5cd1', 逛街: '#4a86e8', 餐廳: '#f08c00', 點心下午茶: '#e3b505', 泡湯: '#e0567a' };
+const KC = { 景點: '#1e9e6a', 手作: '#8a5cd1', 逛街: '#4a86e8', 餐廳: '#f08c00', 午餐: '#f08c00', 晚餐: '#f08c00', 點心下午茶: '#e3b505', 泡湯: '#e0567a' };
 const ic = (n) => `<i class="ms" aria-hidden="true">${n}</i>`;
 let cat = '全部'; const inP = (n) => st.findIndex((D) => D.l.some((x) => x.n === n));
 const card = (x) => {
@@ -408,7 +408,7 @@ const row = (i) => { const D = st[i], S = sim(i, D), Y = DAY[i], L = [`<li class
 const strip = (d) => { const i = DAY.findIndex((x) => x.d === d); return `<div class="st" data-sd="${i}">${row(i)}</div>`; };
 const draw = () => {
   $('list').innerHTML = AREAS.map((a, k) => {
-    const L = D.filter((x) => x.a === a && (cat === '全部' || (cat === '已選' ? picked.has(x.n) : cat === '推薦' ? x.s : cat === '你給的' ? x.e : x.c === cat)));
+    const L = D.filter((x) => x.a === a && (cat === '全部' || (cat === '已選' ? picked.has(x.n) : cat === '推薦' ? x.s : cat === '你給的' ? x.e : cat === '午餐' || cat === '晚餐' ? P[x.n] && Object.keys(P[x.n].d).some((d) => MEAL(x.n, d).includes(cat)) : x.c === cat)));
     return L.length ? `<section class="area" id="a${k}"><h2>${esc(a)}<small>${[...new Set(D.filter((x) => x.a === a).map((x) => x.d))].sort().join('、')}</small></h2>${(STRIPS[a] || []).map(strip).join('')}${[...new Set(L.map((x) => x.sa || ''))].map((s) => `${s ? `<h3>${esc(s)}</h3>` : ''}<div class="grid">${L.filter((x) => (x.sa || '') === s).map(card).join('')}</div>`).join('')}</section>` : '';
   }).join('');
   $('cats').innerHTML = CATS.map((c) => `<button type="button" style="--k:${KC[c] || 'var(--ink)'}" aria-pressed="${c === cat}">${KC[c] ? '<i></i>' : ''}${c}</button>`).join('');

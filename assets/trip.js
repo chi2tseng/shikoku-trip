@@ -94,6 +94,7 @@ function loadTrip(){st=null;try{const v=JSON.parse(localStorage.mix2||'null');if
 var RO=false;const save=()=>{if(RO)return;try{localStorage.mix2=JSON.stringify({s:st,b:base})}catch(e){}autoS()};
 const push=()=>{hist.push(bagU||JSON.stringify({s:st,b:base,d:day,c:cur}));bagU=null;if(hist.length>60)hist.shift()};
 const kind=(n,s)=>P[n].k!=='餐廳'?P[n].k:s<600?'早餐':s<960?'午餐':'晚餐';
+const MEAL=(n,d)=>{const q=P[n].d[d];if(!q||P[n].k!=='餐廳')return[];if(q.m)return q.m;const H=q.h,ov=(a,b)=>!H||H.some(h=>Math.min(h[1],b)-Math.max(h[0],a)>=30);return[ov(660,870)?'午餐':'',ov(1080,1290)?'晚餐':''].filter(Boolean)};
 const op=q=>!q?'':q.t&&!q.h?'場次 '+q.t.map(hm).join('、'):q.h?q.h.map(h=>hm(h[0])+'–'+hm(h[1])).join('、')+(q.l?`（${hm(q.l)} 最後入場）`:''):'';
 const last=i=>st[i].l.length;
 const dayUsed=()=>new Set(st[day].l.map(x=>x.n).filter(Boolean)),whr=n=>st.findIndex((D,i)=>i!==day&&D.l.some(x=>x.n===n)),tagW=n=>{const w=whr(n);return w<0?'':`已排 ${DAY[w].d}`},own=i=>{const s=new Set(st[i].l.map(x=>x.n).filter(Boolean));st.forEach((D,k)=>{if(k!==i)D.l=D.l.filter(x=>!x.n||!s.has(x.n))})};
