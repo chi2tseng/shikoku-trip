@@ -130,7 +130,7 @@ const HUB={門司港:'門司港S',和布刈:'門司港S',下關:'下關P',小倉
 function hubs(x,y){const g={};Object.keys(ED).concat('八幡S|山麓').forEach(k=>{const[a,b]=k.split('|');(g[a]=g[a]||[]).push(b);(g[b]=g[b]||[]).push(a)});const q=[[x]],s=new Set([x]);while(q.length){const p=q.shift(),l=p[p.length-1];if(l===y)return p;(g[l]||[]).forEach(n=>{if(!s.has(n)){s.add(n);q.push([...p,n])}})}return[x,y]}
 // 一段路 → [{方式,座標,估}]
 function parts(a,b){const q=b.q,out=[],one=(m,p,r)=>{const z=Math.hypot(p[0]-r[0],p[1]-r[1]);if(z<.0002)return;if(z<.0009)return out.push({m,c:[LL(p),LL(r)]});const k=$k(m,p,r);if(RT[k])out.push({m,c:dec(RT[k])});else{ask(k);out.push({m,c:[LL(p),LL(r)],w:1})}};
-  if(q.by==='walk')one('f',a.xo||a.xy,b.xy);else if(q.by==='car')one('c',a.xy,b.xy);else if(q.by==='air')out.push({m:'t',c:[LL(a.xy),LL(b.xy)]});else if(q.by==='bus'){one('c',a.xy,b.xy);out.forEach(x=>x.m='b')}
+  if(q.by==='walk')one('f',a.xo||a.xy,b.xy);else if(q.by==='car')one('c',a.xy,b.xy);else if(q.by==='air'){const A=LL(a.xy),B=LL(b.xy),C=[133,35.6];out.push({m:'p',c:Array.from({length:49},(_,i)=>{const t=i/48,s=1-t;return[0,1].map(z=>s*s*A[z]+2*s*t*C[z]+t*t*B[z])})})}else if(q.by==='bus'){one('c',a.xy,b.xy);out.forEach(x=>x.m='b')}
   else{const p=a.xo||a.xy,x=zone(a.n,p),y=zone(b.n,b.xy);if([x,y].includes('和布刈')&&(['門司港','下關'].includes(x)||['門司港','下關'].includes(y)))one('f',p,b.xy);
     else{const h=hubs(HUB[x],HUB[y]);one('f',p,HP[h[0]]);for(let i=0;i<h.length-1;i++){const k=h[i]+'|'+h[i+1],v=h[i+1]+'|'+h[i];if(ED[k])out.push({m:'t',c:dec(ED[k])});else if(ED[v])out.push({m:'t',c:dec(ED[v]).reverse()});else one('c',HP[h[i]],HP[h[i+1]])}one('f',HP[h.at(-1)],b.xy)}}
   return out}
@@ -233,7 +233,7 @@ map.on('load',async()=>{try{const j=await(await fetch('assets/routes.json?v=3'))
   ['legs','drag','blk'].forEach(n=>map.addSource(n,{type:'geojson',data:FC([]),...(n==='legs'?{tolerance:.2}:{})}));[['blankf',72,40]].forEach(([n,w,h])=>map.addImage(n,{width:w,height:h,data:new Uint8Array(w*h*4)},{pixelRatio:2}));
   const W=(a,b)=>['interpolate',['linear'],['zoom'],8,a,14,b],J={'line-join':'round','line-cap':'round'},col=['case',['==',['get','s'],1],'#1b2329','#0079a8'];
   map.addLayer({id:'lb',type:'line',source:'legs',layout:J,paint:{'line-color':'#fff','line-width':W(7,11)}});
-  map.addLayer({id:'lx',type:'line',source:'legs',filter:['==',['get','m'],'b'],layout:J,paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],8,['case',['==',['get','s'],1],6,4],14,['case',['==',['get','s'],1],9,6]]}});
+  map.addLayer({id:'lp',type:'line',source:'legs',filter:['==',['get','m'],'p'],paint:{'line-color':'#7d8b94','line-width':2,'line-dasharray':[4,3]}});map.addLayer({id:'lx',type:'line',source:'legs',filter:['==',['get','m'],'b'],layout:J,paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],8,['case',['==',['get','s'],1],6,4],14,['case',['==',['get','s'],1],9,6]]}});
   map.addLayer({id:'lc',type:'line',source:'legs',filter:['==',['get','m'],'c'],layout:J,paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],8,['case',['==',['get','s'],1],6,4],14,['case',['==',['get','s'],1],9,6]]}});
   map.addLayer({id:'lf',type:'line',source:'legs',filter:['==',['get','m'],'f'],layout:J,paint:{'line-color':col,'line-width':W(3,5),'line-dasharray':[.1,1.8]}});
   map.addLayer({id:'lt',type:'line',source:'legs',filter:['==',['get','m'],'t'],layout:{'line-join':'round'},paint:{'line-color':col,'line-width':W(4,6),'line-dasharray':[2.4,1]}});
