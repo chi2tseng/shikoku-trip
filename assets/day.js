@@ -10,7 +10,7 @@ const X=LB.x,out=[],toc=[];let id=0;
 const time=(a,b)=>`<div class="stop-time">${a==null?'':`<b>${hm(a)}</b>`}${b==null?'':`<span>到 ${hm(b)}</span>`}</div>`;
 const add=(h,t,label)=>{id++;h=h.replace(/ id="s\d+"/,` id="s${id}"`);if(t!=null){h=h.replace(/ data-t="[^"]*"/,'').replace(/ id="s\d+"/,`$& data-t="${hm(t)}"`);toc.push(`<li><a href="#s${id}"><b>${hm(t)}</b>${esc(label)}</a></li>`)}out.push(h)};
 const setT=(h,a,b)=>h.replace(/<div class="stop-time">[\s\S]*?<\/div>/,time(a,b));
-const way=(r,to='')=>!r||!r.g?'':`<p class="how">${{car:'開車',walk:'走路',train:r.v||'電車'}[r.by]} ${du(r.g)}${to}</p>`;
+const way=(r,to='')=>!r||!r.g?'':`<p class="how">${{car:'開車',walk:'走路',train:r.v||'電車'}[r.by]} ${du(r.g-(r.z||0))}${r.z?`・走路 ${r.z} 分`:''}${to}</p>`;
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 const pics=(n,L)=>!L.length?'':`<div class="stop-media"><div class="car" data-n="${L.length}"><ul class="car-track">${L.map((s,k)=>`<li><img src="${s}" width="640" height="427" alt="${esc(n)} 照片 ${k+1}" loading="lazy"></li>`).join('')}</ul>${L.length>1?`<button type="button" class="car-prev" aria-label="上一張">‹</button><button type="button" class="car-next" aria-label="下一張">›</button><span class="car-count" aria-live="polite">1 / ${L.length}</span>`:''}</div></div>`;
 const place=(n,r,noway)=>{const p=P[n],l=LB.a[n]||{},k=p.k==='買東西'?'買早餐':kind(n,r.s),o=op(p.d[Y.d]);
