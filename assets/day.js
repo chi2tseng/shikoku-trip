@@ -32,7 +32,7 @@ else{
     else add(setT(X['stay'+(i+1)].replace('>住宿<','>放行李<').replace(/<p class="how">[\s\S]*?<\/p>/g,'').replace('</header>',way(r)+'</header>'),r.s,r.l),r.s,'放行李');
     const nm=f?(x.f==='buy'?'徳島駅':f.n):x.n;if(Math.hypot(xy[0]-prev.xy[0],xy[1]-prev.xy[1])>.0003)plot.push([r.by,prev.xo||prev.xy,xy]);if(!pins.some(p=>p[0]===nm))pins.push([nm,...xy,f?'#6aa84f':kc(x.n)]);prev=f?{xy}:P[x.n]});
   if(i===4){add(X.bus);add(X.port);add(X.ferry)}
-  else if(i===5)add(X.home);
+  else if(i===5)add(X.home.replace('</header>',way(S.end,' ➔ 博多駅')+'</header>'),S.end?S.end.a:null,STAY[i]);
   else{let h=X['stay'+(i+1)].replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
   if(Y.z&&S.end){const z=i===5?HK:NX[Y.z];pins.push([i===5?'博多駅':STAY[i],...z,'#8a8a8a']);plot.push([S.end.by,prev.xo||prev.xy,z])}
   if(i===4){pins.push([STAY[4],...NX.渡輪,'#8a8a8a']);plot.push(['car',prev.xo||prev.xy,NX.渡輪])}
