@@ -19,26 +19,27 @@ const FIX={
  bf:{t:'買早餐',n:'徳島駅クレメントプラザ',at:'徳島駅',s:10,lv:1200,m:'20:00 關，趕不上'},
  buy:{t:'買船上晚餐和早餐',n:'徳島駅クレメントプラザ',at:'徳島駅',s:25,lv:795,m:'趕不上 13:20 去碼頭的巴士'}};
 const MJ=[33.945,130.962],HK=[33.5898,130.4207],ZN={門司港:[33.946,130.962],和布刈:[33.9618,130.9614],下關:[33.957,130.946],小倉:[33.885,130.879],南小倉:[33.872,130.872],八幡:[33.867,130.797],博多:[33.59,130.42]};
-const TR={'門司港和布刈':15,'門司港下關':15,'門司港小倉':25,'門司港南小倉':60,'門司港八幡':45,'門司港皿倉山':75,'門司港博多':95,'和布刈下關':20,'和布刈小倉':40,'下關小倉':35,'下關南小倉':50,'下關八幡':55,'下關博多':100,'小倉南小倉':25,'小倉八幡':25,'小倉皿倉山':75,'小倉博多':70,'南小倉八幡':40,'南小倉皿倉山':70,'南小倉博多':90,'八幡皿倉山':35,'八幡博多':90,'皿倉山博多':105};
+const TR={'門司港和布刈':15,'門司港下關':15,'門司港小倉':25,'門司港南小倉':60,'門司港八幡':45,'門司港皿倉山':95,'門司港博多':105,'和布刈下關':20,'和布刈小倉':40,'下關小倉':40,'下關南小倉':75,'下關八幡':60,'下關博多':120,'小倉南小倉':25,'小倉八幡':25,'小倉皿倉山':75,'小倉博多':90,'南小倉八幡':40,'南小倉皿倉山':90,'南小倉博多':100,'八幡皿倉山':35,'八幡博多':90,'皿倉山博多':120,'下關皿倉山':110,'和布刈皿倉山':110,'和布刈南小倉':75,'和布刈八幡':60,'和布刈博多':120};
+const ST={門司港:'門司港',和布刈:'門司港',下關:'門司港',皿倉山:'八幡'},ride=(x,y)=>[...({下關:['渡船'],和布刈:['巴士'],皿倉山:['纜車','接駁車']}[x]||[]),...((ST[x]||x)!==(ST[y]||y)?['電車']:[]),...({下關:['渡船'],和布刈:['巴士'],皿倉山:['接駁車','纜車']}[y]||[])].join('＋');
 const wk=(a,b)=>Math.max(5,Math.round(Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*92)*1.3/75*1000/5)*5);
 const zone=(n,p)=>n==='皿倉山'?n:Object.keys(ZN).reduce((a,b)=>Math.hypot(ZN[a][0]-p[0],(ZN[a][1]-p[1])*.83)<=Math.hypot(ZN[b][0]-p[0],(ZN[b][1]-p[1])*.83)?a:b);
 const pos=(n,out)=>n==='門司港駅'&&!P[n]||n==='START'?MJ:n==='博多駅'?HK:(out&&P[n].xo)||P[n].xy;
 Object.values(M).forEach(m=>{m.i=Object.fromEntries(m.n.map((n,i)=>[n,i]))});
 // 從 a 到 b 幾分鐘:[分, walk|car|train, 是不是估的]
 function leg(i,a,b,car){if(a===b)return[0,'walk'];
-  if(DAY[i].tr){const p=pos(a,1),q=pos(b),x=zone(a,p),y=zone(b,q);if(x===y)return[wk(p,q),'walk'];const v=TR[x+y]||TR[y+x]||90;return[v,x+y==='和布刈下關'||y+x==='和布刈下關'?'walk':'train',1]}
+  if(DAY[i].tr){const p=pos(a,1),q=pos(b),x=zone(a,p),y=zone(b,q);if(x===y)return[wk(p,q),'walk'];const v=TR[x+y]||TR[y+x]||90;return[v,x+y==='和布刈下關'||y+x==='和布刈下關'?'walk':'train',1,ride(x,y)]}
   const m=M[DAY[i].d],x=m.i[a],y=m.i[b],v=m.m[x][y];if(!car)return[m.w[x][y],'walk'];return v<0?[-v,'walk']:[v|0,'car',v%1>0]}
 // 排一天:每站幾點到、幾點走、哪裡有問題
 function sim(i,D){const d=DAY[i],r=[];let t=D.o,at=d.tr?'START':d.a,car=i!==0&&!d.tr,drive=0;const bad=[],soft=[];
   D.l.forEach((x,j)=>{const f=x.f&&FIX[x.f],to=f?f.at:x.n;if(!to){r.push(null);return}
-    const[g,by,ap]=leg(i,at,to,car),a=t+g;let s=a,w='',l;if(by==='car'){drive+=g;if(d.dark&&a>d.dark+25&&g>15)soft.push(`${hm(d.dark)} 天黑，去${f?f.n:x.n}還在開車`)}
+    const[g,by,ap,v]=leg(i,at,to,car),a=t+g;let s=a,w='',l;if(by==='car'){drive+=g;if(d.dark&&a>d.dark+25&&g>15)soft.push(`${hm(d.dark)} 天黑，去${f?f.n:x.n}還在開車`)}
     if(f){s=Math.max(a,f.from||0);l=s+f.s;if(f.late&&a>f.late||f.lv&&l>f.lv)w=f.m;if(f.on)car=true;if(f.off)car=false;if(w)bad.push({j,m:w})}
     else{const p=P[x.n],q=p.d[d.d],st=x.s||p.s;if(!q)w='那天沒開';else{
         if(q.t){const n=q.t.find(v=>v>=a);if(n==null)w=`最後一場 ${hm(q.t.at(-1))}，趕不上`;else s=n}
         if(!w&&q.h){const h=q.h.find(v=>a<=v[1]-15);if(!h)w=`${hm(q.h.at(-1)[1])} 關，趕不上`;else{s=Math.max(s,h[0]);if(q.l&&s>q.l)w=`${hm(q.l)} 後不能進場`;l=Math.min(s+st,h[1]);if(!w&&l-s<st*.6)w=`${hm(h[1])} 關，只能待 ${l-s} 分`}}}
       l=l||s+st;if(w)bad.push({j,m:x.n+'：'+w})}
-    r.push({a,s,l,g,by,ap,w});t=l;at=to});
-  let end=null;if(d.z){const[g,by,ap]=leg(i,at,d.z,car);end={a:t+g,g,by,ap};if(by==='car')drive+=g;
+    r.push({a,s,l,g,by,ap,w,v});t=l;at=to});
+  let end=null;if(d.z){const[g,by,ap,v]=leg(i,at,d.z,car);end={a:t+g,g,by,ap,v};if(by==='car')drive+=g;
     if(d.lim&&end.a>d.lim)bad.push({j:-1,m:`${hm(end.a)} 才到飯店，${d.lt}`});else if(by==='car'&&g>15&&d.dark&&end.a>d.dark+25)soft.push(`${hm(d.dark)} 天黑，${hm(end.a)} 才開到飯店`);t=end.a}
   
   return{r,end,drive,bad,soft,t}}
