@@ -21,11 +21,12 @@ let pins=[],legs=null;
 if(six){const s=LB.six[six];out.push(s.stops);toc.push(s.toc);pins=s.map.pins;legs=s.map}
 else{
   ({0:[X.t1,X.t2,X.t3],1:[X.bfprev],2:[X.bf3],3:[X.bf4],4:D.l.some((x,j)=>x.n&&kind(x.n,S.r[j].s)==='早餐')?[]:[X.bfprev],5:[X.m1,X.m2,X.m3]})[i].forEach(h=>add(h));
-  let bag=false;const plot=[],from0=i===5?MJ:NX[Y.a];let prev={xy:from0};pins.push([HN5[i],...from0,'#8a8a8a']);
+  let bag=false,want=false;const plot=[],from0=i===5?MJ:NX[Y.a];let prev={xy:from0};pins.push([HN5[i],...from0,'#8a8a8a']);
   D.l.forEach((x,j)=>{const r=S.r[j];if(!r)return;const f=x.f&&FIX[x.f],xy=f?NX[f.at]:P[x.n].xy;
+    if(want&&!f&&Math.hypot(xy[0]-NX.徳島駅[0],xy[1]-NX.徳島駅[1])<.003){want=false;bag=true;add(X.bagin)}
     if(!f){const pk=x.n==='高知城'&&r.by==='car';if(pk)add(X.park.replace(/<p class="how">開車[^<]*<\/p>/,way(r)));add(place(x.n,r,pk),r.s,x.n)}
     else if(x.f==='car')add(setT(X.car,r.s,r.l),r.s,'取車');
-    else if(x.f==='ret'){add(setT(X.ret,r.s,r.l),r.s,'還車');if(D.l.slice(j+1).some(y=>y.n)){bag=true;add(X.bagin)}}
+    else if(x.f==='ret'){add(setT(X.ret,r.s,r.l),r.s,'還車');want=true}
     else if(x.f==='bf')add(place('徳島駅クレメントプラザ',r),r.s,'買早餐');
     else if(x.f==='buy'){if(bag)add(X.bagout);add(setT(X.buy,r.s,r.l),r.s,'買船上的晚餐和早餐');if(!D.l.some(y=>y.n&&y.n.startsWith('お土産一番館')))add(X.gift)}
     else add(setT(X['stay'+(i+1)].replace('>住宿<','>放行李<').replace(/<p class="how">[\s\S]*?<\/p>/g,'').replace('</header>',way(r)+'</header>'),r.s,r.l),r.s,'放行李');
