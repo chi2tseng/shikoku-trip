@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <aside class="pn ls" id="ls"><div class="lsi" id="lsi"></div><button type="button" class="rail" id="rail" aria-label="打開方案清單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg><span id="rn"></span></button></aside><aside class="pn dt" id="pn"></aside></div><div class="rz" id="rz1" data-z="a" role="separator" aria-orientation="vertical" tabindex="0" aria-label="清單寬度"></div><div class="rz" id="rz2" data-z="b" role="separator" aria-orientation="vertical" tabindex="0" aria-label="詳細資訊寬度"></div><div class="rz" id="rz3" data-z="h" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="時間軸高度"></div><div class="ts" id="ts" role="status"></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.min.js"></script>
-<script src="assets/trip.js?v=85055689"></script>
+<script src="assets/trip.js?v=412048dc"></script>
 <script>
 const ext=o=>DAY[day].tr?(o.dt>0?`多 ${o.dt} 分`:o.dt<0&&!o.ins?`少 ${-o.dt} 分`:'順路'):o.dv>0?`多開 ${o.dv} 分`:o.dv<0&&!o.ins?`少開 ${-o.dv} 分`:o.dt>5?`多走 ${o.dt} 分`:'順路';
 function put(j,ins,n,q){const w0=whr(n);push();const D=st[day];reord(()=>ins?D.l.splice(j,0,{n}):D.l[j]={n});own(day);sel=MB.matches?null:{t:'n',j};pk=null;if(MB.matches||w0>=0)toast(w0<0?`加到 ${DAY[day].d}`:`從 ${DAY[w0].d} 移到 ${DAY[day].d}`);if(q){O=null;drawChain();requestAnimationFrame(()=>requestAnimationFrame(draw))}else draw();if(MB.matches){const c=cn.querySelector(`.c[data-j="${j}"]`);if(c&&!q)slide(c.offsetLeft-innerWidth/2+52)}}
@@ -156,7 +156,7 @@ function lab(n,ex){const k=n+'|'+ex;if(LB[k])return LB[k];const F='700 13px '+ge
   ox.font=F;const T=L.map(t=>[t,'#22303c']);if(ex)T.push([ex,'#0079a8']);const w=Math.ceil(Math.max(...T.map(t=>ox.measureText(t[0]).width)))+6,h=T.length*16+4,c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);x.font=F;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=4;x.strokeStyle='#fff';T.forEach(([t,f],i)=>{const y=10+i*16;x.strokeText(t,w/2,y);x.fillStyle=f;x.fillText(t,w/2,y)});c.w=w;c.h=h;return LB[k]=c}
 const lb0=(x,y,R,l,a)=>{const r=R+2;return a==='b'?[x-l.w/2,y+r,l.w,l.h]:a==='t'?[x-l.w/2,y-r-l.h,l.w,l.h]:a==='r'?[x+r,y-l.h/2,l.w,l.h]:[x-r-l.w,y-l.h/2,l.w,l.h]};
 // 名次:一定要去的 > 景點 > 手作、逛街 > 百名店 > 其他吃的
-const RK={},rk=n=>{if(RK[n]!=null)return RK[n];const e=P[n],m=/([\d.]+)（([\d,]+) 則/.exec(e.r||''),r=m?+m[1]:0,v=m?Math.log10(+m[2].replace(/,/g,'')+1):0,T=/Tabelog/.test(e.r||'');return RK[n]=({景點:2,泡湯:1.6,手作:1.2,逛街:1,餐廳:.8,點心:.2}[e.k]||0)+(e.star?2.5:0)+(m?T?(r-3.4)*2+v*.35:(r-4)+v*.5:e.star?3:.5)+(/百名店/.test(e.r||'')?.8:0)};
+const RK={},rk=n=>{if(RK[n]!=null)return RK[n];const e=P[n],m=/([\d.]+)（([\d,]+) 則/.exec(e.r||''),r=m?+m[1]:0,v=m?Math.log10(+m[2].replace(/,/g,'')+1):0,T=/Tabelog/.test(e.r||'');return RK[n]=({景點:2,泡湯:1.6,手作:1.2,逛街:1,餐廳:.8,點心:.2}[e.k]||0)+(e.star?2.5:0)+(m?T?(r-3.4)*2+v*.35:(r-4)+v*.5:e.star?3:.5)+(/百名店/.test(e.r||'')?.8:0)-(e.tb?.6:0)};
 const Z0=7,Z1=16.5,DZ=.25,NZ=Math.round((Z1-Z0)/DZ)+1,wx=p=>{const f=Math.sin(p[1]*Math.PI/180);return[(p[0]+180)/360*512,(.5-Math.log((1+f)/(1-f))/(4*Math.PI))*512]},tb=(t,z)=>{const q=Math.max(0,Math.min(NZ-1,(z-Z0)/DZ)),i=Math.min(NZ-2,Math.floor(q));return t[i]+(t[i+1]-t[i])*(q-i)};
 let LK='',LD='',LY={};
 // 行程上的站:從放大往縮小一路推,每個大小的位置先算好
@@ -169,23 +169,24 @@ function layN(){const n=N.length,W0=N.map(a=>wx(LL(a.xy))),run=S=>{const X=N.map
   LY.L=[];N.forEach(a=>{const w=a.n.length*14.5+10,bx=i=>{const t=at(a,i);return[t[0]-w/2,t[1]+t[2],w,24]};a.lz=a.p?first(i=>{const b=bx(i),z=Z0+i*DZ;return N.every(q=>{if(q===a)return true;const t=at(q,i);return!hit(b,[t[0]-t[2],t[1]-t[2],t[2]*2,t[2]*2])})&&LY.M.every(o=>z<o.z||!hit(b,o.b(i)))&&LY.L.every(o=>z<o.z||!hit(b,o.b(i)))}):99;if(a.p)LY.L.push({z:a.lz,b:bx})})}
 // 還能去的點:照名次一個一個找位置,前面的不會被後面的擠走
 const OPT=[[0,0]];[.6,1,1.45].forEach(d=>{for(let a=0;a<12;a++)OPT.push([Math.cos(a*Math.PI/6)*d*36,Math.sin(a*Math.PI/6)*d*36])});
+const nrs=(Q,w)=>Q.map(q=>({q,e:Math.hypot(q.w[0]-w[0],q.w[1]-w[1])})).sort((a,b)=>a.e-b.e);
 function layC(){const u=dayUsed(),d=DAY[day].d,A=Object.keys(P).filter(n=>!u.has(n)&&P[n].d[d]&&!hid(n)).sort((a,b)=>rk(b)-rk(a)),Q=[],kz=[],rz=[];for(let i=0;i<NZ;i++){kz[i]=2**(Z0+i*DZ);rz[i]=RP(Z0+i*DZ)}
   const pn=N.map(a=>kz.map((k,i)=>LY.at(a,i))),pm=LY.M.map(o=>kz.map((k,i)=>o.b(i))),nl=LY.L.map(o=>kz.map((k,i)=>o.b(i)));LY.C={};
-  A.forEach(n=>{const w=wx(LL(P[n].xy)),sq=SQ(n);let best=null,bc=1e9;
+  A.forEach(n=>{const w=wx(LL(P[n].xy)),sq=SQ(n),nr=nrs(Q,w);let best=null,bc=1e9;
     for(const o of OPT){const L=Math.hypot(o[0],o[1]);if(sq&&L>50)break;for(const zf of L?[11.5,12.5,13.5,14.5,99]:[99]){let zi=NZ;for(let i=NZ-1;i>=0;i--){const z=Z0+i*DZ,h=1-cl(z-zf),x=w[0]*kz[i]+o[0]*h,y=w[1]*kz[i]+o[1]*h,r=rz[i];let bad=false;
         for(const p of pn){const q=p[i];if(Math.hypot(q[0]-x,q[1]-y)<q[2]+r+1){bad=true;break}}
         if(!bad)for(let j=0;j<pm.length;j++){if(z<LY.M[j].z)continue;const b=pm[j][i];if(Math.abs(b[0]+39-x)<39+r&&Math.abs(b[1]+15-y)<15+r){bad=true;break}}
         if(!bad)for(let j=0;j<nl.length;j++){if(z<LY.L[j].z)continue;const b=nl[j][i];if(x>b[0]-r+3&&x<b[0]+b[2]+r-3&&y>b[1]-r+3&&y<b[1]+b[3]+r-3){bad=true;break}}
-        if(!bad)for(const q of Q){if(i<q.zi-1)continue;const g=1-cl(z-q.zf),X=q.w[0]*kz[i]+q.o[0]*g-x,Y=q.w[1]*kz[i]+q.o[1]*g-y,m=2*r+1;if(X<m&&X>-m&&Y<m&&Y>-m&&X*X+Y*Y<m*m){bad=true;break}}
+        if(!bad)for(const t of nr){if(t.e*kz[i]>2*r+107)break;const q=t.q;if(i<q.zi-1)continue;const g=1-cl(z-q.zf),X=q.w[0]*kz[i]+q.o[0]*g-x,Y=q.w[1]*kz[i]+q.o[1]*g-y,m=2*r+1;if(X<m&&X>-m&&Y<m&&Y>-m&&X*X+Y*Y<m*m){bad=true;break}}
         if(bad)break;zi=i}
       const c=Math.max(zi*DZ+Z0,sq?9:7)+L*.022+(zf===99&&L?.2:0);if(c<bc-1e-6){bc=c;best={n,w,o,zf,zi,sq}}}if(best&&bc<=(sq?9:7)+L*.022)break}
     if(!best)best={n,w,o:[0,0],zf:99,zi:NZ-1,sq};best.z=Math.max(Z0+best.zi*DZ,sq?9:7);best.zi=Math.ceil((best.z-Z0)/DZ);Q.push(best);LY.C[n]=best});
   // 名字
-  const LB2=[];Q.forEach(c=>{const l=lab(c.n,tagW(c.n));let bz=99,ba='b';for(const a of AN){let zl=99;for(let i=NZ-1;i>=c.zi;i--){const z=Z0+i*DZ,g=1-cl(z-c.zf),b=lb0(c.w[0]*kz[i]+c.o[0]*g,c.w[1]*kz[i]+c.o[1]*g,rz[i],l,a);
+  const LB2=[];let mw=0;Q.forEach(c=>{const l=lab(c.n,tagW(c.n)),nq=nrs(Q,c.w),nb=nrs(LB2,c.w);let bz=99,ba='b';for(const a of AN){let zl=99;for(let i=NZ-1;i>=c.zi;i--){const z=Z0+i*DZ,g=1-cl(z-c.zf),b=lb0(c.w[0]*kz[i]+c.o[0]*g,c.w[1]*kz[i]+c.o[1]*g,rz[i],l,a);
       let bad=pn.some(p=>{const q=p[i];return hit(b,[q[0]-q[2],q[1]-q[2],q[2]*2,q[2]*2])})||LY.M.some((o,j)=>z>=o.z&&hit(b,pm[j][i]))||LY.L.some(o=>z>=o.z&&hit(b,o.b(i)));
-      if(!bad)for(const q of Q){if(q===c||i<q.zi)continue;const h=1-cl(z-q.zf),r=rz[i]-1;if(hit(b,[q.w[0]*kz[i]+q.o[0]*h-r,q.w[1]*kz[i]+q.o[1]*h-r,r*2,r*2])){bad=true;break}}
-      if(!bad)for(const q of LB2)if(z>=q.z&&hit(b,q.b(i))){bad=true;break}if(bad)break;zl=z}if(zl<bz-.01){bz=zl;ba=a}if(bz<=c.z)break}
-    c.lz=bz;c.a=ba;if(bz<99)LB2.push({z:bz,b:i=>{const g=1-cl(Z0+i*DZ-c.zf);return lb0(c.w[0]*kz[i]+c.o[0]*g,c.w[1]*kz[i]+c.o[1]*g,rz[i],l,ba)}})})}
+      if(!bad)for(const t of nq){if(t.e*kz[i]>b[2]+b[3]+2*rz[i]+107)break;const q=t.q;if(q===c||i<q.zi)continue;const h=1-cl(z-q.zf),r=rz[i]-1;if(hit(b,[q.w[0]*kz[i]+q.o[0]*h-r,q.w[1]*kz[i]+q.o[1]*h-r,r*2,r*2])){bad=true;break}}
+      if(!bad)for(const t of nb){if(t.e*kz[i]>b[2]+b[3]+mw+2*rz[i]+107)break;if(z>=t.q.z&&hit(b,t.q.b(i))){bad=true;break}}if(bad)break;zl=z}if(zl<bz-.01){bz=zl;ba=a}if(bz<=c.z)break}
+    c.lz=bz;c.a=ba;if(bz<99)mw=Math.max(mw,l.w+l.h),LB2.push({w:c.w,z:bz,b:i=>{const g=1-cl(Z0+i*DZ-c.zf);return lb0(c.w[0]*kz[i]+c.o[0]*g,c.w[1]*kz[i]+c.o[1]*g,rz[i],l,ba)}})})}
 function relay(){const k=day+st.map(D=>D.l.length).join()+[...off].join()+mealF+'|'+N.map(n=>n.n+n.xy).join()+'|'+MD.map(m=>m.c.map(v=>v.toFixed(3))).join();if(k===LK&&LY.N===N)return;layN();LY.N=N;if(k!==LK){LK=k;layC()}}
 function stepN(dt){if(!N.length||!MK.length)return;relay();const z=map.getZoom(),k=dt?1-Math.exp(-dt/70):0;
   N.forEach(n=>{if(!n.X)return;const p=map.project(LL(n.xy));n.p0=P2(p.x,p.y);const key=n.t+n.n,tx=tb(n.X,z),ty=tb(n.Y,z),s=NS[key]||(NS[key]={ex:0,ey:0});if(s.x!=null&&s.day===day&&s.k!==LK){s.ex+=s.x-tx;s.ey+=s.y-ty}if(s.day!==day)s.ex=s.ey=0;s.day=day;s.k=LK;s.ex*=1-k;s.ey*=1-k;s.x=tx+s.ex;s.y=ty+s.ey;n.z=LY.S(z);n.px=P2(n.p0.x+s.x,n.p0.y+s.y);n.m.setOffset([s.x,s.y]);const e=n.m.getElement(),sm=n.z<34,nat=sm?30:46;SM=sm;e.classList.toggle('sm',sm);e.firstChild.style.transform=`scale(${(n.z/nat).toFixed(3)})`;e.style.setProperty('--g',((n.z-nat)/2+4).toFixed(1)+'px');const y=n.p&&(z>=n.lz||isSel(n));n.lb=y?[n.px.x-n.n.length*7.25-5,n.px.y+n.z/2,n.n.length*14.5+10,24]:null;e.classList.toggle('qt',!y)});
