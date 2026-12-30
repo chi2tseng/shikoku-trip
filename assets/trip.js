@@ -13,7 +13,7 @@ const DAY=[
 // 固定要做的事
 const FIX={
  car:{t:'取車',n:'トヨタレンタカー 徳島店',at:'トヨタ',s:15,from:780,late:800,m:'13:00 取車會遲到',on:1},
- ret:{t:'加油還車',n:'トヨタレンタカー 徳島店',at:'トヨタ',s:10,late:780,m:'超過 13:00 還車',off:1},
+ ret:{t:'加油還車',n:'トヨタレンタカー 徳島店',at:'トヨタ',s:10,late:750,m:'還車最晚 12:30',off:1},
  h11:{t:'放行李',n:'ドーミーイン高知',at:'ドーミー',s:30},
  h13:{t:'放行李',n:'コージーコンフォーツホテル徳島',at:'コージー',s:20},
  bf:{t:'買早餐',n:'徳島駅クレメントプラザ',at:'徳島駅',s:10,lv:1200,m:'20:00 關，趕不上'},
@@ -48,7 +48,7 @@ function leg(i,a,b,car,t=600){if(a===b)return[0,'walk'];
 function sim(i,D){const d=DAY[i],r=[];let t=D.o,at=d.tr?'START':d.a,car=i!==0&&!d.tr,drive=0;const bad=[],soft=[];
   D.l.forEach((x,j)=>{const f=x.f&&FIX[x.f],to=f?f.at:x.n;if(!to){r.push(null);return}
     const[g,by,ap,v,z=0]=leg(i,at,to,car,t),a=t+g;let s=a,w='',l;if(by==='car'){drive+=g-z;if(d.dark&&a>d.dark+25&&g>15)soft.push(`${hm(d.dark)} 天黑，去${f?f.n:x.n}還在開車`)}
-    if(f){s=Math.max(a,f.from||0);l=s+f.s;if(f.late&&a>f.late||f.lv&&l>f.lv)w=f.m;if(f.on)car=true;if(f.off)car=false;if(w)bad.push({j,m:w})}
+    if(f){s=Math.max(a,f.from||0,x.t||0);l=s+f.s;if(f.late&&a>f.late||f.lv&&l>f.lv)w=f.m;if(f.on)car=true;if(f.off)car=false;if(w)bad.push({j,m:w})}
     else{const p=P[x.n],q=p.d[d.d],st=x.s||p.s;if(!q)w='那天沒開';else{
         if(q.t){const n=q.t.find(v=>v>=a);if(n==null)w=`最後一場 ${hm(q.t.at(-1))}，趕不上`;else s=n}
         if(!w&&q.h){const h=q.h.find(v=>a<=v[1]-15);if(!h)w=`${hm(q.h.at(-1)[1])} 關，趕不上`;else{s=Math.max(s,h[0]);if(q.l&&s>q.l)w=`${hm(q.l)} 後不能進場`;l=Math.min(s+st,h[1]);if(!w&&l-s<st*.6)w=`${hm(h[1])} 關，只能待 ${l-s} 分`}}}
@@ -60,9 +60,9 @@ function sim(i,D){const d=DAY[i],r=[];let t=D.o,at=d.tr?'START':d.a,car=i!==0&&!
   return{r,end,drive,bad,soft,t}}
 try{const o=localStorage.mix1;if(o&&o.includes('"えびすの湯"'))localStorage.mix1=o.split('"えびすの湯"').join('"びざんの湯"')}catch(e){}
 let st,base=0,hist=[],day=0,sel=null,pk=null,O=null;
-const NX={徳島駅:[34.0742,134.5512],トヨタ:[34.0668929,134.5510926],かずらや:[33.87812,133.84005],ドーミー:[33.5594,133.5405],五色台:[34.357,133.92],コージー:[34.06668,134.55077],渡輪:[34.05396,134.59673],福岡空港:[33.5859,130.4507],徳島空港:[34.1328,134.6067]};
+const NX={徳島駅:[34.0742,134.5512],トヨタ:[34.0668929,134.5510926],かずらや:[33.87812,133.84005],ドーミー:[33.5594,133.5405],五色台:[34.357,133.92],コージー:[34.06668,134.55077],渡輪:[34.05396,134.59673],福岡空港:[33.5859,130.4507],徳島空港:[34.1328,134.6067],新門司港:[33.88153,130.98914],門司駅:[33.9047,130.9342]};
 const CC=['景點','手作','逛街','泡湯','餐廳','點心'],KC={景點:'#1e9e6a',手作:'#8a5cd1',逛街:'#4a86e8',買東西:'#4a86e8',泡湯:'#e0567a',餐廳:'#f08c00',點心:'#e3b505',行李:'#6aa84f',住宿:'#8a8a8a'},kc=n=>KC[P[n]&&P[n].k]||'#1b2329',GK={取車:'行李',還車:'行李',行李:'行李',採買:'逛街',住宿:'住宿'},gk=g=>KC[GK[g]]||'#1b2329',SQ=n=>P[n].k==='餐廳'||P[n].k==='點心',off=new Set();let only=null,solo=localStorage.solo==='1',dragOn=false,myp=localStorage.myp==='1'&&!solo;const isMy=n=>picked.has(n)||Object.keys(ALI).some(k=>ALI[k]===n&&picked.has(k));
-const IMF=(a=>Object.fromEntries(Object.entries(a).map(([k,v])=>[k,v.split(' ').map(f=>`assets/stops/${f}.webp`)])))({s0:'t-g-bustoku-1 t-g-bustoku-3',s1:'kazuraya-14 kazuraya-3',s2:'dormy-1 dormy-3',s3:'kyukamura-0 kyukamura-1',s4:'cozy-10 cozy-0',s5:'t-mojiko-4 t-mojiko-3',car:'rental-1 rental-2',ret:'rental-1 rental-2',h11:'dormy-1 dormy-3 dormy-2',h13:'cozy-9 cozy-10 cozy-0',buy:'clement-2 clement-8 clement-1',bf:'clement-2 clement-8',air:'t-e170f-2 t-g-busair-1',abus:'t-g-busair-3 t-o-tok-0 t-g-bustoku-1',bus:'t-g-bustoku-4',e4:'ferry-ship',e0:'kazuraya-3',e2:'kyukamura-1',e5:'hakata-eki'}),imf=(k,t)=>`<img src="${IMF[k][0]}" alt="" draggable="false">${t?`<span class="lb">${t}</span>`:''}`,galF=(k,n)=>`<div class="g"><ul>${IMF[k].map((s,i)=>`<li><img src="${s}" alt="${esc(n)} 照片 ${i+1}" loading="lazy" width="960" height="540"></li>`).join('')}</ul>${IMF[k].length>1?'<button type="button" class="pv" aria-label="上一張" hidden>‹</button><button type="button" class="nx" aria-label="下一張">›</button>':''}</div>`;
+const IMF=(a=>Object.fromEntries(Object.entries(a).map(([k,v])=>[k,v.split(' ').map(f=>`assets/stops/${f}.webp`)])))({s0:'t-g-bustoku-1 t-g-bustoku-3',s1:'kazuraya-14 kazuraya-3',s2:'dormy-1 dormy-3',s3:'kyukamura-0 kyukamura-1',s4:'cozy-10 cozy-0',s5:'t-mojiko-4 t-mojiko-3',car:'rental-1 rental-2',ret:'rental-1 rental-2',h11:'dormy-1 dormy-3 dormy-2',h13:'cozy-9 cozy-10 cozy-0',buy:'clement-2 clement-8 clement-1',bf:'clement-2 clement-8',air:'t-e170f-2 t-g-busair-1',abus:'t-g-busair-3 t-o-tok-0 t-g-bustoku-1',bus:'t-g-bustoku-4',off5:'t-o-otf-0 ferry-ship',tx5:'t-moji-0 t-o-otf-0',tx5b:'t-moji-0',mj5:'t-moji-1 t-jr811-0 t-moji-0',lk門司港:'t-mojiko-0',lk小倉:'t-kokura-0',lk八幡:'t-g-yahata-1',r0門司港:'t-jr813-2',r0南小倉:'t-jr813-0',r0小倉:'t-jr811-5',r0八幡:'t-jr811-6',r0:'t-jr811-0',r1唐戸:'t-g-karato-1',r1:'t-g-mojipier-1',r2:'t-nishibus2-0',r3:'cable-3',r4八幡:'t-o-shut-4',r4:'t-sarabus-3',e4:'ferry-ship ferry-1 ferry-11',e0:'kazuraya-3 kazuraya-14 kzc-0 kazuraya-7 kzc-10',e2:'kyukamura-1 kyr-0 kyr-1 kyd-1 kyukamura-0',e5:'hakata-eki'}),imf=(k,t)=>`<img src="${IMF[k][0]}" alt="" draggable="false">${t?`<span class="lb">${t}</span>`:''}`,galF=(k,n)=>`<div class="g"><ul>${IMF[k].map((s,i)=>`<li><img src="${s}" alt="${esc(n)} 照片 ${i+1}" loading="lazy" width="960" height="540"></li>`).join('')}</ul>${IMF[k].length>1?'<button type="button" class="pv" aria-label="上一張" hidden>‹</button><button type="button" class="nx" aria-label="下一張">›</button>':''}</div>`;
 const GL={car:'取車',ret:'還車',h11:'行李',h13:'行李',buy:'採買',bf:'採買'};
 const clone=o=>JSON.parse(JSON.stringify(o)),th=n=>`assets/th/${P[n].h}.webp`;
 const ok=s=>s&&s.length===6&&s.every(D=>D&&D.l&&D.l.every(x=>x.f?FIX[x.f]:!x.n||P[x.n]));
@@ -84,8 +84,8 @@ function options(i,j,ins){const now=sim(i,st[i]),d=DAY[i].d,u=new Set(st[i].l.ma
   return out.sort((a,b)=>!!a.no-!!b.no||a.sc-b.sc)}
 function best(i,n){const now=sim(i,st[i]);let b=null;for(let j=0;j<=last(i);j++){const o=tryPut(i,j,1,n,now);if(!b||!!o.no<!!b.no||!!o.no===!!b.no&&o.sc<b.sc)b=o}return b}
 const SK='mixSaves',hs=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)},HN=new Map(Object.keys(P).map(n=>[hs(n),n]));
-const enc=s=>s.map(D=>[D.o,...D.l.map(x=>x.f?'!'+x.f:hs(x.n)+(x.s&&x.s!==P[x.n].s?'~'+x.s:''))].join('-')).join('.');
-function dec1(t){try{const s=t.split('.').map(d=>{const[o,...l]=d.split('-');if(!/^\d{1,4}$/.test(o)||+o>1439)throw 0;return{o:+o,l:l.map(v=>{if(v[0]==='!'){if(!Object.hasOwn(FIX,v.slice(1)))throw 0;return{f:v.slice(1)}}const[h,m]=v.split('~'),n=HN.get(h);if(!n)return null;return m?{n,s:Math.max(10,Math.min(600,+m||30))}:{n}}).filter(Boolean)}});return s.length===6?s:null}catch(e){return null}}
+const enc=s=>s.map(D=>[D.o,...D.l.map(x=>x.f?'!'+x.f+(x.t?'-rt~'+x.t:''):hs(x.n)+(x.s&&x.s!==P[x.n].s?'~'+x.s:''))].join('-')).join('.');
+function dec1(t){try{const s=t.split('.').map(d=>{let rt=0;const[o,...l]=d.split('-');if(!/^\d{1,4}$/.test(o)||+o>1439)throw 0;return{o:+o,l:l.map(v=>{if(v[0]==='!'){if(!Object.hasOwn(FIX,v.slice(1)))throw 0;return{f:v.slice(1)}}const[h,m]=v.split('~'),n=HN.get(h);if(h==='rt'){rt=Math.min(FIX.ret.late,+m||0);return null}if(!n)return null;return m?{n,s:Math.max(10,Math.min(600,+m||30))}:{n}}).filter(Boolean).map(x=>rt&&x.f==='ret'?{...x,t:rt}:x)}});return s.length===6?s:null}catch(e){return null}}
 HN.set(hs('えびすの湯'),'びざんの湯');
 const saves=()=>{try{const v=JSON.parse(localStorage[SK]||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.n==='string'&&typeof x.c==='string'&&dec1(x.c)):[]}catch(e){return[]}},keepS=l=>{try{localStorage[SK]=JSON.stringify(l);return true}catch(e){toast('這個瀏覽器不能存檔，請改用連結',0);return false}};
 const free=n=>{const h=new Set(saves().map(x=>x.n));if(!h.has(n))return n;let i=2;while(h.has(n+' '+i))i++;return n+' '+i},when=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${hm(d.getHours()*60+d.getMinutes())} 存`};

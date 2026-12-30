@@ -13,12 +13,14 @@ const setT=(h,a,b)=>h.replace(/<div class="stop-time">[\s\S]*?<\/div>/,time(a,b)
 const way=(r,to='')=>!r||!r.g?'':`<p class="how">${{car:'開車',walk:'走路',train:r.v||'電車'}[r.by]} ${du(r.g-(r.z||0))}${r.z?`・走路 ${r.z} 分`:''}${to}</p>`;
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 const pics=(n,L)=>!L.length?'':`<div class="stop-media"><div class="car" data-n="${L.length}"><ul class="car-track">${L.map((s,k)=>`<li><img src="${s}" width="640" height="427" alt="${esc(n)} 照片 ${k+1}" loading="lazy"></li>`).join('')}</ul>${L.length>1?`<button type="button" class="car-prev" aria-label="上一張">‹</button><button type="button" class="car-next" aria-label="下一張">›</button><span class="car-count" aria-live="polite">1 / ${L.length}</span>`:''}</div></div>`;
+// 地圖按鈕:直接開「上一站 → 這一站」
+const gd=(a,b,by)=>`https://www.google.com/maps/dir/?api=1&amp;origin=${a.join(',')}&amp;destination=${b.join(',')}&amp;travelmode=${by==='car'?'driving':by==='walk'?'walking':'transit'}`,navTo=(h,a,b,by)=>a&&Math.hypot(a[0]-b[0],a[1]-b[1])>.0003?h.replace(/class="nav" href="[^"]*"/,`class="nav" href="${gd(a,b,by)}"`):h;
 const place=(n,r,noway)=>{const p=P[n],l=LB.a[n]||{},k=p.k==='買東西'?'買早餐':kind(n,r.s),o=op(p.d[Y.d]);
   return`<article style="--k:${kc(n)}" class="stop ${p.k==='景點'||p.k==='手作'?'sight':'errand'}" id="s0">${time(r.s,r.l)}<div class="stop-main"><header><h3><a href="${esc(l.href||p.u)}" target="_blank" rel="noopener" lang="ja">${esc(l.name||n)}</a></h3>${k!=='景點'||l.fee?`<p class="meta">${k!=='景點'?`<span class="tag">${k}</span>`:''}${l.fee||''}</p>`:''}${noway?'':way(r,l.park&&r.by==='car'?` ➔ ${l.park}`:'')}${o?`<p class="how">${o.startsWith('場次')?o:'營業 '+o}</p>`:''}${eatN(n)&&p.r?`<p class="how">${esc(p.r)}</p>`:''}${l.rs?`<p class="how"><b>${esc(l.rs)}</b></p>`:''}${r.w?`<p class="how no">${esc(r.w)}</p>`:''}</header><a class="nav" href="${esc(p.u)}" target="_blank" rel="noopener">${PIN}地圖</a></div>${pics(n,l.imgs||p.p)}</article>`};
 // 1/15 沒改過就用查好電車班次的那一份
 const six=i===5&&enc([PRE[0].s[5]])===enc([D])&&'A';
 let pins=[],legs=null;
-if(six){const s=LB.six[six];out.push(s.stops);toc.push(s.toc);pins=s.map.pins;legs=s.map}
+if(six){const s=LB.six[six];const A=s.stops.split('<article');let pv=MJ,k=0;D.l.forEach((x,j)=>{const nm=(LB.a[x.n]||{}).name||x.n,z=A.map(h=>h.includes('class="nav"')?(h.match(/<h3[\s\S]*?<\/h3>/)||[''])[0]:'').findIndex((h,q)=>q>k&&h&&(h.includes(`>${esc(x.n)}</a>`)||h.includes(`>${esc(nm)}</a>`)||h.includes(`>${esc(x.n.split('（')[0])}`)));if(z>0){k=z;A[z]=navTo(A[z],pv,P[x.n].xy,S.r[j].by)}pv=P[x.n].xo||P[x.n].xy});const H=A.join('<article');out.push(H);toc.push(s.toc);pins=s.map.pins;legs=s.map}
 else{
   ({0:[X.t1,X.t2,X.t3],1:[X.bfprev],2:[X.bf3],3:[X.bf4],4:D.l.some((x,j)=>x.n&&kind(x.n,S.r[j].s)==='早餐')?[]:[X.bfprev],5:[X.m1,X.m2,X.m3]})[i].forEach(h=>add(h));
   let bag=false,want=false;const plot=[],from0=i===5?MJ:NX[Y.a];let prev={xy:from0};pins.push([HN5[i],...from0,'#8a8a8a']);
@@ -30,10 +32,11 @@ else{
     else if(x.f==='bf')add(place('徳島駅クレメントプラザ',r),r.s,'買早餐');
     else if(x.f==='buy'){if(bag)add(X.bagout);add(setT(X.buy,r.s,r.l),r.s,'買船上的晚餐和早餐');if(!D.l.some(y=>y.n&&y.n.startsWith('お土産一番館')))add(X.gift)}
     else add(setT(X['stay'+(i+1)].replace('>住宿<','>放行李<').replace(/<p class="how">[\s\S]*?<\/p>/g,'').replace('</header>',way(r)+'</header>'),r.s,r.l),r.s,'放行李');
+    if(!f||x.f!=='bf'&&x.f!=='buy')for(let k=out.length-1;k>=0;k--)if(out[k].includes('class="nav"')){out[k]=navTo(out[k],prev.xo||prev.xy,xy,r.by);break}
     const nm=f?(x.f==='buy'?'徳島駅':f.n):x.n;if(Math.hypot(xy[0]-prev.xy[0],xy[1]-prev.xy[1])>.0003)plot.push([r.by,prev.xo||prev.xy,xy]);if(!pins.some(p=>p[0]===nm))pins.push([nm,...xy,f?'#6aa84f':kc(x.n)]);prev=f?{xy}:P[x.n]});
   if(i===4){add(X.bus);add(X.port);add(X.ferry)}
   else if(i===5)add(X.home.replace('</header>',way(S.end,' ➔ 博多駅')+'</header>'),S.end?S.end.a:null,STAY[i]);
-  else{let h=X['stay'+(i+1)].replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
+  else{let h=(S.end?navTo(X['stay'+(i+1)],prev.xo||prev.xy,NX[Y.z],S.end.by):X['stay'+(i+1)]).replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
   if(Y.z&&S.end){const z=i===5?HK:NX[Y.z];pins.push([i===5?'博多駅':STAY[i],...z,'#8a8a8a']);plot.push([S.end.by,prev.xo||prev.xy,z])}
   if(i===4){pins.push([STAY[4],...NX.渡輪,'#8a8a8a']);plot.push(['car',prev.xo||prev.xy,NX.渡輪])}
   const M1={car:'c',walk:'f',train:'t'},kk=(m,a,b)=>m+a.map(v=>v.toFixed(4))+';'+b.map(v=>v.toFixed(4));
