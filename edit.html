@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <aside class="pn ls" id="ls"><div class="lsi" id="lsi"></div><button type="button" class="rail" id="rail" aria-label="打開方案清單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg><span id="rn"></span></button></aside><aside class="pn dt" id="pn"></aside></div><div class="rz" id="rz1" data-z="a" role="separator" aria-orientation="vertical" tabindex="0" aria-label="清單寬度"></div><div class="rz" id="rz2" data-z="b" role="separator" aria-orientation="vertical" tabindex="0" aria-label="詳細資訊寬度"></div><div class="rz" id="rz3" data-z="h" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="時間軸高度"></div><div class="ts" id="ts" role="status"></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.min.js"></script>
-<script src="assets/trip.js?v=762f3c35"></script>
+<script src="assets/trip.js?v=6a09d4e0"></script>
 <script>
 const ext=o=>DAY[day].tr?(o.dt>0?`多 ${o.dt} 分`:o.dt<0&&!o.ins?`少 ${-o.dt} 分`:'順路'):o.dv>0?`多開 ${o.dv} 分`:o.dv<0&&!o.ins?`少開 ${-o.dv} 分`:o.dt>5?`多走 ${o.dt} 分`:'順路';
 function put(j,ins,n,q){const w0=whr(n);push();const D=st[day];ins?D.l.splice(j,0,{n}):D.l[j]={n};own(day);sel=MB.matches?null:{t:'n',j};pk=null;if(MB.matches||w0>=0)toast(w0<0?`加到 ${DAY[day].d}`:`從 ${DAY[w0].d} 移到 ${DAY[day].d}`);if(q){O=null;drawChain();requestAnimationFrame(()=>requestAnimationFrame(draw))}else draw();if(MB.matches){const c=cn.querySelector(`.c[data-j="${j}"]`);if(c&&!q)slide(c.offsetLeft-innerWidth/2+52)}}
