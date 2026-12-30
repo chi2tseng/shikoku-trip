@@ -5,7 +5,7 @@ if(DEF)st=clone(PRE[0].s); // 首頁永遠是預設行程,不動自己存的
 const Y=DAY[i],D=st[i],S=sim(i,D),HN5=['徳島駅','祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','門司港駅'],STAY=['祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','オーシャン東九フェリー','子騏家'];
 document.title=`${Y.d}（${Y.w}）${Y.h}・${NM}｜四國・北九州`;
 $('#nav').innerHTML=DAY.map((x,k)=>`<a href="${PG}?d=${k+1}"${k===i?' aria-current="page"':''}><b>${x.d}</b>${x.w}</a>`).join('');$('#edit').href='edit.html?d='+(i+1);
-const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=2ad2c841').then(r=>r.json()),fetch('assets/routes.json?v=4').then(r=>r.json()).then(r=>{ED=r.E;return r.R}).catch(()=>({}))]);
+const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=7472e578').then(r=>r.json()),fetch('assets/routes.json?v=4').then(r=>r.json()).then(r=>{ED=r.E;return r.R}).catch(()=>({}))]);
 try{Object.assign(RT,JSON.parse(localStorage.rt1||'{}'))}catch(e){}
 const X=LB.x,out=[],toc=[];let id=0;
 const time=(a,b)=>`<div class="stop-time">${a==null?'':`<b>${hm(a)}</b>`}${b==null?'':`<span>到 ${hm(b)}</span>`}</div>`;
@@ -35,21 +35,23 @@ const six=i===5&&enc([PRE[0].s[5]])===enc([D])&&'A';
 let pins=[],legs=null;
 if(six){const s=LB.six[six];const A=s.stops.split('<article');let pv=MJ,k=0;D.l.forEach((x,j)=>{const nm=(LB.a[x.n]||{}).name||x.n,z=A.map(h=>h.includes('class="nav"')?(h.match(/<h3[\s\S]*?<\/h3>/)||[''])[0]:'').findIndex((h,q)=>q>k&&h&&(h.includes(`>${esc(x.n)}</a>`)||h.includes(`>${esc(nm)}</a>`)||h.includes(`>${esc(x.n.split('（')[0])}`)));if(z>0){k=z;A[z]=addFee(navTo(A[z],pv,P[x.n].xy,S.r[j].by),dfee(x.n,S.r[j].s))}pv=P[x.n].xo||P[x.n].xy});A.forEach((h,q)=>{if(/<h3[\s\S]*?門司<\/a>[\s\S]*?門司港<\/a>[\s\S]*?<\/h3>/.test(h))A[q]=addFee(h,efee(LEG.mj));else if(h.includes('無料シャトルバス'))A[q]=addFee(h,efee([0]))});const H=A.join('<article');out.push(H);toc.push(s.toc);pins=s.map.pins;legs=s.map}
 else{
-  ({0:[X.t1,X.t2,X.t3],1:[X.bfprev],2:[X.bf3],3:[X.bf4],4:D.l.some((x,j)=>x.n&&kind(x.n,S.r[j].s)==='早餐')?[]:[X.bfprev],5:[X.m1,X.m2,X.m3]})[i].forEach(h=>add(h));
+  ({0:[X.t1,X.t2,X.t3],1:[X.bfprev],2:[X.bf3],3:[X.bf4],4:D.l.some((x,j)=>x.n&&kind(x.n,S.r[j].s)==='早餐')?[]:[X.bfprev],5:D.k&&D.k.bag?[X.m1,X.m2]:[X.m1,X.m2,X.m3]})[i].forEach(h=>add(h));
   let bag=false,want=false;const plot=[],from0=i===5?MJ:NX[Y.a];let prev={xy:from0};pins.push([HN5[i],...from0,'#8a8a8a']);
   D.l.forEach((x,j)=>{const r=S.r[j];if(!r)return;const f=x.f&&FIX[x.f],xy=f?NX[f.at]:P[x.n].xy;
     if(want&&!f&&Math.hypot(xy[0]-NX.徳島駅[0],xy[1]-NX.徳島駅[1])<.003){want=false;bag=true;add(X.bagin)}
     if(!f){const pk=x.n==='高知城'&&r.by==='car';if(pk)add(X.park.replace(/<p class="how">開車[^<]*<\/p>/,way(r)));add(place(x.n,r,pk,j),r.s,x.n)}
+    else if(isBag(x.f)){const c=LB.six.A.stops.split('<article').find(h=>h.includes(`>${f.n}</a></h3>`)&&h.includes(`>${f.t}<`));if(c)add(setT('<article'+c.slice(0,c.lastIndexOf('</article>')+10),r.s,r.l).replace('</header>',way(r)+rlist(j)+'</header>'),r.s,f.n+' '+f.t)}
     else if(x.f==='car')add(setT(X.car,r.s,r.l),r.s,'取車');
     else if(x.f==='ret'){add(setT(X.ret,r.s,r.l),r.s,'還車');want=true}
     else if(x.f==='bf')add(place('徳島駅クレメントプラザ',r),r.s,'買早餐');
     else if(x.f==='buy'){if(bag){add(X.bagout);bag=false}add(setT(X.buy,r.s,r.l),r.s,'買船上的晚餐和早餐');if(!D.l.some(y=>y.n&&y.n.startsWith('お土産一番館')))add(X.gift)}
+    else if(x.f==='n11'||x.f==='n13'){let h=X['stay'+(i+1)].replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(r.g)h=h.replace('</p><p class="how">','</p>'+way(r)+'<p class="how">');add(r.l>r.s?setT(h,r.s,r.l):setT(h,r.s,null),r.s,STAY[i])}
     else add(setT(X['stay'+(i+1)].replace(/<span class="fee">[\s\S]*?<\/span><span class="small">[\s\S]*?<\/span>/,'').replace('>住宿<','>放行李<').replace(/<p class="how">[\s\S]*?<\/p>/g,'').replace('</header>',way(r)+'</header>'),r.s,r.l),r.s,'放行李');
     if(!f||x.f!=='bf'&&x.f!=='buy')for(let k=out.length-1;k>=0;k--)if(out[k].includes('class="nav"')){out[k]=navTo(out[k],prev.xo||prev.xy,xy,r.by);break}
     const nm=f?(x.f==='buy'?'徳島駅':f.n):x.n;if(Math.hypot(xy[0]-prev.xy[0],xy[1]-prev.xy[1])>.0003)plot.push([r.by,prev.xo||prev.xy,xy]);if(!pins.some(p=>p[0]===nm))pins.push([nm,...xy,f?'#6aa84f':kc(x.n)]);prev=f?{xy}:P[x.n]});
   if(i===4){if(bag)add(X.bagout);if(S.back&&S.back.g){const h=way(S.back,' ➔ 徳島駅');X.bus=X.bus.replace('</header>',h+'</header>')}add(X.bus);add(X.port);add(X.ferry)}
   else if(i===5)add(X.home.replace('</header>',way(S.end,' ➔ 博多駅')+rlist(D.l.length)+'</header>'),S.end?S.end.a:null,STAY[i]);
-  else{let h=(S.end?navTo(X['stay'+(i+1)],prev.xo||prev.xy,NX[Y.z],S.end.by):X['stay'+(i+1)]).replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
+  else if(!D.l.some(x=>x.f==='n11'||x.f==='n13')){let h=(S.end?navTo(X['stay'+(i+1)],prev.xo||prev.xy,NX[Y.z],S.end.by):X['stay'+(i+1)]).replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
   if(Y.z&&S.end){const z=i===5?HK:NX[Y.z];pins.push([i===5?'博多駅':STAY[i],...z,'#8a8a8a']);plot.push([S.end.by,prev.xo||prev.xy,z])}
   if(i===4){pins.push([STAY[4],...NX.渡輪,'#8a8a8a']);plot.push(['car',prev.xo||prev.xy,NX.渡輪])}
   const M1={car:'c',walk:'f',train:'t'},kk=(m,a,b)=>m+a.map(v=>v.toFixed(4))+';'+b.map(v=>v.toFixed(4));
