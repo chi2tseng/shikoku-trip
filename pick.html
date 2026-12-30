@@ -35,14 +35,14 @@
 #out { display: block; width: 100%; min-height: 160px; margin-top: 10px; font: inherit; padding: 10px; }
 @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } .pick h1 { font-size: 28px; } }
 </style></head>
-<body><header class="bar"><div class="wrap"><a class="brand" href="index.html">四國・北九州</a><nav class="days-nav" id="nav" aria-label="每天行程"><a href="day.html?d=1"><b>1/10</b>日</a><a href="day.html?d=2"><b>1/11</b>一</a><a href="day.html?d=3"><b>1/12</b>二</a><a href="day.html?d=4"><b>1/13</b>三</a><a href="day.html?d=5"><b>1/14</b>四</a><a href="day.html?d=6"><b>1/15</b>五</a></nav><nav class="acts" aria-label="其他頁"><a href="todo.html">待辦</a><a href="plans.html">比較</a><a href="pick.html" aria-current="page">挑景點</a><a href="index.html" class="go" id="edit">改行程</a></nav></div></header>
+<body><header class="bar"><div class="wrap"><a class="brand" href="index.html">四國・北九州</a><nav class="days-nav" id="nav" aria-label="每天行程"><a href="day.html?d=1"><b>1/10</b>日</a><a href="day.html?d=2"><b>1/11</b>一</a><a href="day.html?d=3"><b>1/12</b>二</a><a href="day.html?d=4"><b>1/13</b>三</a><a href="day.html?d=5"><b>1/14</b>四</a><a href="day.html?d=6"><b>1/15</b>五</a></nav><nav class="acts" aria-label="其他頁"><a href="index.html">預設行程</a><a href="todo.html">待辦</a><a href="pick.html" aria-current="page">挑景點</a><a href="edit.html" class="go" id="edit">自己排</a></nav></div></header>
 <main class="wrap pick">
   <h1>挑景點</h1>
   <p class="sub">打勾的會出現在排行程的「已選擇景點」。</p>
   <div class="tools"><div class="row" id="cats"></div><div class="row" id="areas"></div></div>
   <div id="list"></div>
 </main>
-<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="index.html">排行程</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=22332e24"></script>
+<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=94b927f7"></script>
 <script>
 {
 const D = [
@@ -341,7 +341,8 @@ const D = [
 {"a":"徳島","d":"1/13","c":"泡湯","n":"元町湯","h":"13:00–22:30","u":"https://www.google.com/maps?cid=16879941751135774436","l":"https://www.google.com/maps?cid=16879941751135774436","p":["assets/stops/bath-moto-1.webp","assets/stops/bath-moto-0.webp","assets/stops/bath-moto-2.webp"],"t":"當地人去的老澡堂，有桑拿。","sa":"徳島市内 開車","s":1,"o":0,"r":4.0,"v":103},
 {"a":"高知","d":"1/11","c":"泡湯","n":"高知三翠園温泉 湯殿 水哉閣","h":"11:00–16:00","u":"https://www.google.com/maps?cid=16357105786887916792","l":"https://www.sansuien.co.jp/","p":["assets/stops/bath-san-2.webp","assets/stops/bath-san-4.webp","assets/stops/bath-san-3.webp","assets/stops/bath-san-1.webp"],"t":"高知城旁的天然溫泉，有露天風呂。","sa":"高知城・はりまや橋","s":1,"o":0,"r":4.0,"v":73},
 {"a":"高知","d":"1/11","c":"泡湯","n":"高砂湯","h":"13:30–22:30","u":"https://www.google.com/maps?cid=14130282426001517548","l":"https://www.google.com/maps?cid=14130282426001517548","p":["assets/stops/bath-taka-4.webp","assets/stops/bath-taka-0.webp","assets/stops/bath-taka-2.webp"],"t":"老澡堂，有桑拿，在高知站附近。","sa":"高知城・はりまや橋","s":1,"o":0,"r":4.1,"v":110},
-{"a":"大歩危・祖谷","d":"1/10","c":"泡湯","n":"新祖谷温泉 ホテルかずら橋","h":"10:30–16:00","u":"https://www.google.com/maps?cid=13555827903888677794","l":"https://www.kazurabashi.co.jp/spa/","p":["assets/stops/bath-kazu-3.webp","assets/stops/bath-kazu-1.webp","assets/stops/bath-kazu-0.webp"],"t":"坐小纜車上山泡的露天溫泉。","sa":"かずら橋","s":1,"o":0,"r":4.5,"v":1428}
+{"a":"大歩危・祖谷","d":"1/10","c":"泡湯","n":"新祖谷温泉 ホテルかずら橋","h":"10:30–16:00","u":"https://www.google.com/maps?cid=13555827903888677794","l":"https://www.kazurabashi.co.jp/spa/","p":["assets/stops/bath-kazu-3.webp","assets/stops/bath-kazu-1.webp","assets/stops/bath-kazu-0.webp"],"t":"坐小纜車上山泡的露天溫泉。","sa":"かずら橋","s":1,"o":0,"r":4.5,"v":1428},
+{"a":"徳島","d":"1/10","c":"逛街","n":"徳島駅クレメントプラザ","h":"10:00–20:00","u":"https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B3%B6%E9%A7%85%E3%82%AF%E3%83%AC%E3%83%A1%E3%83%B3%E3%83%88%E3%83%97%E3%83%A9%E3%82%B6","l":"http://www.clementplaza.com/","p":["assets/stops/clement-2.webp","assets/stops/clement-8.webp"],"t":"德島站的商場，買隔天早餐。","sa":"徳島駅周辺","s":1,"o":0}
 ];
 const AREAS = ["大歩危・祖谷", "仁淀川", "高知", "琴平", "丸亀", "瀬戸内海西側", "高松", "鳴門", "徳島", "門司港", "下関", "小倉・八幡", "博多"], CATS = ['全部', '已選', '推薦', '你給的', '餐廳', '手作', '景點', '點心下午茶', '逛街', '泡湯'], KEY = 'shikoku-pick', STRIPS = {"大歩危・祖谷": ["1/10", "1/11"], "仁淀川": ["1/12"], "高知": ["1/11"], "琴平": ["1/12"], "丸亀": ["1/12"], "瀬戸内海西側": ["1/12"], "高松": ["1/13"], "鳴門": ["1/13", "1/14"], "徳島": ["1/10", "1/13", "1/14"], "下関": ["1/15"], "門司港": ["1/15"], "小倉・八幡": ["1/15"], "博多": ["1/15"]};
 const $ = (id) => document.getElementById(id);
