@@ -4,7 +4,7 @@ if(DEF)st=clone(PRE[0].s); // 首頁永遠是預設行程,不動自己存的
 const Y=DAY[i],D=st[i],S=sim(i,D),HN5=['徳島駅','祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','門司港駅'],STAY=['祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','オーシャン東九フェリー','子騏家'];
 document.title=`${Y.d}（${Y.w}）${Y.h}・${NM}｜四國・北九州`;
 $('#nav').innerHTML=DAY.map((x,k)=>`<a href="${PG}?d=${k+1}"${k===i?' aria-current="page"':''}><b>${x.d}</b>${x.w}</a>`).join('');$('#edit').href='edit.html?d='+(i+1);
-const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=24e1f95e').then(r=>r.json()),fetch('assets/routes.json?v=3').then(r=>r.json()).then(r=>r.R).catch(()=>({}))]);
+const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=2ad2c841').then(r=>r.json()),fetch('assets/routes.json?v=3').then(r=>r.json()).then(r=>r.R).catch(()=>({}))]);
 try{Object.assign(RT,JSON.parse(localStorage.rt1||'{}'))}catch(e){}
 const X=LB.x,out=[],toc=[];let id=0;
 const time=(a,b)=>`<div class="stop-time">${a==null?'':`<b>${hm(a)}</b>`}${b==null?'':`<span>到 ${hm(b)}</span>`}</div>`;
