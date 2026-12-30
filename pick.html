@@ -12,7 +12,7 @@
 .ms { font-family: "Material Symbols Rounded"; font-size: 18px; line-height: 1; font-weight: 400; font-style: normal; vertical-align: -4px; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
 .pick { padding-top: 32px; padding-bottom: 120px; } .pick h1 { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.3; }
 .tools { position: sticky; top: var(--bar-h); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
-.row { display: flex; overflow-x: auto; scrollbar-width: none; } .row::-webkit-scrollbar { display: none; }
+.row { display: flex; overflow-x: auto; scrollbar-width: none; } .row[hidden] { display: none; } .row::-webkit-scrollbar { display: none; }
 .row button { flex: none; font: inherit; font-size: 16px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 6px; } .row button i { width: 14px; height: 14px; border: 4px solid var(--k); border-radius: 50%; } .row button:hover { color: var(--rail); } .row button:first-child { padding-left: 0; }
 .row button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -4px 0 var(--k, var(--rail)); }
 .area { scroll-margin-top: calc(var(--bar-h) + 100px); } .area h2 { margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-size: 26px; font-weight: 700; } .area h2 small { font: 600 19px/1 var(--num); color: var(--sub); margin-left: 12px; } .area h3 { margin: 32px 0 12px; font-size: 19px; font-weight: 700; }
@@ -39,10 +39,10 @@
 <main class="wrap pick">
   <h1>挑景點</h1>
   <p class="sub">打勾的會出現在排行程的「已選擇景點」。</p>
-  <div class="tools"><div class="row" id="cats"></div><div class="row" id="areas"></div></div>
+  <div class="tools"><div class="row" id="cats"></div><div class="row" id="bud" hidden></div><div class="row" id="areas"></div></div>
   <div id="list"></div>
 </main>
-<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=412048dc"></script>
+<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=6f6d0126"></script>
 <script>
 {
 const D = [
@@ -389,6 +389,24 @@ const D = [
 {"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"白峰展望台","h":"","u":"https://www.google.com/maps?cid=15014775603204728255","l":"","p":["assets/stops/add-shir-1.webp","assets/stops/add-shir-3.webp","assets/stops/add-shir-2.webp","assets/stops/add-shir-5.webp"],"t":"看瀨戶大橋和坂出夜景的小展望台。","sa":"五色台","s":1,"o":0,"r":4.2,"v":42},
 {"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"五色台展望台","h":"","u":"https://www.google.com/maps?cid=10354299475070426820","l":"","p":["assets/stops/add-gosh-2.webp","assets/stops/add-gosh-1.webp","assets/stops/add-gosh-4.webp","assets/stops/add-gosh-3.webp"],"t":"看瀨戶內海小島和夕陽的展望台。","sa":"五色台","s":1,"o":0,"r":3.7,"v":471},
 {"a":"瀬戸内海西側","d":"1/12","c":"景點","n":"大崎の鼻","h":"","u":"https://www.google.com/maps?cid=3525139181552304936","l":"","p":["assets/stops/add-osak-3.webp","assets/stops/add-osak-4.webp","assets/stops/add-osak-0.webp","assets/stops/add-osak-7.webp"],"t":"五色台最北端的海岬，看得到瀨戶大橋。","sa":"五色台","s":1,"o":0,"r":4.1,"v":105},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"ドライブイン美鈴","h":"08:00–14:00","u":"https://www.google.com/maps?cid=11181364643761626426","l":"","p":["assets/tb/ny01-0.webp","assets/tb/ny01-5.webp","assets/tb/ny01-1.webp","assets/tb/ny01-2.webp"],"t":"河邊的老食堂，有定食和熱三明治。","sa":"仁淀川沿い","s":0,"o":0,"r":4.6,"v":32},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"レストパーク いの","h":"07:00–19:00","u":"https://www.google.com/maps?cid=6982637320877082610","l":"","p":["assets/tb/ny04-0.webp","assets/tb/ny04-2.webp","assets/tb/ny04-1.webp"],"t":"丼飯、砂鍋拉麵、土佐赤牛咖哩。","sa":"いの町","s":0,"o":0,"r":3.9,"v":867},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"あんど亭","h":"11:00–14:00、17:00–20:00","u":"https://www.google.com/maps?cid=4328623448244973517","l":"","p":["assets/tb/ny05-4.webp","assets/tb/ny05-0.webp","assets/tb/ny05-6.webp","assets/tb/ny05-1.webp"],"t":"五十年老食堂，薑汁炸雞塊定食。","sa":"いの町","s":0,"o":0,"r":4.2,"v":46},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"山屋紅","h":"07:00–14:00","u":"https://www.google.com/maps?cid=13762797904556755072","l":"","p":["assets/tb/ny06-0.webp","assets/tb/ny06-4.webp","assets/tb/ny06-3.webp","assets/tb/ny06-1.webp"],"t":"炸雞定食、烏龍麵和河蟹拉麵。","sa":"仁淀川沿い","s":0,"o":0,"r":4.2,"v":100},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"駅前食堂 楽家","h":"12:00–14:00、18:00–22:00","u":"https://www.google.com/maps?cid=897131529549286439","l":"","p":["assets/tb/ny07-0.webp","assets/tb/ny07-2.webp","assets/tb/ny07-6.webp","assets/tb/ny07-1.webp"],"t":"居酒屋，有生魚片和炸雞塊。","sa":"いの町","s":0,"o":0,"r":4.2,"v":17},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"KOKUBAN Office&Cafe","h":"09:00–16:00","u":"https://www.google.com/maps?cid=10386724458918884482","l":"","p":["assets/tb/ny08-6.webp","assets/tb/ny08-3.webp","assets/tb/ny08-0.webp","assets/tb/ny08-1.webp"],"t":"每日午餐和薑燒豬肉定食。","sa":"いの町","s":0,"o":0,"r":4.4,"v":56},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"レストラン錦山","h":"10:00–14:00","u":"https://www.google.com/maps?cid=14409650211887494521","l":"","p":["assets/tb/ny09-0.webp","assets/tb/ny09-3.webp","assets/tb/ny09-1.webp"],"t":"日高村的番茄蛋包飯，也有定食。","sa":"日高・佐川","s":0,"o":0,"r":4.1,"v":9},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"喫茶 わのわ 2号店","h":"11:30–15:00","u":"https://www.google.com/maps?cid=16346369550295538870","l":"","p":["assets/tb/ny10-5.webp","assets/tb/ny10-2.webp","assets/tb/ny10-6.webp","assets/tb/ny10-1.webp"],"t":"蛋包飯和每日定食。","sa":"日高・佐川","s":0,"o":0,"r":3.8,"v":73},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"とまとすたんど","h":"10:00–15:00","u":"https://www.google.com/maps?cid=8831353032616340057","l":"","p":["assets/tb/ny11-0.webp","assets/tb/ny11-4.webp","assets/tb/ny11-3.webp","assets/tb/ny11-5.webp"],"t":"番茄起司蛋包飯。","sa":"日高・佐川","s":0,"o":0,"r":4.2,"v":61},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"サンフラワーレスト","h":"10:00–15:00","u":"https://www.google.com/maps?cid=12371960604756268470","l":"","p":["assets/tb/ny12-0.webp","assets/tb/ny12-2.webp","assets/tb/ny12-3.webp","assets/tb/ny12-1.webp"],"t":"蛋包飯和拿坡里義大利麵。","sa":"日高・佐川","s":0,"o":0,"r":4.1,"v":30},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"ムラカフェひだか","h":"07:00–16:00","u":"https://www.google.com/maps?cid=5109370541691542345","l":"","p":["assets/tb/ny13-3.webp","assets/tb/ny13-0.webp","assets/tb/ny13-4.webp","assets/tb/ny13-1.webp"],"t":"蛋包飯和早餐。","sa":"日高・佐川","s":0,"o":0,"r":3.7,"v":157},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"レストラン高知","h":"09:00–21:00","u":"https://www.google.com/maps?cid=1611853295015233596","l":"","p":["assets/tb/ny14-0.webp","assets/tb/ny14-3.webp","assets/tb/ny14-4.webp","assets/tb/ny14-1.webp"],"t":"蛋包飯套餐、石鍋和拉麵。","sa":"日高・佐川","s":0,"o":0,"r":3.9,"v":916},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"ポンド","h":"07:00–17:00","u":"https://www.google.com/maps?cid=18404909088316693495","l":"","p":["assets/tb/ny15-0.webp","assets/tb/ny15-3.webp","assets/tb/ny15-2.webp","assets/tb/ny15-5.webp"],"t":"蛋包飯和定食的老咖啡館。","sa":"いの町","s":0,"o":0,"r":3.9,"v":74},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"ごはん家ハレタ","h":"07:00–19:00","u":"https://www.google.com/maps?cid=7549630471235273466","l":"","p":["assets/tb/ny16-0.webp","assets/tb/ny16-6.webp","assets/tb/ny16-3.webp","assets/tb/ny16-1.webp"],"t":"吻仔魚丼、炸雞塊定食、烏龍麵。","sa":"いの町","s":0,"o":0,"r":3.8,"v":68},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"さかなの森澤マル祐","h":"09:00–18:00","u":"https://www.google.com/maps?cid=17601795876308693760","l":"","p":["assets/tb/ny17-3.webp","assets/tb/ny17-5.webp","assets/tb/ny17-1.webp","assets/tb/ny17-0.webp"],"t":"魚店裡的生魚片定食和海鮮丼。","sa":"日高・佐川","s":0,"o":0,"r":4.4,"v":38},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"レストラン樹里","h":"08:00–15:00","u":"https://www.google.com/maps?cid=14859148961790417854","l":"","p":["assets/tb/ny18-6.webp","assets/tb/ny18-0.webp","assets/tb/ny18-3.webp","assets/tb/ny18-1.webp"],"t":"炸雞塊定食最有名，份量大。","sa":"いの町","s":0,"o":0,"r":3.9,"v":137},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"田原食堂","h":"11:00–18:30","u":"https://www.google.com/maps?cid=4184383687742520391","l":"","p":["assets/tb/ny19-0.webp","assets/tb/ny19-7.webp","assets/tb/ny19-2.webp","assets/tb/ny19-1.webp"],"t":"炒飯、什錦湯麵和定食。","sa":"いの町","s":0,"o":0,"r":4.4,"v":18},
+{"a":"仁淀川","d":"1/11","c":"餐廳","n":"水辺の駅 あいの里","h":"09:00–14:00","u":"https://www.google.com/maps?cid=11352542396332453767","l":"","p":["assets/tb/ny20-6.webp","assets/tb/ny20-1.webp","assets/tb/ny20-2.webp","assets/tb/ny20-7.webp"],"t":"仁淀川邊的休息站，有定食和鹽烤魚。","sa":"仁淀川沿い","s":0,"o":0,"r":3.6,"v":268},
 {"a":"高松","d":"1/13","c":"餐廳","n":"おうどん 瀬戸晴れ","h":"09:00–15:00","u":"https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%86%E3%81%A8%E3%82%99%E3%82%93%20%E7%80%AC%E6%88%B8%E6%99%B4%E3%82%8C%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E7%89%9F%E7%A4%BC%E7%94%BA%E7%89%9F%E7%A4%BC2694-1","l":"","p":["assets/tb/37012417-0.webp"],"t":"烏龍麵。","sa":"八栗","s":0,"o":0,"q":["3.88",995,"https://tabelog.com/kagawa/A3701/A370101/37012417/",1]},
 {"a":"高松","d":"1/13","c":"餐廳","n":"手打ちうどんますや","h":"11:00–14:00","u":"https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%86%E3%81%A9%E3%82%93%E3%81%BE%E3%81%99%E3%82%84%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E6%98%A5%E6%97%A5%E7%94%BA1743-2","l":"","p":["assets/tb/37005861-0.webp","assets/tb/37005861-1.webp","assets/tb/37005861-2.webp","assets/tb/37005861-3.webp"],"t":"烏龍麵。","sa":"屋島","s":0,"o":0,"q":["3.83",447,"https://tabelog.com/kagawa/A3701/A370101/37005861/",1]},
 {"a":"高松","d":"1/13","c":"餐廳","n":"手打うどん 麦蔵","h":"11:00–13:30","u":"https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%86%E3%81%A9%E3%82%93%20%E9%BA%A6%E8%94%B5%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E7%A6%8F%E5%B2%A1%E7%94%BA1-482-5","l":"","p":["assets/tb/37000874-0.webp"],"t":"烏龍麵、咖哩烏龍麵、炸雞。","sa":"高松市中心","s":0,"o":0,"q":["3.79",942,"https://tabelog.com/kagawa/A3701/A370101/37000874/",1]},
@@ -897,7 +915,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const KC = { 景點: '#1e9e6a', 手作: '#8a5cd1', 逛街: '#4a86e8', 餐廳: '#f08c00', 午餐: '#f08c00', 晚餐: '#f08c00', 點心下午茶: '#e3b505', 泡湯: '#e0567a' };
 const ic = (n) => `<i class="ms" aria-hidden="true">${n}</i>`;
-let cat = '全部'; const inP = (n) => st.findIndex((D) => D.l.some((x) => x.n === n));
+let cat = '全部', bud = 0; const FOOD = ['餐廳', '午餐', '晚餐'], mk = (x) => (cat === '餐廳' ? null : [cat]), okB = (x) => { if (!bud || !FOOD.includes(cat)) return true; const v = pri(x.n, mk(x)); return v > 0 && v <= bud; }, byR = (L) => FOOD.includes(cat) ? L.slice().sort((a, b) => rkR(b.n, mk(b)) - rkR(a.n, mk(a))) : L; const inP = (n) => st.findIndex((D) => D.l.some((x) => x.n === n));
 const card = (x) => {
   const i = D.indexOf(x), way = inP(x.n) >= 0 ? '' : x.w != null ? ic('directions_walk') + '走路 ' + x.w + ' 分' : x.m != null ? ic('directions_car') + '多開 ' + x.m + ' 分' : '';
   const price = x.y == null ? '' : x.y === 0 ? '免費' : '¥' + x.y.toLocaleString('en-US');
@@ -910,14 +928,16 @@ const row = (i) => { const D = st[i], S = sim(i, D), Y = DAY[i], L = [`<li class
 const strip = (d) => { const i = DAY.findIndex((x) => x.d === d); return `<div class="st" data-sd="${i}">${row(i)}</div>`; };
 const draw = () => {
   $('list').innerHTML = AREAS.map((a, k) => {
-    const L = D.filter((x) => x.a === a && (cat === '全部' || (cat === '已選' ? picked.has(x.n) : cat === '推薦' ? x.s : cat === '你給的' ? x.e : cat === '午餐' || cat === '晚餐' ? P[x.n] && Object.keys(P[x.n].d).some((d) => MEAL(x.n, d).includes(cat)) : x.c === cat)));
-    return L.length ? `<section class="area" id="a${k}"><h2>${esc(a)}<small>${[...new Set(D.filter((x) => x.a === a).map((x) => x.d))].sort().join('、')}</small></h2>${(STRIPS[a] || []).map(strip).join('')}${[...new Set(L.map((x) => x.sa || ''))].map((s) => `${s ? `<h3>${esc(s)}</h3>` : ''}<div class="grid">${L.filter((x) => (x.sa || '') === s).map(card).join('')}</div>`).join('')}</section>` : '';
+    const L = D.filter((x) => x.a === a && okB(x) && (cat === '全部' || (cat === '已選' ? picked.has(x.n) : cat === '推薦' ? x.s : cat === '你給的' ? x.e : cat === '午餐' || cat === '晚餐' ? P[x.n] && Object.keys(P[x.n].d).some((d) => MEAL(x.n, d).includes(cat)) : x.c === cat)));
+    return L.length ? `<section class="area" id="a${k}"><h2>${esc(a)}<small>${[...new Set(D.filter((x) => x.a === a).map((x) => x.d))].sort().join('、')}</small></h2>${(STRIPS[a] || []).map(strip).join('')}${[...new Set(L.map((x) => x.sa || ''))].map((s) => `${s ? `<h3>${esc(s)}</h3>` : ''}<div class="grid">${byR(L.filter((x) => (x.sa || '') === s)).map(card).join('')}</div>`).join('')}</section>` : '';
   }).join('');
+  $('bud').hidden = !FOOD.includes(cat); $('bud').innerHTML = [['價格不限', 0], ['〜¥1,000', 1000], ['〜¥2,000', 2000], ['〜¥3,000', 3000]].map(([t, v]) => `<button type="button" data-b="${v}" aria-pressed="${v === bud}">${t}</button>`).join('');
   $('cats').innerHTML = CATS.map((c) => `<button type="button" style="--k:${KC[c] || 'var(--ink)'}" aria-pressed="${c === cat}">${KC[c] ? '<i></i>' : ''}${c}</button>`).join('');
 };
 const fresh = () => { $('n').textContent = picked.size; document.querySelectorAll('[data-sd]').forEach((e) => { e.innerHTML = row(+e.dataset.sd); }); document.querySelectorAll('[data-w]').forEach((e) => { const w = inP(D[e.dataset.w].n); e.hidden = w < 0; e.textContent = w < 0 ? '' : '已排進 ' + DAY[w].d; }); document.querySelectorAll('#list input').forEach((e) => { e.checked = picked.has(D[e.dataset.i].n); }); };
 $('areas').innerHTML = AREAS.map((a, k) => `<button type="button" data-k="${k}">${esc(a)}</button>`).join('');
 $('areas').onclick = (e) => { const s = e.target.dataset.k && $('a' + e.target.dataset.k); if (s) s.scrollIntoView({ behavior: 'instant' }); };
+$('bud').onclick = (e) => { if (e.target.dataset.b) { bud = +e.target.dataset.b; draw(); } };
 $('cats').onclick = (e) => { if (e.target.tagName === 'BUTTON') { cat = e.target.textContent; draw(); } };
 $('list').onchange = (e) => { const n = D[e.target.dataset.i].n; e.target.checked ? picked.add(n) : picked.delete(n); savePick(); $('n').textContent = picked.size; };
 const mark = (u) => { const g = u.parentNode, k = Math.round(u.scrollLeft / u.clientWidth), n = u.children.length; if (n < 2) return; g.querySelector('.ct').textContent = `${k + 1} / ${n}`; g.querySelector('.pv').hidden = !k; g.querySelector('.nx').hidden = k === n - 1; };
