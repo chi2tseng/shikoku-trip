@@ -11,6 +11,11 @@ const X=LB.x,out=[],toc=[];let id=0;
 const time=(a,b)=>`<div class="stop-time">${a==null?'':`<b>${hm(a)}</b>`}${b==null?'':`<span>到 ${hm(b)}</span>`}</div>`;
 const add=(h,t,label)=>{id++;h=h.replace(/ id="s\d+"/,` id="s${id}"`);if(t!=null){h=h.replace(/ data-t="[^"]*"/,'').replace(/ id="s\d+"/,`$& data-t="${hm(t)}"`);toc.push(`<li><a href="#s${id}"><b>${hm(t)}</b>${esc(label)}</a></li>`)}out.push(h)};
 const setT=(h,a,b)=>h.replace(/<div class="stop-time">[\s\S]*?<\/div>/,time(a,b));
+// 改過時間的頭尾交通
+const K=k=>kt(i,D,k),setK2=(h,a,b)=>D.k?setT(h,a,b).replace(/ data-t="[^"]*"/,` data-t="${hm(a)}"`):h;
+if(i===0){const a=K('air'),b=K('abus');X.t1=setK2(X.t1,Math.max(0,a-80),Math.max(0,a-65));X.t2=setK2(X.t2,a,a+65);X.t3=setK2(X.t3,b,b+28)}
+if(i===4){const b=K('bus');X.bus=setK2(X.bus,b,b+30);X.port=setK2(X.port,K('boat'),335)}
+if(i===5){X.m1=setK2(X.m1,K('tx5'),K('tx5')+25);X.m2=setK2(X.m2,K('mj5'),K('mj5')+8)}
 const way=(r,to='')=>!r||!r.g?'':`<p class="how">${{car:'開車',walk:'走路',train:r.v||'電車'}[r.by]} ${du(r.g-(r.z||0))}${r.z?`・走路 ${r.z} 分`:''}${to}</p>`;
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 const pics=(n,L)=>!L.length?'':`<div class="stop-media"><div class="car" data-n="${L.length}"><ul class="car-track">${L.map((s,k)=>`<li><img src="${s}" width="640" height="427" alt="${esc(n)} 照片 ${k+1}" loading="lazy"></li>`).join('')}</ul>${L.length>1?`<button type="button" class="car-prev" aria-label="上一張">‹</button><button type="button" class="car-next" aria-label="下一張">›</button><span class="car-count" aria-live="polite">1 / ${L.length}</span>`:''}</div></div>`;
@@ -38,11 +43,11 @@ else{
     else if(x.f==='car')add(setT(X.car,r.s,r.l),r.s,'取車');
     else if(x.f==='ret'){add(setT(X.ret,r.s,r.l),r.s,'還車');want=true}
     else if(x.f==='bf')add(place('徳島駅クレメントプラザ',r),r.s,'買早餐');
-    else if(x.f==='buy'){if(bag)add(X.bagout);add(setT(X.buy,r.s,r.l),r.s,'買船上的晚餐和早餐');if(!D.l.some(y=>y.n&&y.n.startsWith('お土産一番館')))add(X.gift)}
+    else if(x.f==='buy'){if(bag){add(X.bagout);bag=false}add(setT(X.buy,r.s,r.l),r.s,'買船上的晚餐和早餐');if(!D.l.some(y=>y.n&&y.n.startsWith('お土産一番館')))add(X.gift)}
     else add(setT(X['stay'+(i+1)].replace(/<span class="fee">[\s\S]*?<\/span><span class="small">[\s\S]*?<\/span>/,'').replace('>住宿<','>放行李<').replace(/<p class="how">[\s\S]*?<\/p>/g,'').replace('</header>',way(r)+'</header>'),r.s,r.l),r.s,'放行李');
     if(!f||x.f!=='bf'&&x.f!=='buy')for(let k=out.length-1;k>=0;k--)if(out[k].includes('class="nav"')){out[k]=navTo(out[k],prev.xo||prev.xy,xy,r.by);break}
     const nm=f?(x.f==='buy'?'徳島駅':f.n):x.n;if(Math.hypot(xy[0]-prev.xy[0],xy[1]-prev.xy[1])>.0003)plot.push([r.by,prev.xo||prev.xy,xy]);if(!pins.some(p=>p[0]===nm))pins.push([nm,...xy,f?'#6aa84f':kc(x.n)]);prev=f?{xy}:P[x.n]});
-  if(i===4){add(X.bus);add(X.port);add(X.ferry)}
+  if(i===4){if(bag)add(X.bagout);if(S.back&&S.back.g){const h=way(S.back,' ➔ 徳島駅');X.bus=X.bus.replace('</header>',h+'</header>')}add(X.bus);add(X.port);add(X.ferry)}
   else if(i===5)add(X.home.replace('</header>',way(S.end,' ➔ 博多駅')+rlist(D.l.length)+'</header>'),S.end?S.end.a:null,STAY[i]);
   else{let h=(S.end?navTo(X['stay'+(i+1)],prev.xo||prev.xy,NX[Y.z],S.end.by):X['stay'+(i+1)]).replace(/<p class="how">(開車|走路)[^<]*<\/p>/,'');if(S.end&&S.end.g)h=h.replace('</p><p class="how">','</p>'+way(S.end)+'<p class="how">');add(h,S.end?S.end.a:null,STAY[i])}
   if(Y.z&&S.end){const z=i===5?HK:NX[Y.z];pins.push([i===5?'博多駅':STAY[i],...z,'#8a8a8a']);plot.push([S.end.by,prev.xo||prev.xy,z])}
@@ -55,7 +60,7 @@ const gp=(i===4?pins.slice(0,-1):pins).map(p=>p[1]+','+p[2]),gm=`https://www.goo
 const bad=six?[]:[...S.bad.map(b=>b.m),...S.soft],pg=k=>DAY[k]?`<a href="${PG}?d=${k+1}"${k<i?' class="prev"':' class="next"'}>`:'';
 $('#main').dataset.iso='2027-01-'+(10+i);
 $('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="day-intro"><p class="pnm"><b>${esc(NM)}</b></p><div class="day-date">${Y.d}<span>週${Y.w}</span></div><h1>${Y.h}</h1>
-<p class="stay">${i===0?'08:30':i===5?'05:35':hm(D.o)} ${i===5?'下船':'出門'}　${S.drive?`開車 ${du(S.drive)}　`:''}住 ${STAY[i]}</p>${bad.length?`<p class="how no">${bad.map(esc).join('<br>')}</p>`:''}
+<p class="stay">${i===0?hm(Math.max(0,K('air')-80)):i===5?hm(K('off5')):hm(D.o)} ${i===5?'下船':'出門'}　${S.drive?`開車 ${du(S.drive)}　`:''}住 ${STAY[i]}</p>${bad.length?`<p class="how no">${bad.map(esc).join('<br>')}</p>`:''}
 <a class="btn" href="${esc(gm)}" target="_blank" rel="noopener">在 Google 地圖開啟整天路線</a><ol class="toc">${toc.join('')}</ol></div><div class="route" id="route" role="img" aria-label="${Y.h} 路線圖"></div></div></section>
 <div class="wrap stops">${out.join('\n')}</div><div class="wrap"><nav class="pager" aria-label="其他天">${i?`${pg(i-1)}<span>前一天</span><b>${DAY[i-1].d} ${DAY[i-1].h}</b></a>`:'<span></span>'}${i<5?`${pg(i+1)}<span>後一天</span><b>${DAY[i+1].d} ${DAY[i+1].h}</b></a>`:''}</nav></div>`;
 const s=document.createElement('script');s.src='assets/site.js?v=15';document.body.append(s);
