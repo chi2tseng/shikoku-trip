@@ -67,7 +67,7 @@ const GL={car:'取車',ret:'還車',h11:'行李',h13:'行李',buy:'採買',bf:'�
 const clone=o=>JSON.parse(JSON.stringify(o)),th=n=>`assets/th/${P[n].h}.webp`;
 const ok=s=>s&&s.length===6&&s.every(D=>D&&D.l&&D.l.every(x=>x.f?FIX[x.f]:!x.n||P[x.n]));
 function loadTrip(){st=null;try{const v=JSON.parse(localStorage.mix1||'null');if(v&&ok(v.s)){st=v.s;st.forEach(D=>D.l=D.l.filter(x=>x.f||x.n));base=v.b}}catch(e){} if(!st)st=clone(PRE[0].s)}loadTrip();
-const save=()=>{try{localStorage.mix1=JSON.stringify({s:st,b:base})}catch(e){}autoS()};
+var RO=false;const save=()=>{if(RO)return;try{localStorage.mix1=JSON.stringify({s:st,b:base})}catch(e){}autoS()};
 const push=()=>{hist.push(JSON.stringify({s:st,b:base,d:day,c:cur}));if(hist.length>60)hist.shift()};
 const kind=(n,s)=>P[n].k!=='餐廳'?P[n].k:s<600?'早餐':s<960?'午餐':'晚餐';
 const op=q=>!q?'':q.t&&!q.h?'場次 '+q.t.map(hm).join('、'):q.h?q.h.map(h=>hm(h[0])+'–'+hm(h[1])).join('、')+(q.l?`（${hm(q.l)} 最後入場）`:''):'';
@@ -109,7 +109,9 @@ function usePlan(o){if(o.c){const s=dec1(o.c);if(!s)return false;setCur(o.n);st=
 const PK='mixPick',SEL0=["うだつの町並み","妖怪屋敷","マキシム","歩危マート","かずら橋夢舞台","マンマ亭","萩の茶屋","司牡丹・酒ギャラリーほてい","高知アイス売店 仁淀川カフェ","村の駅 ひだか","ヌオー電車","喫茶オレンジ","コックドール","ハングリーベア","高知県立牧野植物園","桂浜公園","香美市立やなせたかし記念館アンパンマンミュージアム","土佐せれくとしょっぷ てんこす","高知 蔦屋書店","桂浜 海のテラス","宮川製麺所","平岡精肉店","旧金毘羅大芝居","ヤオ","骨付鳥 一鶴 丸亀本店","飯野山","丸亀城","丸亀城内おみやげショップ","瀬戸大橋記念公園","手打うどん はりや","八栗ケーブル","鳴門山展望台","鳴門市ドイツ館","大麻比古神社","道の駅 くるくるなると","大谷焼窯元 陶業会館 梅里窯","にちにち雑貨店","お松大権現","スガッチィー","お土産一番館 [徳島ｸﾚﾒﾝﾄﾌﾟﾗｻﾞ店]","伽哩本舗 門司港レトロ店","ブルーウィングもじ","門司税関１号上屋（旧大連航路上屋）","関門海峡ミュージアム","旧 門司税関","海峡プラザ","市場食堂 よし","旧下関英国領事館","日清講和記念館","北九州市立いのちのたび博物館","TOTOミュージアム","シロヤベーカリー 小倉店","湖月堂 本店","ポケモンセンターカガワ","ヤドン公園","手打うどん 風月","OTOa","不二の屋 本店","時宅","一鴻 徳島駅前店","藝術喫茶 清水温泉","手打十段 うどんバカ一代"],NOP={"喫茶オレンジ":{"x":"1/11、1/12 公休","p":"assets/pick/e7a538dc7d.webp"},"風流茶房 淳":{"x":"09:00–18:00","p":"assets/pick/38f2cb9e3f.webp"},"丸亀城内おみやげショップ":{"x":"09:00–16:30","p":"assets/pick/1589e4093d.webp"},"骨付鳥 一鶴 丸亀本店":{"x":"11:00–14:00、17:00–22:00","p":"assets/pick/6ccea9c52a.webp"},"Zazu Plantes":{"x":"11:00–17:00","p":"assets/pick/529ff7b946.webp"},"ざいごうどん 本家 わら家":{"x":"09:30–17:30","p":"assets/pick/a5a776894f.webp"},"とくぎんトモニアリーナ":{"x":"17:00–22:00","p":"assets/pick/46e6aea1e4.webp"},"唐戸市場 活きいき馬関街":{"x":"10:00–15:00","p":"assets/pick/de516601fe.webp"}},ALI={'骨付鳥 一鶴 丸亀本店':'一鶴 中府店','丸亀城内おみやげショップ':'丸亀城'};let picked;
 function loadPick(){let v=null;try{v=JSON.parse(localStorage[PK]||'null')}catch(e){}picked=new Set((Array.isArray(v)?v:SEL0).map(n=>n==='えびすの湯'?'びざんの湯':n));try{if(v&&localStorage.mixPickA!=='1'){["手打うどん 風月","OTOa","不二の屋 本店","時宅","一鴻 徳島駅前店","藝術喫茶 清水温泉","手打十段 うどんバカ一代"].forEach(n=>picked.add(n));localStorage[PK]=JSON.stringify([...picked])}localStorage.mixPickA='1'}catch(e){}}loadPick();
 const savePick=()=>{try{localStorage[PK]=JSON.stringify([...picked])}catch(e){}};
+// 資料版本(地點數):舊分頁看到新版就自己重新整理
+const VN=Object.keys(P).length;try{if(!(+localStorage.mixV>=VN))localStorage.mixV=VN}catch(e){}
 // f(true)=行程換了,f(false)=只有名單、名字變了
-function onTrip(f){let t=0;const go=()=>{const c=enc(st),n=cur;loadTrip();try{cur=localStorage.mixCur||null}catch(e){}loadPick();f(enc(st)!==c||cur!==n)};addEventListener('storage',e=>{if(['mix1','mixCur',SK,PK].includes(e.key)){clearTimeout(t);t=setTimeout(go,60)}});addEventListener('pageshow',e=>{if(e.persisted)go()})}
+function onTrip(f){let t=0;const go=()=>{if(+localStorage.mixV>VN){location.reload();return}const c=enc(st),n=cur;loadTrip();try{cur=localStorage.mixCur||null}catch(e){}loadPick();RO=true;try{f(enc(st)!==c||cur!==n)}finally{RO=false}};addEventListener('storage',e=>{if(['mix1','mixCur',SK,PK].includes(e.key)){clearTimeout(t);t=setTimeout(go,60)}});addEventListener('pageshow',e=>{if(e.persisted)go()})}
 const eatN=n=>P[n].k==='餐廳'||P[n].k==='點心'||P[n].k==='買東西',sees=D=>D.l.filter(x=>x.n&&!eatN(x.n)).map(x=>x.n);
 autoS();
