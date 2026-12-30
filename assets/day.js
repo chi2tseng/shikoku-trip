@@ -1,10 +1,11 @@
 (async()=>{
+let ED={};
 const q=new URLSearchParams(location.search),i=Math.min(5,Math.max(0,(+q.get('d')||1)-1)),DEF=!!window.DEF0,PG=DEF?'index.html':'day.html',NM=DEF?PRE[0].t:curName();
 if(DEF)st=clone(PRE[0].s); // 首頁永遠是預設行程,不動自己存的
 const Y=DAY[i],D=st[i],S=sim(i,D),HN5=['徳島駅','祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','門司港駅'],STAY=['祖谷の宿 かずらや','ドーミーイン高知','休暇村讃岐五色台','コージーコンフォーツホテル徳島','オーシャン東九フェリー','子騏家'];
 document.title=`${Y.d}（${Y.w}）${Y.h}・${NM}｜四國・北九州`;
 $('#nav').innerHTML=DAY.map((x,k)=>`<a href="${PG}?d=${k+1}"${k===i?' aria-current="page"':''}><b>${x.d}</b>${x.w}</a>`).join('');$('#edit').href='edit.html?d='+(i+1);
-const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=2ad2c841').then(r=>r.json()),fetch('assets/routes.json?v=4').then(r=>r.json()).then(r=>r.R).catch(()=>({}))]);
+const [LB,RT]=await Promise.all([fetch('assets/stops.json?v=2ad2c841').then(r=>r.json()),fetch('assets/routes.json?v=4').then(r=>r.json()).then(r=>{ED=r.E;return r.R}).catch(()=>({}))]);
 try{Object.assign(RT,JSON.parse(localStorage.rt1||'{}'))}catch(e){}
 const X=LB.x,out=[],toc=[];let id=0;
 const time=(a,b)=>`<div class="stop-time">${a==null?'':`<b>${hm(a)}</b>`}${b==null?'':`<span>到 ${hm(b)}</span>`}</div>`;
@@ -52,6 +53,17 @@ $('#main').innerHTML=`<section class="day-hero"><div class="wrap"><div class="da
 <div class="wrap stops">${out.join('\n')}</div><div class="wrap"><nav class="pager" aria-label="其他天">${i?`${pg(i-1)}<span>前一天</span><b>${DAY[i-1].d} ${DAY[i-1].h}</b></a>`:'<span></span>'}${i<5?`${pg(i+1)}<span>後一天</span><b>${DAY[i+1].d} ${DAY[i+1].h}</b></a>`:''}</nav></div>`;
 const s=document.createElement('script');s.src='assets/site.js?v=15';document.body.append(s);
 if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+// 1/15 沒有車:電車、渡船、接駁車、纜車都畫真實的線
+const HUB={門司港:'門司港S',和布刈:'門司港S',下關:'下關P',小倉:'小倉S',南小倉:'南小倉S',八幡:'八幡S',博多:'博多S',皿倉山:'山頂'},HP={門司港S:[33.94488,130.96126],門司港P:[33.9464,130.9605],小倉S:[33.88685,130.88251],南小倉S:[33.8706,130.86441],八幡S:[33.86928,130.79548],博多S:[33.59004,130.42036],下關P:[33.9558,130.943],山麓:[33.85653,130.79647],山頂:[33.84682,130.79691]};
+function hubs(x,y){const g={};Object.keys(ED).concat('八幡S|山麓').forEach(k=>{const[a,b]=k.split('|');(g[a]=g[a]||[]).push(b);(g[b]=g[b]||[]).push(a)});const q=[[x]],s=new Set([x]);while(q.length){const p=q.shift(),l=p[p.length-1];if(l===y)return p;(g[l]||[]).forEach(n=>{if(!s.has(n)){s.add(n);q.push([...p,n])}})}return[x,y]}
+if(i===5&&ED['門司港S|小倉S']){const old=legs,out=[],LL=p=>[p[1],p[0]],near=(p,r)=>Math.hypot(p[0]-r[0],p[1]-r[1]);
+  const one=async(m,p,r)=>{const z=near(p,r);if(z<.0002)return;const s=[LL(p),LL(r)];if(z<.0009)return[m,s];const k=m+p.map(v=>v.toFixed(4))+';'+r.map(v=>v.toFixed(4));if(RT[k])return[m,RT[k]];
+    try{const c=new AbortController;setTimeout(()=>c.abort(),6000);const j=await(await fetch(`${m==='c'?'https://router.project-osrm.org/route/v1/driving/':'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'}${p[1]},${p[0]};${r[1]},${r[0]}?overview=full&geometries=polyline`,{signal:c.signal})).json();return[m,j.routes[0].geometry]}catch(e){return[m,s]}};
+  const N=[{n:'門司港駅',xy:MJ},...D.l.map((x,j)=>x.n&&S.r[j]?{n:x.n,xy:P[x.n].xy,xo:P[x.n].xo,by:S.r[j].by}:null).filter(Boolean)];if(S.end)N.push({n:'博多駅',xy:HK,by:S.end.by});
+  for(let k=1;k<N.length;k++){const a=N[k-1],b=N[k],p=a.xo||a.xy;if(b.by==='walk'){out.push(one('f',p,b.xy));continue}
+    const x=zone(a.n,p),y=zone(b.n,b.xy);if([x,y].includes('和布刈')&&(['門司港','下關'].includes(x)||['門司港','下關'].includes(y))){out.push(one('f',p,b.xy));continue}
+    const h=hubs(HUB[x],HUB[y]);out.push(one('f',p,HP[h[0]]));for(let i=0;i<h.length-1;i++){const e=ED[h[i]+'|'+h[i+1]]||ED[h[i+1]+'|'+h[i]];out.push(e?['t',e]:one('c',HP[h[i]],HP[h[i+1]]))}out.push(one('f',HP[h.at(-1)],b.xy))}
+  legs=(async()=>({pins:(await old).pins,legs:(await Promise.all(out)).filter(Boolean)}))()}
 onView($('#route'),async()=>dayMap($('#route'),await legs));
 if(!DEF)onTrip(c=>c&&location.reload());
 })();
