@@ -42,7 +42,7 @@
   <div class="tools"><div class="row" id="cats"></div><div class="row" id="bud" hidden></div><div class="row" id="areas"></div></div>
   <div id="list"></div>
 </main>
-<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=7a378cc6"></script><script src="assets/story.js?v=f5612d88"></script>
+<div class="dock"><div class="wrap"><b>已選 <span id="n"></span> 個</b><a class="btn" href="edit.html">自己排</a></div></div><script>function toast(m){alert(m)}</script><script src="assets/trip.js?v=1d7db9c4"></script><script src="assets/story.js?v=f5612d88"></script>
 <script>
 {
 const D = [
@@ -1144,7 +1144,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const KC = { 景點: '#1e9e6a', 手作: '#8a5cd1', 逛街: '#4a86e8', 餐廳: '#f08c00', 午餐: '#f08c00', 晚餐: '#f08c00', 當地特色: '#f08c00', 點心下午茶: '#e3b505', 泡湯: '#e0567a' };
 const ic = (n) => `<i class="ms" aria-hidden="true">${n}</i>`;
-let lt = localStorage.lt === '1', cat = '全部', bud = 0; const FOOD = ['餐廳', '午餐', '晚餐', '當地特色'], mk = (x) => (cat === '午餐' || cat === '晚餐' ? [cat] : null), okB = (x) => { if (!bud || !FOOD.includes(cat)) return true; const v = pri(x.n, mk(x)); return v > 0 && v <= bud; }, byR = (L) => FOOD.includes(cat) ? L.slice().sort((a, b) => rkR(b.n, mk(b)) - rkR(a.n, mk(a))) : L; const inP = (n) => st.findIndex((D) => D.l.some((x) => x.n === n));
+let lt = localStorage.lt === '1', cat = '全部', bud = 0; const FOOD = ['餐廳', '午餐', '晚餐', '當地特色'], mk = (x) => (cat === '午餐' || cat === '晚餐' ? [cat] : null), okB = (x) => { if (!bud || !FOOD.includes(cat)) return true; const v = pri(x.n, mk(x)); return v > 0 && v <= bud; }, byR = (L) => FOOD.includes(cat) ? L.slice().sort((a, b) => (P[b.n] ? rkR(b.n, mk(b)) : -99) - (P[a.n] ? rkR(a.n, mk(a)) : -99)) : L; const inP = (n) => st.findIndex((D) => D.l.some((x) => x.n === n));
 const card = (x) => {
   const i = D.indexOf(x), way = inP(x.n) >= 0 ? '' : x.w != null ? ic('directions_walk') + '走路 ' + x.w + ' 分' : x.m != null ? ic('directions_car') + '多開 ' + x.m + ' 分' : '';
   const price = x.y == null ? '' : x.y === 0 ? '免費' : '¥' + x.y.toLocaleString('en-US');
